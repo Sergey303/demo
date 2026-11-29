@@ -60,8 +60,8 @@ export function newAdmin() {
   };
 }
 export const evidence = [
-  {id:'doc', title:'refund-policy.md', location:'символы 26–72 (см. протокол)', quote:'Customers can request a refund within 30 days.'},
-  {id:'audio', title:'refund-audio.wav', location:'00:00–00:03 (см. протокол)', quote:'Customers can request a refund within thirty days.'}
+  {id:'doc', title:'refund-policy.md', location:'символы 26–72', quote:'Customers may request a refund within 30 days.'},
+  {id:'audio', title:'refund-audio.wav', location:'0.00–3.00 с', quote:'Customers can request a refund within 30 days.'}
 ];
 export function replay({grants,scenario,mode}) {
   if(scenario==='unknown') return {answer:'В записи нет достаточных данных для ответа.',sources:[]};

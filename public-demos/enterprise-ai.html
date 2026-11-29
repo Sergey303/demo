@@ -1,0 +1,64 @@
+<section class="panel ea-work" id="ea-work">
+  <h2>Клиент спрашивает: можно ли вернуть товар?</h2>
+  <p>Вы — сотрудник поддержки. Ответ нужно найти в инструкции компании и записи разговора. Помощник показывает ответ и подтверждающие его фрагменты.</p>
+  <p class="ea-demo-note">Интерактивный пример на учебных данных. В первом сценарии воспроизводится ответ из реального испытания; нового вызова ИИ нет.</p>
+  <div class="ea-layout">
+    <section class="ea-query" aria-labelledby="ea-query-title">
+      <h3 id="ea-query-title">1. Вопрос сотрудника</h3>
+      <label for="ea-question">Вопрос клиента</label><select id="ea-question" aria-describedby="ea-current-question"></select><p id="ea-current-question"></p>
+      <button id="ea-run" type="button" disabled>Найти ответ в материалах</button>
+      <div class="ea-materials"><strong>Рабочие материалы</strong><ul id="ea-materials-list"></ul><p id="ea-situation" class="muted"></p></div>
+      <label for="ea-corpus">Что ещё проверить?</label>
+      <select id="ea-corpus"><option value="A">Обычный вопрос по инструкции</option><option value="B">Разные права сотрудников</option><option value="C">Две инструкции противоречат</option></select>
+      <div id="ea-profile-box" hidden><label for="ea-profile">От лица какого сотрудника? (пример)</label><select id="ea-profile"><option value="alice">Alice</option><option value="bob">Bob</option></select></div>
+
+      <details id="ea-settings"><summary>Проверить, что будет без доступа к материалам</summary>
+        <p class="muted">Учебные переключатели, не настоящие права доступа. Уберите разрешение и снова нажмите «Найти ответ».</p>
+        <div id="ea-grants"></div>
+        <div id="ea-mode-box"><label for="ea-mode">Режим A</label><select id="ea-mode"><option value="generated">Запись ответа / разрешённая выдержка</option><option value="extractive">Только учебные выдержки</option></select></div>
+      </details>
+      <button class="secondary" id="ea-reset" type="button">Сбросить демо</button><p class="muted">Сброс возвращает набор, разрешения и вывод; исторические материалы остаются доступны.</p>
+    </section>
+    <section class="ea-result" aria-labelledby="ea-result-title">
+      <h3 id="ea-result-title" tabindex="-1">2. Ответ помощника</h3>
+      <div id="ea-output" role="status" aria-live="polite"><p>Нажмите «Найти ответ в материалах». Здесь появится ответ и фрагменты, по которым его можно проверить.</p></div>
+      <div id="ea-sources"></div>
+      <p class="muted">3. Откройте источник и проверьте, подходит ли правило для клиента. Если сведений недостаточно, уточните у ответственного сотрудника.</p><a href="#ea-query-title" id="ea-back-question">К вопросу и настройкам</a>
+    </section>
+  </div>
+  <div class="actions"><a class="button ea-order" href="../../?service=development#contact">Проверить помощника на ваших рабочих вопросах</a><a class="ea-return" href="../../#projects">К примерам Engineering</a></div>
+  <p class="muted">Форма только готовит текст обращения. Не вводите конфиденциальные сведения.</p>
+</section>
+<section class="panel">
+  <details id="ea-tech"><summary>Технические доказательства · Что подтверждено, а что нет</summary>
+    <p class="notice">Текущий вывод — BROWSER-MODEL / REPLAY. Ниже схемы исторических путей, не текущие runtime traces. Цитата, право, релевантность, смысл и актуальность — отдельные проверки.</p>
+    <details open><summary>От вопроса до ответа</summary><div id="ea-trace"></div></details>
+    <details><summary>Два реально проверенных пути</summary>
+      <h3>A · 09.11.2026 — документы и аудио</h3>
+      <p class="ea-path">React/Vite proxy → .NET API → PG jobs/outbox → Python worker (Whisper tiny.en / BGE-small EN v1.5 ONNX) → signed /enterprise-search/answer → SQL grants → evidence_answer → optional guarded Qwen3:8b → JSON/ID validation → повторная проверка всех переданных модели источников → citations.</p>
+      <p>Evidence-only не вызывает LLM; финальная проверка generated branch относится именно к генерации.</p>
+      <h3>B · 15.11.2026 — два профиля и MCP</h3>
+      <p class="ea-path">Два startup-fixed signed principal Vite → FastAPI /enterprise-search/agent/run → Qwen tool selection → официальный MCP stdio search_evidence → PG grants + ONNX → host validation/recheck → Qwen final → recheck/token validation → server-bound citations.</p>
+      <p>В B не проверялись WAV-загрузка и approval note. Не универсальный агент или настоящий login.</p>
+      <p><a href="https://github.com/Sergey303/demo/blob/main/enterprise-demo/EVIDENCE-2026-11-09-QWEN.md">Исторический протокол A и SHA</a> · <a href="https://github.com/Sergey303/demo/blob/e82397156e8af5dfc15660de26bd9fa0720e838c/architecture/mcp_agent_host.py">MCP host B на проверенном SHA</a> · <a href="https://github.com/Sergey303/demo/tree/main/architecture">Текущие исходники (не историческая ревизия)</a>.</p>
+    </details>
+    <details id="ea-matrix"><summary>Матрица доверия</summary><div id="ea-evidence"></div></details>
+    <details id="ea-limits"><summary>Границы текущей реализации</summary>
+      <ul><li>UTF-8 txt/md до 24 KiB, WAV до 256 KiB; BGE-small EN. SQL выбирает 100 последних jobs и 500 segments до scoring; top_k 1–5, до двух цитат. Старый релевантный материал может не попасть в кандидаты.</li><li>0.67 — эвристический порог, не confidence. semantic_verified=false: правильный ID не доказывает смысловую достоверность ответа. Русский корпус, PDF/OCR, русский ASR, масштаб, автоматическая актуализация не проверены.</li><li>Fresh-read revoke не стирает уже полученные копии. Возможна гонка после финальной проверки. Нет production IAM/SSO и абсолютной защиты от prompt injection.</li><li>Generated при недоступной модели возвращает 503; отдельный evidence-only запрос возможен, не автоматический fallback.</li><li>C — синтетическая иллюстрация. Права и применимость независимы: версия, effective period, scope, владелец и приоритет определяются бизнесом, не similarity.</li></ul>
+    </details>
+    <details id="ea-pilot"><summary>Как проверить на ваших материалах</summary>
+      <p>Один процесс, обезличенный корпус, владелец, язык, два профиля, версии, заранее размеченные вопросы. Пример: 5–15 коротких материалов и 12–20 вопросов, объём по согласованию. Сравнить обычный поиск/FAQ, готовый AI, заказной RAG или локальный/облачный вариант на одном эталоне и при равных правах; не навязывать LLM или MCP.</p>
+      <p>Измеряем hit@k, правильные подтверждённые ответы / ответимые вопросы, false abstention / ответимые, unsupported answers / неответимые, подлинные разрешённые применимые цитаты / все цитаты, подтверждённые существенные утверждения / все проверенные. Полнота отдельно. Полное время: поиск + проверка + эскалация. Фиксируем числители, знаменатели, корпус и holdout до настройки; независимая проверка человеком.</p>
+      <p>Любое критическое нарушение доступа или опасный неверный ответ блокирует затронутый сценарий. Пороги stop/go согласуем заранее. Малый пилот не даёт статистической гарантии. Сравним затраты и решим: не внедрять, настроить готовое или разработать. <strong>NOT TESTED:</strong> это шаблон, не клиентский benchmark.</p>
+      <p><a href="https://github.com/Sergey303/demo/blob/main/enterprise-demo/PILOT-ACCEPTANCE.md">Образец протокола пилота</a></p>
+    </details>
+  </details>
+</section>
+<section class="panel" id="ea-history"><h2>Записи реальных испытаний</h2>
+  <p>09.11.2026: реальный локальный путь A (Whisper, ONNX, PostgreSQL, Qwen3:8b). 54,2 с — запись всего сценария, не latency/SLO.</p>
+  <button id="ea-video" type="button" class="secondary">Открыть историческое видео</button><div id="ea-video-slot"></div><p id="ea-video-status" role="status" class="muted"></p>
+  <p><a href="qwen.png">Фактический снимок A</a> · <a href="https://github.com/Sergey303/demo/blob/main/enterprise-demo/EVIDENCE-2026-11-09-QWEN.md">Протокол A</a></p>
+  <p>15.11.2026: два реальных браузерных запроса /enterprise-search/agent/run с независимыми signed principal, Qwen/MCP/ONNX/PG. После офлайн-отзыва гранта Alice отдельный signed HTTP-поиск не вернул ей источников; Bob сохранил доступ. Не третий запуск агента и не удаление выданного ответа. 45/55 с — полные операции, не benchmark.</p>
+  <p><a href="https://github.com/Sergey303/demo/blob/main/enterprise-demo/EP11-LIVE-QWEN-2026-11-15.md">Протокол B</a>. Не смешивать с видео A; нет доказательства SSO, семантической точности или live-конфликта C.</p>
+</section>
+<section class="panel"><h2>Как проверить такого помощника в вашей компании</h2><p>Выберите один процесс — например, ответы службы поддержки на частые вопросы. Проверим на небольшом согласованном наборе инструкций, насколько быстро сотрудник находит правильный ответ, видит нужный источник и понимает, когда требуется помощь коллеги. Сравним с вашим текущим способом работы.</p><a class="button ea-order" href="../../?service=development#contact">Проверить помощника на ваших рабочих вопросах</a></section>

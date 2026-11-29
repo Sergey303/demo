@@ -43,7 +43,7 @@ noindex,follow; the commercial service pages remain the SEO landing pages.
 | Linked workflow | /demos/appforge/workflow/ | Russian manager, dispatcher and executor workspaces, generated contracts + local adapter | linked customer/request/task workflow |
 | AppForge generated UI | /demos/appforge/generated/ | original generated Customer page + isolated local transport | direct link into original UI |
 | Reliable Jobs | /demos/reliable-jobs/ | accepted P1 sender/receiver comparison, failure scenarios and CTO evidence | reliable integrations / architecture |
-| Enterprise AI | /demos/enterprise-ai/ | recorded Qwen answer replay + deterministic grant scenarios + original video | corporate knowledge search / controlled AI |
+| Enterprise AI | /demos/enterprise-ai/ | accepted P1 support question, exact sources, profile switching, refusal/conflict, CTO evidence and original video | corporate knowledge search / controlled AI |
 
 All sample data are synthetic. GosVet stores state locally in browser storage;
 the three new scenarios use only in-memory state. No actual VetIS integration,
@@ -82,3 +82,5 @@ The provided workflow template builds an artifact only; it does not publish or a
 карточек AppForge, Reliable Jobs и Enterprise AI, точки входа и CTA,
 сценарии первого разговора, границы подтверждённых результатов.
 GosVet описан отдельно в GosVet/COMMERCIAL-HANDOFF.md.
+
+Enterprise AI P1 acceptance: [P1-ACCEPTANCE.md](../enterprise-demo/P1-ACCEPTANCE.md).

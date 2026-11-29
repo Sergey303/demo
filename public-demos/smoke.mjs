@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { enterpriseSmoke } from './enterprise-smoke.mjs';
 import { reliableSmoke } from './reliable-smoke.mjs';
 import { workflowSmoke } from './workflow-smoke.mjs';
 import assert from 'node:assert/strict';
@@ -67,7 +68,7 @@ try {
   await workflowSmoke(page,base);
 
   await reliableSmoke(page,base);
-  await page.goto(base+'enterprise-ai/');await has('answer','within 30 days');await has('provenance','Qwen3');await page.locator('#doc').uncheck();assert.equal(await page.locator('#sources li').count(),1);await page.locator('#audio').uncheck();await has('answer','Нет разрешённых');assert.equal(await page.locator('#sources li').count(),0);await page.locator('#doc').check();await page.locator('#scenario').selectOption('unknown');assert.equal(await page.locator('#sources li').count(),0);assert.equal((await context.request.get(base+'enterprise-ai/qwen.mp4')).status(),200);console.log('PASS Enterprise replay and grants');
+  await enterpriseSmoke(page,base);
   await page.goto(base+'gosvet/app.html#/search');
   const search=page.getByPlaceholder('Телефон, кличка, чип, владелец');
   await page.getByText('Животные в демо · 2',{exact:true}).waitFor();

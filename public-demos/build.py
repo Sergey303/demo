@@ -60,7 +60,7 @@ def build(out):
     subprocess.run(["npm", "run", "check"], cwd=ROOT / "GosVet", check=True)
     subprocess.run(["node", "--test", "tests/storage.test.mjs", "tests/clinical-demo.test.mjs", "tests/clinical-stages.test.mjs", "tests/draft-checkpoint.test.mjs", "tests/demo-search.test.mjs"], cwd=ROOT / "GosVet", check=True)
     subprocess.run(["npm", "run", "build"], cwd=ROOT / "GosVet", check=True)
-    subprocess.run(["node", "--test", str(SRC / "model.test.mjs"), str(SRC / "reliable-model.test.mjs")], check=True)
+    subprocess.run(["node", "--test", str(SRC / "model.test.mjs"), str(SRC / "reliable-model.test.mjs"), str(SRC / "enterprise-model.test.mjs")], check=True)
     out.mkdir(parents=True, exist_ok=True)
     for name in ["style.css", "ui.mjs", "model.mjs"]:
         shutil.copy2(SRC / name, out / name)
@@ -113,12 +113,26 @@ def build(out):
     shutil.copy2(SRC/"media/reliable-jobs-simulation.png",out/"reliable-jobs/simulation.png")
     for name,_ in jobs_captures:
         shutil.copy2(SRC/f"media/reliable-jobs-p1-{name}.png",out/f"reliable-jobs/p1-{name}.png")
-    enterprise = '''<section class="panel commercial-intro"><p class="tag">Для руководителей и IT-служб</p><h2>Ответ из корпоративных источников — с проверяемым происхождением</h2><p>Документы и записи разговоров могут стать источниками ответов. Важно не только получить ответ, но и увидеть, откуда он взят и что произойдёт при изменении прав.</p><ol class="guide"><li>Оставьте оба источника разрешёнными: увидите воспроизведение записанного ответа Qwen с двумя источниками.</li><li>Снимите право на документ, затем на аудио. В первом случае останется только выдержка разрешённого источника, во втором — ответ не формируется.</li><li>Верните доступ и выберите вопрос о доставке: в учебном корпусе нет достаточных сведений.</li><li>Посмотрите запись реальной работы и протокол проверок ниже.</li></ol></section><p class="notice">Replay учебного сценария, не онлайн-ИИ. Записанный ответ Qwen воспроизводится только для исходного случая с двумя разрешёнными источниками. Остальные результаты иллюстрируют логику доступа, а не измеряют поиск или качество модели.</p><div class="grid"><section class="panel"><h2>Сценарий и доступ</h2><label>Вопрос<select id="scenario"><option value="refund">Когда можно запросить возврат?</option><option value="unknown">Какие условия доставки?</option></select></label><label>Режим<select id="mode"><option value="generated">Записанный ответ Qwen3</option><option value="extractive">Демонстрация выдержек</option></select></label><label><input type="checkbox" id="doc" checked> Разрешён документ</label><label><input type="checkbox" id="audio" checked> Разрешено аудио</label><button id="run">Показать ответ</button><p>Снимите права на источники и посмотрите, как меняется ответ.</p></section><section class="panel"><h2>Ответ</h2><output id="answer" aria-live="polite"></output><p id="provenance" class="muted"></p><h2>Источники</h2><ul id="sources"></ul></section></div>'''
-    enterprise += panel("Запись реальной работы (09.11.2026)",'<video controls preload="metadata" poster="qwen.png" src="qwen.mp4">Ваш браузер не поддерживает видео.</video><p>Настоящие Chromium, PostgreSQL, Whisper, BGE и локальная Qwen3:8b. Запись не доказывает семантическую достоверность всех ответов или production-ready IAM.</p><p>'+link("blob/main/enterprise-demo/EVIDENCE-2026-11-09-QWEN.md","Протокол Qwen")+' · '+link("blob/main/enterprise-demo/EVIDENCE-2026-11-09-MCP.md","Протокол MCP")+' · '+link("tree/main/enterprise-demo","Реализация")+'</p>')
-    enterprise += panel("Отдельная проверка двух профилей (15.11.2026)",'<p>Два браузерных запроса с разными серверными учебными профилями прошли через настоящие Qwen3:8b, MCP, ONNX и PostgreSQL. Каждый получил свой источник; после отзыва права новый запрос одного профиля перестал получать его документ, а второй сохранил доступ. Это проверка ограниченного сценария, не production IAM и не гарантия фактической точности ответов.</p><p>'+link("blob/main/enterprise-demo/EP11-LIVE-QWEN-2026-11-15.md","Протокол двух профилей")+'</p>')
-    write(out,"enterprise-ai/index.html",page("Enterprise AI","Поиск по документам и аудио с контролем доступа к источникам.",enterprise,"enterprise"))
+    enterprise = (SRC/"enterprise-ai.html").read_text(encoding="utf-8")
+    enterprise_captures = (("answer", "Ответ и проверяемые источники"),
+                           ("alice", "Учебный профиль Alice"), ("bob", "Учебный профиль Bob"),
+                           ("conflict", "Учебный конфликт правил"), ("technical", "Техническая панель"),
+                           ("initial-mobile", "Мобильный первый экран"), ("mobile-answer", "Мобильный ответ"))
+    enterprise += panel("Снимки принятой учебной модели", '<p>Фактические снимки браузерной симуляции, не новых испытаний моделей.</p><div class="evidence-gallery">'+''.join(
+        f'<figure><a href="p1-{name}.png"><img src="p1-{name}.png" alt="{label}" loading="lazy"></a><figcaption>{label}</figcaption></figure>'
+        for name,label in enterprise_captures)+'</div><p>'+link("blob/main/enterprise-demo/P1-ACCEPTANCE.md","Протокол приёмки P1")+'</p>')
+    html = page("Ответы сотрудникам по документам компании",
+                "Найти правило, проверить источник, не гадать — Enterprise AI",enterprise)
+    html = html.replace("</head>", '<link rel="stylesheet" href="./enterprise.css"></head>')
+    html = html.replace('<a href="../">← Все демонстрации</a>', '<a class="ea-return" href="../../#projects">К примерам Engineering</a>')
+    html = html.replace("</body>", '<script type="module" src="./enterprise-ui.mjs"></script></body>')
+    write(out,"enterprise-ai/index.html",html)
+    for name in ("enterprise-model.mjs","enterprise-ui.mjs","enterprise.css","model.mjs"):
+        shutil.copy2(SRC/name,out/"enterprise-ai"/name)
     for src,dest in [("enterprise-generated-real.mp4","qwen.mp4"),("enterprise-generated-real.png","qwen.png")]:
         shutil.copy2(ROOT/"enterprise-demo/media"/src,out/"enterprise-ai"/dest)
+    for name,_ in enterprise_captures:
+        shutil.copy2(SRC/f"media/enterprise-ai-p1-{name}.png",out/f"enterprise-ai/p1-{name}.png")
     print("Built",out)
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
