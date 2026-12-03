@@ -60,16 +60,22 @@ def default_domains(names):
                 continue
     return values[:6]
 
-async def json_request(client, method, url, **kw):
-    async with client.stream(method, url, **kw) as response:
-        response.raise_for_status()
-        body = bytearray()
-        async for chunk in response.aiter_bytes():
-            body.extend(chunk)
-            if len(body) > MAX_BODY:
-                raise ValueError("response too large")
-        import json
-        return json.loads(body)
+async def json_request(client, method, url, *, allow_404=False, **kw):
+    headers = {"Accept-Encoding": "identity", **kw.pop("headers", {})}
+    async with asyncio.timeout(12):
+        async with client.stream(method, url, headers=headers, **kw) as response:
+            if response.status_code != 404 or not allow_404:
+                response.raise_for_status()
+            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                raise ValueError("compressed response not accepted")
+            body = bytearray()
+            async for chunk in response.aiter_bytes(chunk_size=16384):
+                if len(body) + len(chunk) > MAX_BODY:
+                    raise ValueError("response too large")
+                body.extend(chunk)
+            import json
+            data = json.loads(body)
+            return (response.status_code, data) if allow_404 else data
 
 def classify_whois(domain, raw):
     text = raw.casefold()
@@ -110,33 +116,21 @@ async def rdap(client, domain):
     """Authoritative .com RDAP; 404 must have a valid RDAP error envelope."""
     source = "https://rdap.verisign.com/com/v1/domain/" + domain
     try:
-        data = await json_request(client, "GET", source)
-        if data.get("objectClassName") != "domain" or data.get("ldhName", "").lower() != domain:
+        code, data = await json_request(client, "GET", source, allow_404=True)
+        if code == 404 and data.get("errorCode") == 404:
+            return result("rdap", domain, source, "not_found", "Explicit RDAP registry 404; confirm with registrar.")
+        if code != 200 or data.get("objectClassName") != "domain" or data.get("ldhName", "").lower() != domain:
             raise ValueError("unexpected RDAP domain")
         return result("rdap", domain, source, "found", "Registry record exists.",
                       [{"status": data.get("status", [])}])
-    except httpx.HTTPStatusError as exc:
-        if exc.response.status_code == 404:
-            # Repeat with bounded body read; a generic proxy 404 proves nothing.
-            try:
-                async with client.stream("GET", source) as response:
-                    body = bytearray()
-                    async for chunk in response.aiter_bytes():
-                        body.extend(chunk)
-                        if len(body) > MAX_BODY:
-                            raise ValueError("response too large")
-                    import json
-                    data = json.loads(body)
-                    if response.status_code == 404 and data.get("errorCode") == 404:
-                        return result("rdap", domain, source, "not_found", "Explicit RDAP registry 404; confirm with registrar.")
-            except Exception:
-                pass
-        return result("rdap", domain, source, "unavailable", "HTTP error")
     except Exception as exc:
         return result("rdap", domain, source, "unavailable", type(exc).__name__)
 
 async def dns_check(domain):
-    resolver = dns.asyncresolver.Resolver()
+    try:
+        resolver = dns.asyncresolver.Resolver()
+    except Exception as exc:
+        return result("dns", domain, "DNS via configured resolver", "unavailable", type(exc).__name__)
     async def lookup(kind):
         try:
             answer = await resolver.resolve(domain + ".", kind, lifetime=4)
@@ -165,7 +159,10 @@ async def history(client, domain):
             if snapshots:
                 raise ValueError("unexpected snapshot schema")
             return result("history", domain, WAYBACK, "not_found", "No snapshot returned; not complete history.")
-        if closest.get("available") is not True:
+        if (closest.get("available") is not True or
+                not re.fullmatch(r"[0-9]{14}", str(closest.get("timestamp", ""))) or
+                urlsplit(str(closest.get("url", ""))).scheme not in ("http", "https") or
+                urlsplit(str(closest.get("url", ""))).hostname != "web.archive.org"):
             raise ValueError("snapshot availability not confirmed")
         return result("history", domain, WAYBACK, "found", "One available archive snapshot, not complete history.",
                       [{"timestamp": closest.get("timestamp"), "url": closest.get("url")}])
@@ -181,10 +178,15 @@ async def fns(client, name):
             raise ValueError("captcha or unexpected response")
         for _ in range(4):
             data = await json_request(client, "GET", FNS + "search-result/" + token)
-            if data.get("captchaRequired"):
-                raise ValueError("captcha required")
+            if data.get("captchaRequired") or data.get("error") or data.get("errors"):
+                raise ValueError("challenge or error")
             if isinstance(data.get("rows"), list):
                 rows = data["rows"]
+                if not rows:
+                    # No documented terminal empty-result contract. Poll instead
+                    # of treating an empty intermediate/error result as absence.
+                    await asyncio.sleep(0.7)
+                    continue
                 if any(not isinstance(row, dict) or not isinstance(row.get("n"), str) for row in rows):
                     raise ValueError("unexpected row schema")
                 evidence = [{"name": row["n"][:300], "ogrn": row.get("o"), "inn": row.get("i")}
@@ -196,7 +198,9 @@ async def fns(client, name):
     except Exception as exc:
         return result("fns", name, FNS, "unavailable", type(exc).__name__ + ": search not verified")
 
-async def web_search(client, name, check, scope="", source=BRAVE):
+async def web_search(client, name, check, scope=""):
+    source = BRAVE
+    hosts = re.findall(r"site:([a-z0-9.-]+)", scope)
     key = os.getenv("BRAVE_SEARCH_API_KEY")
     query = '"' + name + '"' + (" " + scope if scope else "")
     if not key:
@@ -214,7 +218,10 @@ async def web_search(client, name, check, scope="", source=BRAVE):
         evidence = []
         for row in rows[:10]:
             url = row["url"]
-            if urlsplit(url).scheme not in ("http", "https"):
+            parsed = urlsplit(url)
+            if parsed.scheme not in ("http", "https") or not parsed.hostname:
+                continue
+            if hosts and not any(parsed.hostname == h or parsed.hostname.endswith("." + h) for h in hosts):
                 continue
             evidence.append({"title": str(row.get("title", ""))[:250], "url": url[:1000],
                              "snippet": str(row.get("description", ""))[:400]})
@@ -244,6 +251,8 @@ def registry_snapshot(names, dataset, env):
                 count += 1
                 if count > 1_000_000:
                     return result(dataset, target, OPEN_DATA, "partial", "Row budget exceeded.", matches)
+                if any(not isinstance(row.get(k), str) or not row[k].strip() for k in required):
+                    raise ValueError("malformed snapshot row")
                 label = normalize(row["name"])
                 if any(normalize(n) in label for n in names):
                     matches.append({k: str(row[k])[:500] for k in required})
@@ -263,6 +272,13 @@ def restrictions(name):
                   "Heuristic only. Review GK RF 1473–1474, 1483, 1538–1539, sectoral rules, official symbols, misleading/descriptive terms, geography, personal names, copyright and earlier rights.",
                   [{"keyword": w} for w in hints])
 
+async def bounded(coro, check, target, source):
+    try:
+        async with asyncio.timeout(24):
+            return await coro
+    except Exception as exc:
+        return result(check, target, source, "unavailable", type(exc).__name__)
+
 async def screen(name, aliases=None, domains=None, classes=None):
     if len(aliases or []) > 2 or len(domains or []) > 6:
         raise ValueError("At most two aliases and six domains")
@@ -273,14 +289,23 @@ async def screen(name, aliases=None, domains=None, classes=None):
     async with httpx.AsyncClient(timeout=httpx.Timeout(6), follow_redirects=False,
                                  limits=httpx.Limits(max_connections=8)) as client:
         checks = []
+        def add(coro, check, target, source):
+            checks.append(bounded(coro, check, target, source))
         for domain in domains:
-            checks.extend([dns_check(domain), history(client, domain)])
-            checks.append(rdap(client, domain) if domain.endswith(".com") else whois(domain))
+            add(dns_check(domain), "dns", domain, "DNS via configured resolver")
+            add(history(client, domain), "history", domain, WAYBACK)
+            if domain.endswith(".com"):
+                add(rdap(client, domain), "rdap", domain, "https://rdap.verisign.com/com/v1/")
+            else:
+                add(whois(domain), "whois", domain, "whois://" + WHOIS[domain.split(".")[-1]])
         for n in names:
-            checks.extend([fns(client, n), web_search(client, n, "web"),
-                           web_search(client, n, "trademark_index", "site:rospatent.gov.ru OR site:fips.ru", ROSPATENT),
-                           web_search(client, n, "court_index", "site:kad.arbitr.ru OR site:ipc.arbitr.ru OR site:sudact.ru", COURTS),
-                           web_search(client, n, "international_index", "site:branddb.wipo.int OR site:euipo.europa.eu", WIPO)])
+            add(fns(client, n), "fns", n, FNS)
+            add(web_search(client, n, "web"), "web", n, BRAVE)
+            for check, scope in [
+                ("trademark_index", "site:rospatent.gov.ru OR site:fips.ru"),
+                ("court_index", "site:kad.arbitr.ru OR site:ipc.arbitr.ru OR site:sudact.ru"),
+                ("international_index", "site:branddb.wipo.int OR site:euipo.europa.eu")]:
+                add(web_search(client, n, check, scope), check, n, BRAVE)
         rows = await asyncio.gather(*checks)
     rows.extend(restrictions(n) for n in names)
     for dataset, env in [("trademark_snapshot", "BRAND_TRADEMARK_CSV"), ("wellknown_snapshot", "BRAND_WELLKNOWN_CSV"), ("pending_snapshot", "BRAND_PENDING_CSV")]:

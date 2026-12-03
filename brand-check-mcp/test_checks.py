@@ -45,10 +45,28 @@ class Checks(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual((await rdap(c, "a.com"))["status"], status)
 
     async def test_history_fail_closed(self):
-        for data,status in [({}, "unavailable"), ({"archived_snapshots":{}}, "not_found"),
-                            ({"archived_snapshots":{"closest":{"available":True,"timestamp":"20200101000000"}}}, "found")]:
+        for data,status in [({}, "unavailable"), ({"archived_snapshots":{}}, "not_found"), ({"archived_snapshots":{"closest":{"available":True}}}, "unavailable"),
+                            ({"archived_snapshots":{"closest":{"available":True,"timestamp":"20200101000000","url":"https://web.archive.org/web/20200101000000/http://a.ru"}}}, "found")]:
             async with httpx.AsyncClient(transport=httpx.MockTransport(lambda req: httpx.Response(200,json=data))) as c:
                 self.assertEqual((await history(c, "a.ru"))["status"], status)
+
+    async def test_fns_poll_error(self):
+        def mock(req):
+            return httpx.Response(200, json={"t":"abc"} if req.method=="POST" else {"rows":[], "error":"pending"})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(mock)) as c:
+            self.assertEqual((await fns(c, "Тест"))["status"], "unavailable")
+
+    async def test_dns_setup_error(self):
+        with patch("checks.dns.asyncresolver.Resolver", side_effect=RuntimeError):
+            self.assertEqual((await dns_check("a.ru"))["status"], "unavailable")
+
+    async def test_scoped_web_result(self):
+        with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY":"fake"}):
+            data = {"web":{"results":[{"url":"https://rospatent.gov.ru.evil.example/", "title":"fake"}]}}
+            async with httpx.AsyncClient(transport=httpx.MockTransport(lambda req: httpx.Response(200,json=data))) as c:
+                out = await web_search(c, "Test", "trademark_index", "site:rospatent.gov.ru")
+                self.assertEqual(out["status"], "unavailable")
+                self.assertEqual(out["source"], BRAVE)
 
     async def test_web_no_key(self):
         with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY":""}):
@@ -67,6 +85,8 @@ class Checks(unittest.IsolatedAsyncioTestCase):
             with patch.dict(os.environ, {"TEST_SNAPSHOT":str(file)}):
                 self.assertEqual(registry_snapshot(["тест"],"snapshot","TEST_SNAPSHOT")["status"],"found")
                 self.assertEqual(registry_snapshot(["other"],"snapshot","TEST_SNAPSHOT")["status"],"not_found")
+                file.write_text("name,registration,classes,status,source_url,snapshot_date\nother,1\n",encoding="utf-8")
+                self.assertEqual(registry_snapshot(["тест"],"snapshot","TEST_SNAPSHOT")["status"],"unavailable")
                 file.write_text("invalid\n",encoding="utf-8")
                 self.assertEqual(registry_snapshot(["тест"],"snapshot","TEST_SNAPSHOT")["status"],"unavailable")
 
