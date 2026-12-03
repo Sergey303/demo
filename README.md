@@ -119,6 +119,10 @@ npm run build
 
 See [GosVet/README.md](GosVet/README.md) for application routes and its portable `dist/index.html` build.
 
+## Standalone MCP tools
+
+- [Brand Check RU](brand-check-mcp/README.md) — preliminary technical and legal name screening; source-specific evidence and explicit unavailable states, no legal clearance.
+
 ## Additional Python AI examples
 
 - [Neural RAG document assistant](python-ai/rag-docs/README.md): multilingual neural embeddings, semantic search, source references and optional local Ollama generation.
