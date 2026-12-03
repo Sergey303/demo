@@ -1,9 +1,7 @@
 import asyncio
 import json
 import os
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 import httpx
 from checks import *
@@ -78,17 +76,23 @@ class Checks(unittest.IsolatedAsyncioTestCase):
             async with httpx.AsyncClient(transport=httpx.MockTransport(lambda req: httpx.Response(429))) as c:
                 self.assertEqual((await web_search(c,"Тест","web"))["status"], "unavailable")
 
-    def test_snapshot(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            file = Path(tmp)/"fixture.csv"
-            file.write_text("name,registration,classes,status,source_url,snapshot_date\nТЁСТ,1,42,active,https://example.com,2026-12-01\n",encoding="utf-8")
-            with patch.dict(os.environ, {"TEST_SNAPSHOT":str(file)}):
-                self.assertEqual(registry_snapshot(["тест"],"snapshot","TEST_SNAPSHOT")["status"],"found")
-                self.assertEqual(registry_snapshot(["other"],"snapshot","TEST_SNAPSHOT")["status"],"not_found")
-                file.write_text("name,registration,classes,status,source_url,snapshot_date\nother,1\n",encoding="utf-8")
-                self.assertEqual(registry_snapshot(["тест"],"snapshot","TEST_SNAPSHOT")["status"],"unavailable")
-                file.write_text("invalid\n",encoding="utf-8")
-                self.assertEqual(registry_snapshot(["тест"],"snapshot","TEST_SNAPSHOT")["status"],"unavailable")
+    def test_browser_result(self):
+        good = {"name":"Тест","total":4,"rows":[{"application":"123","registration":"","kind":"Заявка","filed":"2026","registered":"","holder":"ООО"}],
+                "datasets":["ТЗ РФ","Общеизвестные ТЗ РФ","Международные ТЗ"],"mode":"fuzzy spelling"}
+        self.assertEqual(browser_result("rospatent","Тест",good)["total"],4)
+        self.assertEqual(browser_result("rospatent","Тест",good)["status"],"found")
+        self.assertEqual(browser_result("rospatent","Тест",{**good,"name":"other"})["status"],"unavailable")
+        self.assertEqual(browser_result("rospatent","Тест",{**good,"datasets":[]})["status"],"unavailable")
+        self.assertEqual(browser_result("rospatent","Тест",{**good,"rows":[]})["status"],"unavailable")
+        self.assertEqual(browser_result("rospatent","Тест",{**good,"total":0,"rows":[]})["status"],"not_found")
+        self.assertEqual(browser_result("linkmark","Тест",{"name":"Тест","total":1,"rows":[{"registration":"123","classes":"9,42","status":"действует"}]})["status"],"found")
+
+    async def test_browser_missing(self):
+        with patch("checks.asyncio.create_subprocess_exec",side_effect=FileNotFoundError):
+            self.assertEqual((await online_browser("rospatent",["Test"]))[0]["status"],"unavailable")
+
+    def test_manual_query(self):
+        self.assertIn("arbitral-txt=",manual_queries(["Тест"])[0]["court_fulltext"])
 
     async def test_invalid_before_network(self):
         for args in [("bad/name",),("test",None,["http://test.ru"]),("test",None,None,[46])]:
@@ -98,7 +102,9 @@ class Checks(unittest.IsolatedAsyncioTestCase):
     async def test_no_clearance(self):
         async def empty(*args):
             return result("mock","test","fixture","not_found","fixture")
-        with patch("checks.whois",empty), patch("checks.dns_check",empty), patch("checks.history",empty), patch("checks.fns",empty), patch("checks.web_search",empty):
+        async def empty_browser(*args):
+            return []
+        with patch("checks.online_browser",empty_browser), patch("checks.whois",empty), patch("checks.dns_check",empty), patch("checks.history",empty), patch("checks.fns",empty), patch("checks.web_search",empty):
             out = await screen("test",domains=["test.ru"])
         self.assertEqual(out["verdict"],"not_cleared")
 

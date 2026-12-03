@@ -1,7 +1,9 @@
 """Read-only, bounded preliminary Russian brand screening. No clearance verdict."""
 import asyncio
-import csv
 import os
+import json
+import signal
+from pathlib import Path
 import re
 import unicodedata
 from datetime import datetime, timezone
@@ -14,7 +16,9 @@ import idna
 
 FNS = "https://egrul.nalog.ru/"
 ROSPATENT = "https://searchplatform.rospatent.gov.ru/trademarks"
-OPEN_DATA = "https://rospatent.gov.ru/opendata"
+LINKMARK = "https://linkmark.ru/"
+BRAND_SEARCH = "https://brand-search.ru/search/"
+SUDACT = "https://sudact.ru/arbitral/doc/"
 WIPO = "https://branddb.wipo.int/"
 COURTS = "https://kad.arbitr.ru/"
 LAW = "https://www.consultant.ru/document/cons_doc_LAW_64629/2e83c7a3d54808ca80d8f0b2a034caa0f7122b57/"
@@ -232,38 +236,76 @@ async def web_search(client, name, check, scope=""):
     except Exception as exc:
         return result(check, name, source, "unavailable", type(exc).__name__)
 
-def registry_snapshot(names, dataset, env):
-    # Optional operator-prepared normalized CSV; never accept paths from tool input.
-    path = os.getenv(env)
-    target = " / ".join(names)
-    if not path:
-        return result(dataset, target, OPEN_DATA, "not_configured",
-                      "Provide dated normalized CSV via " + env + "; official full registry not searched.")
-    matches = []
-    count = 0
+BROWSER_SCRIPT = Path(__file__).resolve().with_name("browser_search.cjs")
+BROWSER_SOURCES = {"rospatent": ROSPATENT, "linkmark": LINKMARK}
+BROWSER_FIELDS = {
+    "rospatent": ("application", "registration", "kind", "filed", "registered", "holder"),
+    "linkmark": ("registration", "classes", "status"),
+}
+
+def browser_result(provider, name, entry):
+    source = BROWSER_SOURCES[provider]
+    def unavailable():
+        return result(provider, name, source, "unavailable", "Public search did not return a verified result; try the website manually.")
+    if not isinstance(entry, dict) or entry.get("name") != name or entry.get("error"):
+        return unavailable()
+    total, rows = entry.get("total"), entry.get("rows")
+    if type(total) is not int or total < 0 or not isinstance(rows, list) or len(rows) > min(total, 10):
+        return unavailable()
+    if provider == "rospatent" and (entry.get("datasets") != ["ТЗ РФ", "Общеизвестные ТЗ РФ", "Международные ТЗ"] or entry.get("mode") != "fuzzy spelling"):
+        return unavailable()
+    fields = BROWSER_FIELDS[provider]
+    required = ("application", "kind") if provider == "rospatent" else ("registration", "classes")
+    if any(not isinstance(row, dict) or any(not isinstance(row.get(k), str) or len(row[k]) > 300 for k in fields) or any(not row[k].strip() for k in required) for row in rows):
+        return unavailable()
+    if total > 0 and not rows:
+        return unavailable()
+    detail = ("Official public search: Russian, well-known and international marks; fuzzy spelling, including returned applications. "
+              if provider == "rospatent" else "Free search of registered marks only; paid application details not requested. ")
+    detail += "First page sample; legal status and similarity require review. A zero count does not establish clearance."
+    return result(provider, name, source, "found" if total else "not_found", detail, [{k: r[k] for k in fields} for r in rows]) | {"total": total, "sample_size": len(rows)}
+
+async def online_browser(provider, names):
+    source = BROWSER_SOURCES[provider]
+    unavailable = lambda: [result(provider, n, source, "unavailable", "Public browser query unavailable; no registry dump required.") for n in names]
+    proc = None
+    env = os.environ.copy()
+    if not env.get("PLAYWRIGHT_BROWSERS_PATH") and Path("/ms-playwright").is_dir():
+        env["PLAYWRIGHT_BROWSERS_PATH"] = "/ms-playwright"
     try:
-        with open(path, encoding="utf-8-sig", newline="") as stream:
-            reader = csv.DictReader(stream)
-            required = {"name", "registration", "classes", "status", "source_url", "snapshot_date"}
-            if not required.issubset(reader.fieldnames or []):
-                raise ValueError("invalid snapshot schema")
-            for row in reader:
-                count += 1
-                if count > 1_000_000:
-                    return result(dataset, target, OPEN_DATA, "partial", "Row budget exceeded.", matches)
-                if any(not isinstance(row.get(k), str) or not row[k].strip() for k in required):
-                    raise ValueError("malformed snapshot row")
-                label = normalize(row["name"])
-                if any(normalize(n) in label for n in names):
-                    matches.append({k: str(row[k])[:500] for k in required})
-                    if len(matches) == 20:
-                        return result(dataset, target, OPEN_DATA, "partial", "Match limit reached.", matches)
-        if not count:
-            raise ValueError("empty snapshot")
-        return result(dataset, target, OPEN_DATA, "found" if matches else "not_found",
-                      f"Operator snapshot: {count} rows; substring search only; coverage and freshness not verified.", matches)
-    except Exception as exc:
-        return result(dataset, target, OPEN_DATA, "unavailable", type(exc).__name__, matches)
+        proc = await asyncio.create_subprocess_exec("node", str(BROWSER_SCRIPT), json.dumps(names, ensure_ascii=False), provider,
+                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+                    env=env, start_new_session=os.name == "posix")
+        async with asyncio.timeout(100 if provider == "rospatent" else 35):
+            output, _ = await proc.communicate()
+        if proc.returncode or len(output) > 100_000:
+            return unavailable()
+        payload = json.loads(output)
+        if not isinstance(payload, list) or len(payload) != len(names):
+            return unavailable()
+        return [browser_result(provider, n, entry) for n, entry in zip(names, payload)]
+    except asyncio.CancelledError:
+        raise
+    except (OSError, ValueError, TimeoutError):
+        return unavailable()
+    finally:
+        if proc is not None and proc.returncode is None:
+            try:
+                if os.name == "posix":
+                    os.killpg(proc.pid, signal.SIGKILL)
+                else:
+                    proc.kill()
+            except ProcessLookupError:
+                pass
+            await proc.wait()
+
+def manual_queries(names):
+    return [{"target": n,
+             "brand_search": BRAND_SEARCH + "?" + urlencode({"q": n}),
+             "court_fulltext": SUDACT + "?" + urlencode({"arbitral-txt": n + " товарный знак"}),
+             "web_search": "https://yandex.ru/search/?" + urlencode({"text": '"' + n + '"'}),
+             "court_index": "https://yandex.ru/search/?" + urlencode({"text": '"' + n + '" товарный знак судебная практика'})}
+            for n in names]
 
 def restrictions(name):
     words = re.findall(r"\w+", normalize(name))
@@ -306,13 +348,17 @@ async def screen(name, aliases=None, domains=None, classes=None):
                 ("court_index", "site:kad.arbitr.ru OR site:ipc.arbitr.ru OR site:sudact.ru"),
                 ("international_index", "site:branddb.wipo.int OR site:euipo.europa.eu")]:
                 add(web_search(client, n, check, scope), check, n, BRAVE)
-        rows = await asyncio.gather(*checks)
+        ordinary, official, secondary = await asyncio.gather(
+            asyncio.gather(*checks),
+            online_browser("rospatent", names),
+            online_browser("linkmark", names[:1]),
+        )
+    rows = list(ordinary) + official + secondary
     rows.extend(restrictions(n) for n in names)
-    for dataset, env in [("trademark_snapshot", "BRAND_TRADEMARK_CSV"), ("wellknown_snapshot", "BRAND_WELLKNOWN_CSV"), ("pending_snapshot", "BRAND_PENDING_CSV")]:
-        rows.append(await asyncio.to_thread(registry_snapshot, names, dataset, env))
     return {"brand": names[0], "variants": names, "domains": domains, "nice_classes": classes or [],
             "verdict": "not_cleared", "checks": rows,
             "review": ["Check visual, phonetic and semantic similarity, pending applications, international designations in Russia, priority, related goods/services and current legal status.",
                        "Check commercial designations and company activities, official restrictions and actual court decisions. Class numbers are context, not a filter.",
                        "Confirm domains with registrar. Every external query discloses the candidate to that provider. Do not use confidential candidates without consent."],
-            "manual_sources": [ROSPATENT, OPEN_DATA, FNS, WIPO, COURTS, LAW]}
+            "manual_sources": [ROSPATENT, LINKMARK, BRAND_SEARCH, FNS, WIPO, COURTS, LAW],
+            "manual_queries": manual_queries(names)}

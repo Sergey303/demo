@@ -9,3 +9,13 @@ Base: 06f5325205316b0a52c3b1cf4dc0ac13392d4caf. Python 3.12.14, MCP 2.3.0.
 
 ## Independent review and follow-up
 Codex CLI reviewed supplied source in read-only mode (filesystem sandbox could not create a namespace, so source was piped explicitly). No P0; two P1 and four P2 findings addressed: total network deadlines and identity encoding, ambiguous FNS empty/pending response, scoped search provenance and hostname validation, Wayback snapshot URL and timestamp, malformed CSV rows, DNS resolver startup. 14 deterministic tests passed and live stdio smoke passed again: DNS/WHOIS/FNS **and Wayback** found. This later archive observation supersedes the initial empty archive response for this sample. A synthetic nonexistent-name FNS request returned only {"rows":[]}; without a documented terminal marker the service deliberately abstains on ambiguous empty responses. This reduces negative coverage.
+
+## Online registry search — 2026-12-03
+Replaced CSV snapshot adapters with on-demand free public web UI searches; no registry dump. Headless Playwright Chromium on rdc-project:
+- Official Rospatent: verified all three dataset checkboxes and fuzzy spelling mode, query Яндекс, 808 matches; first 10 rows include application 2024839259 and registrations. Counts may change.
+- LinkMark: one anonymous free query Яндекс, 1645 registered marks; returned sample includes registration 739549 and classes 1–45, registration 165 and classes 35,42. Paid application details were not requested.
+- Brand-Search public browser returned high-risk result for Яндекс; not integrated as an automatic provider due to free-query restrictions. Manual query link included.
+- SudAct returned search unavailable; Yandex and DuckDuckGo produced challenges; no bypass or automated search results claimed. General web/court index still optional Brave key.
+- 16 deterministic tests passed (new online result validation, missing browser, manual query links).
+
+Official SDK stdio end-to-end smoke passed after integration: Rospatent and LinkMark found; WHOIS/DNS/FNS/Wayback found. No search API key.
