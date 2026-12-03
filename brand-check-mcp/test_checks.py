@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 import httpx
 from checks import *
+from checks import _online_browser
 
 class Checks(unittest.IsolatedAsyncioTestCase):
     def test_idn(self):
@@ -89,7 +90,13 @@ class Checks(unittest.IsolatedAsyncioTestCase):
 
     async def test_browser_missing(self):
         with patch("checks.asyncio.create_subprocess_exec",side_effect=FileNotFoundError):
-            self.assertEqual((await online_browser("rospatent",["Test"]))[0]["status"],"unavailable")
+            self.assertEqual((await _online_browser("rospatent",["Test"]))[0]["status"],"unavailable")
+
+    async def test_browser_cooldown(self):
+        with patch("checks._provider_busy",set()), patch("checks._provider_next",{}), patch("checks._online_browser",return_value=[result("linkmark","Test",LINKMARK,"found","fixture")]) as provider:
+            self.assertEqual((await online_browser("linkmark",["Test"]))[0]["status"],"found")
+            self.assertEqual((await online_browser("linkmark",["Other"]))[0]["status"],"unavailable")
+            self.assertEqual(provider.await_count,1)
 
     def test_manual_query(self):
         self.assertIn("arbitral-txt=",manual_queries(["Тест"])[0]["court_fulltext"])

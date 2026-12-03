@@ -19,3 +19,5 @@ Replaced CSV snapshot adapters with on-demand free public web UI searches; no re
 - 16 deterministic tests passed (new online result validation, missing browser, manual query links).
 
 Official SDK stdio end-to-end smoke passed after integration: Rospatent and LinkMark found; WHOIS/DNS/FNS/Wayback found. No search API key.
+
+Independent Codex review found query/result correlation, table scope, concurrency/rate limits and buffered output issues. Hardened with completed UI request correlation and count consistency, verified table headers and per-card extraction, per-process provider concurrency/cooldown, capped stream read. Final run: 17 Python tests and 2 Node tests passed; real stdio smoke passed with both Rospatent and LinkMark found. LinkMark's free anonymous search is limited to one query for the primary name per call, no retry; bulk automation permission is not established.

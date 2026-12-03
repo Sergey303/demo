@@ -3,6 +3,7 @@ import asyncio
 import os
 import json
 import signal
+import time
 from pathlib import Path
 import re
 import unicodedata
@@ -265,7 +266,23 @@ def browser_result(provider, name, entry):
     detail += "First page sample; legal status and similarity require review. A zero count does not establish clearance."
     return result(provider, name, source, "found" if total else "not_found", detail, [{k: r[k] for k in fields} for r in rows]) | {"total": total, "sample_size": len(rows)}
 
+_provider_busy = set()
+_provider_next = {}
+
 async def online_browser(provider, names):
+    if provider in _provider_busy or time.monotonic() < _provider_next.get(provider, 0):
+        return [result(provider, n, BROWSER_SOURCES[provider], "unavailable",
+                       "Provider busy or in local cooldown; no retry.") for n in names]
+    _provider_busy.add(provider)
+    try:
+        rows = await _online_browser(provider, names)
+        cooldown = 300 if any(r["status"] == "unavailable" for r in rows) else (60 if provider == "linkmark" else 10)
+        return rows
+    finally:
+        _provider_next[provider] = time.monotonic() + locals().get("cooldown", 300)
+        _provider_busy.discard(provider)
+
+async def _online_browser(provider, names):
     source = BROWSER_SOURCES[provider]
     unavailable = lambda: [result(provider, n, source, "unavailable", "Public browser query unavailable; no registry dump required.") for n in names]
     proc = None
@@ -277,8 +294,13 @@ async def online_browser(provider, names):
                     stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
                     env=env, start_new_session=os.name == "posix")
         async with asyncio.timeout(100 if provider == "rospatent" else 35):
-            output, _ = await proc.communicate()
-        if proc.returncode or len(output) > 100_000:
+            output = bytearray()
+            while chunk := await proc.stdout.read(16384):
+                if len(output) + len(chunk) > 100_000:
+                    raise ValueError("browser output cap")
+                output.extend(chunk)
+            await proc.wait()
+        if proc.returncode:
             return unavailable()
         payload = json.loads(output)
         if not isinstance(payload, list) or len(payload) != len(names):
