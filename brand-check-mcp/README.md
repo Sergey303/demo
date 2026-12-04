@@ -32,7 +32,7 @@ Supply Cyrillic/Latin spellings and phonetic alternatives explicitly (up to 2 al
 |---|---|---|
 | .ru/.рф WHOIS | direct port 43; explicit registry record/absence; bounded response | https://whois.tcinet.ru/ |
 | .com RDAP | direct Verisign registry HTTPS | https://rdap.verisign.com/com/v1/ |
-| DNS | A/AAAA/MX/NS, per-record failure status | configured resolver |
+| DNS | A/AAAA/MX/NS, per-record source and failure status; Google DoH fallback on resolver failures | configured resolver / https://dns.google/resolve |
 | History | Wayback availability API, closest snapshot only | https://archive.org/wayback/available |
 | Web usage | optional Brave Search API | https://api-dashboard.search.brave.com/documentation/services/web-search |
 | FNS EGRUL | direct observed public web form and polling; no CAPTCHA bypass; first page | https://egrul.nalog.ru/ |
@@ -54,3 +54,6 @@ Statuses: found = source returned evidence (not necessarily conflict); not_found
 This is a standalone demo, not part of Enterprise AI or a production legal opinion.
 
 [Verification evidence](EVIDENCE.md).
+
+## Partial results and network failures
+The response includes coverage.status (incomplete or sources_responded), coverage.unresolved, and domain_manual_queries with registrar/registry and archive links. A positive DNS record can coexist with partial coverage. Conflicting DNS negative statuses, alias-to-negative and empty NOERROR without SOA are not accepted as confirmed negatives. Google DNS-over-HTTPS is used only for DNS lookups that the system resolver cannot confirm; this discloses the queried domain to Google and is not an alternative to registry WHOIS/RDAP. Neither DNS absence nor an unavailable source establishes registration availability. Browser failures identify the stage without exposing response content. A passing local suite or successful MCP protocol call does not imply live provider acceptance.

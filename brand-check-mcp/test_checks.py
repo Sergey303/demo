@@ -59,6 +59,54 @@ class Checks(unittest.IsolatedAsyncioTestCase):
         with patch("checks.dns.asyncresolver.Resolver", side_effect=RuntimeError):
             self.assertEqual((await dns_check("a.ru"))["status"], "unavailable")
 
+    def test_doh_correlation(self):
+        good={"Question":[{"name":"a.ru.","type":2}],"Status":3,"TC":False}
+        self.assertEqual(parse_doh(good,"a.ru","NS"),("nxdomain",[]))
+        self.assertRaises(ValueError,parse_doh,good,"b.ru","NS")
+        self.assertRaises(ValueError,parse_doh,{**good,"Status":2},"a.ru","NS")
+        self.assertRaises(ValueError,parse_doh,{**good,"TC":True},"a.ru","NS")
+
+    def test_doh_ambiguous_negative(self):
+        good={"Question":[{"name":"a.ru.","type":2}],"Status":0,"TC":False}
+        self.assertRaises(ValueError,parse_doh,good,"a.ru","NS")
+        soa={"name":"ru.","type":6,"data":"ns.ru. hostmaster.ru. 1 2 3 4 5"}
+        self.assertEqual(parse_doh({**good,"Authority":[soa]},"a.ru","NS"),("noanswer",[]))
+        alias={"name":"a.ru.","type":5,"data":"b.ru."}
+        self.assertRaises(ValueError,parse_doh,{**good,"Status":3,"Answer":[alias]},"a.ru","NS")
+
+    def test_system_negative_alias(self):
+        import dns.message,dns.rrset,dns.rcode
+        q=dns.message.make_query("a.ru.","A")
+        response=dns.message.make_response(q)
+        response.set_rcode(dns.rcode.NXDOMAIN)
+        qname=q.question[0].name
+        exc=dns.resolver.NXDOMAIN(qnames=[qname],responses={qname:response})
+        self.assertEqual(system_negative(exc,"a.ru"),"nxdomain")
+        response.answer.append(dns.rrset.from_text("a.ru.",60,"IN","CNAME","b.ru."))
+        self.assertEqual(system_negative(exc,"a.ru"),"unavailable")
+
+    def test_dns_mixed_and_partial(self):
+        self.assertEqual(dns_status([("A","nxdomain",[],"x"),("NS","noanswer",[],"y")]),"unavailable")
+        hit=result("dns","a.ru","x","found","positive",[{"type":"A","status":"found"},{"type":"NS","status":"unavailable"}])
+        self.assertEqual(coverage_summary([hit])["status"],"incomplete")
+
+    async def test_doh_fallback(self):
+        def mock(req):
+            types=DNS_TYPES
+            return httpx.Response(200,json={"Question":[{"name":"a.ru.","type":types[req.url.params["type"]]}],"Status":3,"TC":False})
+        with patch("checks.dns.asyncresolver.Resolver",side_effect=RuntimeError):
+            async with httpx.AsyncClient(transport=httpx.MockTransport(mock)) as c:
+                r=await dns_check("a.ru",c)
+        self.assertEqual(r["status"],"not_found")
+        self.assertEqual(r["source"],DOH)
+        self.assertIn("does not establish registration",r["detail"])
+
+    def test_coverage_incomplete(self):
+        rows=[result("fns","Test",FNS,"unavailable","timeout"),result("web","Test",BRAVE,"not_configured","no key")]
+        self.assertEqual(coverage_summary(rows)["status"],"incomplete")
+        self.assertEqual(len(coverage_summary(rows)["unresolved"]),2)
+        self.assertIn("domain=a.ru",domain_manual_queries(["a.ru"])[0]["registry"])
+
     async def test_scoped_web_result(self):
         with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY":"fake"}):
             data = {"web":{"results":[{"url":"https://rospatent.gov.ru.evil.example/", "title":"fake"}]}}

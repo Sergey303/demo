@@ -25,6 +25,9 @@ COURTS = "https://kad.arbitr.ru/"
 LAW = "https://www.consultant.ru/document/cons_doc_LAW_64629/2e83c7a3d54808ca80d8f0b2a034caa0f7122b57/"
 WAYBACK = "https://archive.org/wayback/available"
 BRAVE = "https://api.search.brave.com/res/v1/web/search"
+DOH = "https://dns.google/resolve"
+CCTLD_WHOIS = "https://cctld.ru/service/whois/"
+DNS_TYPES = {"A": 1, "AAAA": 28, "MX": 15, "NS": 2}
 WHOIS = {"ru": "whois.tcinet.ru", "xn--p1ai": "whois.tcinet.ru", "com": "whois.verisign-grs.com"}
 MAX_BODY = 1_000_000
 
@@ -131,27 +134,102 @@ async def rdap(client, domain):
     except Exception as exc:
         return result("rdap", domain, source, "unavailable", type(exc).__name__)
 
-async def dns_check(domain):
+def parse_doh(data, domain, kind):
+    question = data.get("Question")
+    qtype = DNS_TYPES[kind]
+    if not isinstance(question, list) or len(question) != 1 or not isinstance(question[0], dict):
+        raise ValueError("missing DNS question")
+    if str(question[0].get("name","")).rstrip(".").lower() != domain.lower() or question[0].get("type") != qtype or data.get("TC") is not False:
+        raise ValueError("mismatched or truncated DNS reply")
+    status = data.get("Status")
+    if type(status) is not int or status not in (0,3):
+        raise ValueError("DNS error")
+    answers = data.get("Answer", [])
+    if not isinstance(answers, list) or any(not isinstance(x,dict) for x in answers):
+        raise ValueError("invalid DNS answer")
+    if status == 3:
+        if answers:
+            raise ValueError("ambiguous DNS alias / NXDOMAIN")
+        return "nxdomain", []
+    # Only accept records explicitly attached to the queried owner. Do not
+    # treat an unrelated record or a CNAME chain as proof of absence.
+    records = [x["data"][:300] for x in answers if x.get("type") == qtype and
+               str(x.get("name","")).rstrip(".").lower() == domain.lower() and isinstance(x.get("data"),str)]
+    if records:
+        return "found", records[:8]
+    if answers:
+        raise ValueError("DNS alias or unexpected answer")
+    authority = data.get("Authority", [])
+    if not isinstance(authority, list) or not any(
+        isinstance(x, dict) and x.get("type") == 6 and
+        isinstance(x.get("name"), str) and
+        (domain.lower() == x["name"].rstrip(".").lower() or
+         domain.lower().endswith("." + x["name"].rstrip(".").lower()) or x["name"] == ".")
+        and isinstance(x.get("data"), str) and x["data"].strip()
+        for x in authority
+    ):
+        raise ValueError("empty DNS reply without SOA")
+    return "noanswer", []
+
+def system_negative(exc, domain):
+    """Accept negatives only for the requested owner, not an alias target."""
+    try:
+        qname = dns.name.from_text(domain + ".")
+        nx = isinstance(exc, dns.resolver.NXDOMAIN)
+        response = exc.response(qname) if nx else exc.response()
+        if (len(response.question) != 1 or response.question[0].name != qname or
+            response.canonical_name() != qname or response.answer):
+            return "unavailable"
+        if nx and response.rcode() == 3:
+            return "nxdomain"
+        if not nx and response.rcode() == 0 and any(
+            rr.rdtype == 6 and qname.is_subdomain(rr.name) for rr in response.authority
+        ):
+            return "noanswer"
+    except Exception:
+        pass
+    return "unavailable"
+
+def dns_status(rows):
+    statuses = {r[1] for r in rows}
+    if "found" in statuses:
+        return "found"
+    if statuses in ({"nxdomain"}, {"noanswer"}):
+        return "not_found"
+    return "unavailable"
+
+async def doh_lookup(client, domain, kind):
+    try:
+        data = await json_request(client, "GET", DOH, params={"name":domain,"type":kind})
+        status, records = parse_doh(data,domain,kind)
+        return kind,status,records,DOH
+    except Exception:
+        return kind,"unavailable",[],DOH
+
+async def dns_check(domain, client=None):
     try:
         resolver = dns.asyncresolver.Resolver()
-    except Exception as exc:
-        return result("dns", domain, "DNS via configured resolver", "unavailable", type(exc).__name__)
+    except Exception:
+        resolver = None
     async def lookup(kind):
         try:
+            if resolver is None:
+                raise RuntimeError("resolver unavailable")
             answer = await resolver.resolve(domain + ".", kind, lifetime=4)
-            return kind, "found", [str(r)[:300] for r in answer][:8]
-        except dns.resolver.NXDOMAIN:
-            return kind, "nxdomain", []
-        except dns.resolver.NoAnswer:
-            return kind, "noanswer", []
+            return kind, "found", [str(r)[:300] for r in answer][:8], "system DNS"
+        except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer) as exc:
+            return kind, system_negative(exc, domain), [], "system DNS"
         except Exception:
-            return kind, "unavailable", []
-    rows = await asyncio.gather(*(lookup(k) for k in ("A", "AAAA", "MX", "NS")))
-    status = "found" if any(r[1] == "found" for r in rows) else (
-        "unavailable" if any(r[1] == "unavailable" for r in rows) else "not_found")
-    return result("dns", domain, "DNS via configured resolver", status,
+            return kind, "unavailable", [], "system DNS"
+    rows = await asyncio.gather(*(lookup(k) for k in DNS_TYPES))
+    if client is not None and any(r[1] == "unavailable" for r in rows):
+        rows = await asyncio.gather(*(doh_lookup(client,domain,r[0]) if r[1] == "unavailable" else asyncio.sleep(0,result=r) for r in rows))
+    status = dns_status(rows)
+    sources = {r[3] for r in rows}
+    source = "DNS via configured resolver" if sources == {"system DNS"} else DOH if sources == {DOH} else "system DNS + " + DOH
+    return result("dns", domain, source, status,
                   "DNS absence does not establish registration availability.",
-                  [dict(type=k, status=s, records=v) for k,s,v in rows])
+                  [dict(type=k, status=s, records=v, source=src) for k,s,v,src in rows])
 
 async def history(client, domain):
     try:
@@ -248,8 +326,10 @@ def browser_result(provider, name, entry):
     source = BROWSER_SOURCES[provider]
     def unavailable():
         return result(provider, name, source, "unavailable", "Public search did not return a verified result; try the website manually.")
-    if not isinstance(entry, dict) or entry.get("name") != name or entry.get("error"):
+    if not isinstance(entry, dict) or entry.get("name") != name:
         return unavailable()
+    if entry.get("error"):
+        return result(provider, name, source, "unavailable", str(entry["error"])[:180])
     total, rows = entry.get("total"), entry.get("rows")
     if type(total) is not int or total < 0 or not isinstance(rows, list) or len(rows) > min(total, 10):
         return unavailable()
@@ -329,6 +409,27 @@ def manual_queries(names):
              "court_index": "https://yandex.ru/search/?" + urlencode({"text": '"' + n + '" товарный знак судебная практика'})}
             for n in names]
 
+def domain_manual_queries(domains):
+    return [{"target":d,"registry": ("https://lookup.icann.org/en/lookup" if d.endswith(".com") else CCTLD_WHOIS+"?"+urlencode({"domain":d})),
+             "history":"https://web.archive.org/web/*/"+d} for d in domains]
+
+def coverage_summary(rows):
+    unresolved = [{"check":r["check"],"target":r["target"],"status":r["status"],"detail":r["detail"]}
+                  for r in rows if r["status"] in {"unavailable","not_configured","partial"}]
+    for r in rows:
+        if r["check"] != "dns" or r["status"] != "found":
+            continue
+        records = r.get("evidence", [])
+        statuses = {e.get("status") for e in records}
+        missing = [e.get("type") for e in records if e.get("status") == "unavailable"]
+        if missing or "nxdomain" in statuses:
+            unresolved.append({"check":"dns","target":r["target"],"status":"partial",
+                               "detail":"Unresolved or contradictory DNS types: " +
+                               (", ".join(str(x) for x in missing) if missing else "NXDOMAIN contradicts positive record")})
+    return {"status":"incomplete" if unresolved else "sources_responded",
+            "unresolved":unresolved,
+            "note":"Source availability is not legal clearance. Sampled results require further review."}
+
 def restrictions(name):
     words = re.findall(r"\w+", normalize(name))
     hints = [w for w in words if w in {"россия", "российская", "российский", "федеральный", "банк", "мосбиржа", "государственный", "russia", "russian", "bank"}]
@@ -356,7 +457,7 @@ async def screen(name, aliases=None, domains=None, classes=None):
         def add(coro, check, target, source):
             checks.append(bounded(coro, check, target, source))
         for domain in domains:
-            add(dns_check(domain), "dns", domain, "DNS via configured resolver")
+            add(dns_check(domain, client), "dns", domain, "DNS via configured resolver")
             add(history(client, domain), "history", domain, WAYBACK)
             if domain.endswith(".com"):
                 add(rdap(client, domain), "rdap", domain, "https://rdap.verisign.com/com/v1/")
@@ -378,9 +479,9 @@ async def screen(name, aliases=None, domains=None, classes=None):
     rows = list(ordinary) + official + secondary
     rows.extend(restrictions(n) for n in names)
     return {"brand": names[0], "variants": names, "domains": domains, "nice_classes": classes or [],
-            "verdict": "not_cleared", "checks": rows,
+            "verdict": "not_cleared", "checks": rows, "coverage":coverage_summary(rows),
             "review": ["Check visual, phonetic and semantic similarity, pending applications, international designations in Russia, priority, related goods/services and current legal status.",
                        "Check commercial designations and company activities, official restrictions and actual court decisions. Class numbers are context, not a filter.",
                        "Confirm domains with registrar. Every external query discloses the candidate to that provider. Do not use confidential candidates without consent."],
             "manual_sources": [ROSPATENT, LINKMARK, BRAND_SEARCH, FNS, WIPO, COURTS, LAW],
-            "manual_queries": manual_queries(names)}
+            "manual_queries": manual_queries(names), "domain_manual_queries":domain_manual_queries(domains)}
