@@ -22,3 +22,20 @@ test('LinkMark request and card cannot borrow data from an adjacent result',()=>
   assert.equal(linkCard({'Свидетельство:':'123'},'действует'),null);
   assert.deepEqual(linkCard({'Свидетельство:':'123','МКТУ:':'9, 42'},'other'),{registration:'123',classes:'9, 42',status:'unknown'});
 });
+test('FNS requires matched public search token and explicit UI confirmation for empty results',()=>{
+  const {fnsToken,fnsRows}=require('./browser_search.cjs');
+  assert.equal(fnsToken({t:'abc',captchaRequired:false}),'abc');
+  assert.equal(fnsToken({t:'abc',captchaRequired:true}),null);
+  assert.equal(fnsToken({t:'../abc'}),null);
+  assert.throws(()=>fnsRows({rows:[]},false));
+  assert.deepEqual(fnsRows({rows:[]},true),[]);
+  assert.throws(()=>fnsRows({rows:[{n:'ООО ТЕСТ'}]},true));
+  assert.deepEqual(fnsRows({rows:[{n:'ООО ТЕСТ',i:'123',o:'456'}]},false),[{name:'ООО ТЕСТ',inn:'123',ogrn:'456'}]);
+});
+test('LinkMark result count accepts Russian numeral inflections',()=>{
+  const {linkCount}=require('./browser_search.cjs');
+  assert.equal(linkCount('Мы нашли:\n1424\nтоварных\nзнака\n894\nзаявки ₽'),1424);
+  assert.equal(linkCount('Мы нашли:\n1\nтоварный\nзнак'),1);
+  assert.equal(linkCount('Мы нашли:\n1645\nтоварных\nзнаков'),1645);
+  assert.throws(()=>linkCount('Мы нашли: 12 заявок'));
+});

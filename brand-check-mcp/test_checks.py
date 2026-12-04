@@ -136,6 +136,25 @@ class Checks(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(browser_result("rospatent","Тест",{**good,"total":0,"rows":[]})["status"],"not_found")
         self.assertEqual(browser_result("linkmark","Тест",{"name":"Тест","total":1,"rows":[{"registration":"123","classes":"9,42","status":"действует"}]})["status"],"found")
 
+    def test_fns_browser_confirmed_empty(self):
+        good={"name":"Test","total":0,"rows":[],"confirmed_ui":True}
+        self.assertEqual(browser_result("fns","Test",good)["status"],"not_found")
+        self.assertEqual(browser_result("fns","Test",{**good,"confirmed_ui":False})["status"],"unavailable")
+        self.assertEqual(browser_result("fns","Other",good)["status"],"unavailable")
+        positive={**good,"total":1,"rows":[{"name":"ООО ТЕСТ","inn":"123","ogrn":"456"}]}
+        self.assertEqual(browser_result("fns","Test",positive)["status"],"found")
+
+    async def test_rdc_official_queries_serial(self):
+        events=[]
+        async def fake(provider,names):
+            events.append(provider+" start")
+            await asyncio.sleep(0)
+            events.append(provider+" finish")
+            return []
+        with patch.dict(os.environ,{"BRAND_BROWSER_CDP":"http://127.0.0.1:9222"}), patch("checks.online_browser",fake):
+            await official_checks(["Test"])
+        self.assertEqual(events,["fns start","fns finish","rospatent start","rospatent finish"])
+
     async def test_browser_missing(self):
         with patch("checks.asyncio.create_subprocess_exec",side_effect=FileNotFoundError):
             self.assertEqual((await _online_browser("rospatent",["Test"]))[0]["status"],"unavailable")

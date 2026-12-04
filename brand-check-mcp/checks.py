@@ -316,10 +316,11 @@ async def web_search(client, name, check, scope=""):
         return result(check, name, source, "unavailable", type(exc).__name__)
 
 BROWSER_SCRIPT = Path(__file__).resolve().with_name("browser_search.cjs")
-BROWSER_SOURCES = {"rospatent": ROSPATENT, "linkmark": LINKMARK}
+BROWSER_SOURCES = {"rospatent": ROSPATENT, "linkmark": LINKMARK, "fns": FNS}
 BROWSER_FIELDS = {
     "rospatent": ("application", "registration", "kind", "filed", "registered", "holder"),
     "linkmark": ("registration", "classes", "status"),
+    "fns": ("name", "ogrn", "inn"),
 }
 
 def browser_result(provider, name, entry):
@@ -335,14 +336,16 @@ def browser_result(provider, name, entry):
         return unavailable()
     if provider == "rospatent" and (entry.get("datasets") != ["ТЗ РФ", "Общеизвестные ТЗ РФ", "Международные ТЗ"] or entry.get("mode") != "fuzzy spelling"):
         return unavailable()
+    if provider == "fns" and entry.get("confirmed_ui") is not True:
+        return unavailable()
     fields = BROWSER_FIELDS[provider]
-    required = ("application", "kind") if provider == "rospatent" else ("registration", "classes")
+    required = ("application", "kind") if provider == "rospatent" else ("name",) if provider == "fns" else ("registration", "classes")
     if any(not isinstance(row, dict) or any(not isinstance(row.get(k), str) or len(row[k]) > 300 for k in fields) or any(not row[k].strip() for k in required) for row in rows):
         return unavailable()
     if total > 0 and not rows:
         return unavailable()
     detail = ("Official public search: Russian, well-known and international marks; fuzzy spelling, including returned applications. "
-              if provider == "rospatent" else "Free search of registered marks only; paid application details not requested. ")
+              if provider == "rospatent" else "Official FNS public UI; returned page only, explicit empty-result marker checked. " if provider == "fns" else "Free search of registered marks only; paid application details not requested. ")
     detail += "First page sample; legal status and similarity require review. A zero count does not establish clearance."
     return result(provider, name, source, "found" if total else "not_found", detail, [{k: r[k] for k in fields} for r in rows]) | {"total": total, "sample_size": len(rows)}
 
@@ -369,27 +372,22 @@ async def _online_browser(provider, names):
     env = os.environ.copy()
     if not env.get("PLAYWRIGHT_BROWSERS_PATH") and Path("/ms-playwright").is_dir():
         env["PLAYWRIGHT_BROWSERS_PATH"] = "/ms-playwright"
+    output = bytearray()
     try:
         proc = await asyncio.create_subprocess_exec("node", str(BROWSER_SCRIPT), json.dumps(names, ensure_ascii=False), provider,
                     stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
                     env=env, start_new_session=os.name == "posix")
-        async with asyncio.timeout(100 if provider == "rospatent" else 35):
-            output = bytearray()
+        timeout = (55 if env.get("BRAND_BROWSER_CDP") else 100) if provider in ("rospatent", "fns") else 35
+        async with asyncio.timeout(timeout):
             while chunk := await proc.stdout.read(16384):
                 if len(output) + len(chunk) > 100_000:
-                    raise ValueError("browser output cap")
+                    return unavailable()
                 output.extend(chunk)
             await proc.wait()
-        if proc.returncode:
-            return unavailable()
-        payload = json.loads(output)
-        if not isinstance(payload, list) or len(payload) != len(names):
-            return unavailable()
-        return [browser_result(provider, n, entry) for n, entry in zip(names, payload)]
     except asyncio.CancelledError:
         raise
     except (OSError, ValueError, TimeoutError):
-        return unavailable()
+        pass
     finally:
         if proc is not None and proc.returncode is None:
             try:
@@ -400,6 +398,20 @@ async def _online_browser(provider, names):
             except ProcessLookupError:
                 pass
             await proc.wait()
+
+    # Process only newline-terminated entries and retain earlier confirmed
+    # results if a later alias times out. Never accept a mismatched target.
+    lines=bytes(output).split(b"\n")[:-1]
+    if len(lines)>len(names):
+        return unavailable()
+    rows=unavailable()
+    for i,line in enumerate(lines):
+        try:
+            rows[i]=browser_result(provider,names[i],json.loads(line))
+        except (ValueError,TypeError):
+            break
+    return rows
+
 
 def manual_queries(names):
     return [{"target": n,
@@ -444,6 +456,16 @@ async def bounded(coro, check, target, source):
     except Exception as exc:
         return result(check, target, source, "unavailable", type(exc).__name__)
 
+async def official_checks(names):
+    # Do not open competing official-site pages on the same RDC connection.
+    if os.getenv("BRAND_BROWSER_CDP"):
+        companies = await online_browser("fns", names)
+        official = await online_browser("rospatent", names)
+    else:
+        companies, official = await asyncio.gather(
+            online_browser("fns", names), online_browser("rospatent", names))
+    return official, companies
+
 async def screen(name, aliases=None, domains=None, classes=None):
     if len(aliases or []) > 2 or len(domains or []) > 6:
         raise ValueError("At most two aliases and six domains")
@@ -464,19 +486,18 @@ async def screen(name, aliases=None, domains=None, classes=None):
             else:
                 add(whois(domain), "whois", domain, "whois://" + WHOIS[domain.split(".")[-1]])
         for n in names:
-            add(fns(client, n), "fns", n, FNS)
             add(web_search(client, n, "web"), "web", n, BRAVE)
             for check, scope in [
                 ("trademark_index", "site:rospatent.gov.ru OR site:fips.ru"),
                 ("court_index", "site:kad.arbitr.ru OR site:ipc.arbitr.ru OR site:sudact.ru"),
                 ("international_index", "site:branddb.wipo.int OR site:euipo.europa.eu")]:
                 add(web_search(client, n, check, scope), check, n, BRAVE)
-        ordinary, official, secondary = await asyncio.gather(
+        ordinary, (official, companies), secondary = await asyncio.gather(
             asyncio.gather(*checks),
-            online_browser("rospatent", names),
+            official_checks(names),
             online_browser("linkmark", names[:1]),
         )
-    rows = list(ordinary) + official + secondary
+    rows = list(ordinary) + official + secondary + companies
     rows.extend(restrictions(n) for n in names)
     return {"brand": names[0], "variants": names, "domains": domains, "nice_classes": classes or [],
             "verdict": "not_cleared", "checks": rows, "coverage":coverage_summary(rows),

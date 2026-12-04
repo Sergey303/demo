@@ -26,6 +26,13 @@ function linkSubmission(raw,name) {
   const values=new URLSearchParams(raw||'').getAll('search').filter(Boolean);
   return values.length===1 && values[0]===name;
 }
+function linkCount(summary) {
+  const match=summary.match(/Мы нашли:\s*([0-9\s]+?)\s*товарн(?:ых|ый)\s*знак(?:ов|а)?(?:\s|$)/i);
+  if(!match)throw Error('Missing result count');
+  const total=Number(match[1].replace(/\s/g,''));
+  if(!Number.isSafeInteger(total)||total<0)throw Error('Bad count');
+  return total;
+}
 function linkCard(fields, statusText) {
   const id=fields['Свидетельство:'], classes=fields['МКТУ:'];
   if(!/^\d+$/.test(id||'') || !/^\d+(?:\s*,\s*\d+)*$/.test(classes||'')) return null;
@@ -102,10 +109,7 @@ async function linkmark(browser,name) {
     await marker.waitFor({timeout:5000});
     if(await input.inputValue()!==name) throw Error('Query changed');
     const summary=await marker.evaluate(e=>e.closest('.we-find').parentElement.innerText.slice(0,1000));
-    const match=summary.match(/Мы нашли:\s*([0-9\s]+?)\s*товарных\s*знаков/i);
-    if(!match) throw Error('Missing result count');
-    const total=Number(match[1].replace(/\s/g,''));
-    if(!Number.isSafeInteger(total)||total<0) throw Error('Bad count');
+    const total=linkCount(summary);
     const cards=await page.locator('.result-div-item').evaluateAll(es=>es.slice(0,10).map(e=>{
       const tables=e.querySelectorAll('.result-div-item-v2 table');
       if(tables.length!==1) return null;
@@ -124,25 +128,99 @@ async function linkmark(browser,name) {
   finally {await page.close();}
 }
 
+const FNS = 'https://egrul.nalog.ru/';
+const FNS_EMPTY = 'По заданным критериям поиска данных не найдено.';
+function fnsToken(data) {
+  return data && !data.captchaRequired && !data.error && typeof data.t==='string' &&
+    /^[A-Za-z0-9_-]{1,512}$/.test(data.t) ? data.t : null;
+}
+function fnsRows(data,emptyVisible) {
+  if (!data || data.captchaRequired || data.error || data.errors ||
+      !Array.isArray(data.rows) || data.rows.some(r=>!r||typeof r.n!=='string'||!r.n.trim()))
+    throw Error('Unexpected FNS result');
+  if ((data.rows.length===0)!==emptyVisible) throw Error('FNS UI and payload disagree');
+  return data.rows.slice(0,10).map(r=>({name:r.n.slice(0,300),
+    ogrn:typeof r.o==='string'?r.o.slice(0,30):'',inn:typeof r.i==='string'?r.i.slice(0,30):''}));
+}
+async function fnsSearch(browser,name) {
+  const page=await browser.newPage();
+  page.setDefaultTimeout(5000);
+  let stage='navigation';
+  try {
+    await page.goto(FNS,{waitUntil:'domcontentloaded',timeout:20000});
+    stage='search form';
+    const input=page.locator('#query'), panel=page.locator('#resultPanel');
+    const marker=panel.getByText(/^Результаты поиска$/i);
+    const empty=panel.getByText(FNS_EMPTY,{exact:true});
+    if(await marker.first().isVisible() || await empty.first().isVisible()) throw Error('Pre-existing result');
+    await input.fill(name);
+    stage='query completion';
+    const started=page.waitForResponse(r=>r.url()===FNS&&r.ok()&&r.request().method()==='POST'&&
+      new URLSearchParams(r.request().postData()||'').get('query')===name,{timeout:18000}).then(async r=>{
+        const token=fnsToken(await r.json());
+        if(!token)throw Error('Unverified or challenged FNS submission');
+        return token;
+      });
+    const received=page.waitForResponse(async r=>{
+      if(!r.ok()||r.request().method()!=='GET'||!r.url().startsWith(FNS+'search-result/'))return false;
+      const token=await started;
+      return !!token&&new URL(r.url()).pathname==='/search-result/'+token;
+    },{timeout:25000});
+    const [,response]=await Promise.all([started,received,page.locator('#btnSearch').click()]);
+    stage='result parsing';
+    await marker.first().waitFor({timeout:10000});
+    const payload=await response.json();
+    if(!Array.isArray(payload.rows))throw Error('Unexpected FNS data');
+    if(!payload.rows.length) {
+      await empty.waitFor({timeout:5000});
+      if(await panel.locator('.res-row').count())throw Error('Unexpected rows in empty result');
+    } else {
+      const cards=panel.locator('.res-row');
+      await cards.first().waitFor({timeout:5000});
+      const rowsToVerify=payload.rows.slice(0,10);
+      for(let i=0;i<rowsToVerify.length;i++) {
+        const row=rowsToVerify[i], card=cards.nth(i);
+        await card.getByText(row.n,{exact:true}).first().waitFor({timeout:5000});
+        const id=String(row.o||row.i||'');
+        if(!/^\d{10,15}$/.test(id)||!(await card.locator('.res-text').innerText()).includes(id))
+          throw Error('FNS rendered record identifier mismatch');
+      }
+    }
+    if(await input.inputValue()!==name)throw Error('Query changed');
+    const rows=fnsRows(payload,await empty.isVisible());
+    return {name,total:payload.rows.length,rows,confirmed_ui:true};
+  }catch(e){return {name,error:'FNS public UI failed at '+stage+(e.name==='TimeoutError'?' (timeout)':' (unverified response)')};}
+  finally{await page.close();}
+}
+
 async function main() {
   const names=JSON.parse(process.argv[2]), provider=process.argv[3];
-  if(!['rospatent','linkmark'].includes(provider)) throw Error('Invalid provider');
+  if(!['rospatent','linkmark','fns'].includes(provider)) throw Error('Invalid provider');
   if(!Array.isArray(names)||names.length<1||names.length>3||names.some(n=>typeof n!=='string'||n.length>80)) throw Error('Invalid input');
   if(provider==='linkmark'&&names.length!==1) throw Error('One free query only');
-  const browser=await chromium.launch({headless:true});
+  // Explicit loopback-only connection, used on RDC for the public official sites.
+  // Never read cookies, inspect other tabs or use the persistent profile for LinkMark.
+  const cdp=provider!=='linkmark'&&process.env.BRAND_BROWSER_CDP;
+  if(cdp && cdp!=='http://127.0.0.1:9222')throw Error('Only the configured local RDC endpoint is supported');
+  const browser=cdp?await chromium.connectOverCDP(cdp,{timeout:5000}):
+    await chromium.launch({headless:true,args:provider==='fns'?['--dns-over-https-mode=secure','--dns-over-https-templates=https://cloudflare-dns.com/dns-query']:[]});
+  const pageHost=cdp?browser.contexts()[0]:browser;
+  if(!pageHost)throw Error('Browser context unavailable');
   try {
-    const output=[];
-    for(const name of names) {
-      const entry=await (provider==='linkmark'?linkmark(browser,name):search(browser,name));
-      output.push(entry);
-      // Stop this source at the first challenge, throttling or unknown response.
+    for(let i=0;i<names.length;i++) {
+      const name=names[i];
+      let entry;
+      try {
+        entry=await (provider==='linkmark'?linkmark(pageHost,name):provider==='fns'?fnsSearch(pageHost,name):search(pageHost,name));
+      } catch(e) {entry={name,error:'Browser page lifecycle failed'};}
+      process.stdout.write(JSON.stringify(entry)+'\n');
+      // Stop after source failure; preserve all earlier completed queries.
       if(entry.error) {
-        for(const n of names.slice(output.length)) output.push({name:n,error:'Stopped after source error'});
+        for(const n of names.slice(i+1)) process.stdout.write(JSON.stringify({name:n,error:'Stopped after source error'})+'\n');
         break;
       }
     }
-    process.stdout.write(JSON.stringify(output));
   } finally {await browser.close();}
 }
-module.exports={rpSubmission,rpCount,linkSubmission,linkCard};
+module.exports={rpSubmission,rpCount,linkSubmission,linkCard,linkCount,fnsToken,fnsRows};
 if(require.main===module) main().catch(()=>{process.exitCode=1;});
