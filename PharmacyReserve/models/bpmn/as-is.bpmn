@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='utf-8'?>
+<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:d="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/BPMN/20100524/DI" id="Definitions" targetNamespace="urn:pharmacy-reserve:as-is">
+  <b:collaboration id="Collaboration">
+    <b:participant id="Buyer" name="Покупатель · внешний пул" />
+    <b:participant id="System" name="Аптека · ручной процесс (гипотеза)" processRef="Process" />
+    <b:messageFlow id="M0" sourceRef="Buyer" targetRef="Start" name="запрос" />
+    <b:messageFlow id="M1" sourceRef="No" targetRef="Buyer" name="отказ" />
+    <b:messageFlow id="M2" sourceRef="Promise" targetRef="Buyer" name="обещание" />
+    <b:messageFlow id="M3" sourceRef="Buyer" targetRef="Cancel" name="отмена" />
+    <b:messageFlow id="M4" sourceRef="Buyer" targetRef="Visit" name="визит" />
+    <b:messageFlow id="M5" sourceRef="Lost" targetRef="Buyer" name="товар отсутствует" />
+  </b:collaboration>
+  <b:process id="Process" isExecutable="false">
+    <b:laneSet id="Lanes">
+      <b:lane id="Desk" name="Приём запроса">
+        <b:flowNodeRef>Start</b:flowNodeRef>
+        <b:flowNodeRef>Record</b:flowNodeRef>
+        <b:flowNodeRef>Decide</b:flowNodeRef>
+        <b:flowNodeRef>No</b:flowNodeRef>
+        <b:flowNodeRef>Promise</b:flowNodeRef>
+        <b:flowNodeRef>Wait</b:flowNodeRef>
+        <b:flowNodeRef>Cancel</b:flowNodeRef>
+        <b:flowNodeRef>Expire</b:flowNodeRef>
+        <b:flowNodeRef>Visit</b:flowNodeRef>
+        <b:flowNodeRef>EndNo</b:flowNodeRef>
+        <b:flowNodeRef>EndCancel</b:flowNodeRef>
+      </b:lane>
+      <b:lane id="Shelf" name="Остаток и выдача">
+        <b:flowNodeRef>Check</b:flowNodeRef>
+        <b:flowNodeRef>Recheck</b:flowNodeRef>
+        <b:flowNodeRef>Can</b:flowNodeRef>
+        <b:flowNodeRef>Give</b:flowNodeRef>
+        <b:flowNodeRef>Lost</b:flowNodeRef>
+        <b:flowNodeRef>EndGive</b:flowNodeRef>
+        <b:flowNodeRef>EndLost</b:flowNodeRef>
+      </b:lane>
+    </b:laneSet>
+    <b:startEvent id="Start" name="Запрос">
+      <b:outgoing>F0</b:outgoing>
+      <b:messageEventDefinition />
+    </b:startEvent>
+    <b:userTask id="Record" name="Записать запрос">
+      <b:incoming>F0</b:incoming>
+      <b:outgoing>F1</b:outgoing>
+    </b:userTask>
+    <b:userTask id="Check" name="Проверить остаток вручную">
+      <b:incoming>F1</b:incoming>
+      <b:outgoing>F2</b:outgoing>
+    </b:userTask>
+    <b:exclusiveGateway id="Decide" name="Есть?">
+      <b:incoming>F2</b:incoming>
+      <b:outgoing>F3</b:outgoing>
+      <b:outgoing>F4</b:outgoing>
+    </b:exclusiveGateway>
+    <b:sendTask id="No" name="Сообщить отказ">
+      <b:incoming>F3</b:incoming>
+      <b:outgoing>F5</b:outgoing>
+    </b:sendTask>
+    <b:endEvent id="EndNo" name="Отказ">
+      <b:incoming>F5</b:incoming>
+    </b:endEvent>
+    <b:sendTask id="Promise" name="Сообщить обещание">
+      <b:incoming>F4</b:incoming>
+      <b:outgoing>F6</b:outgoing>
+    </b:sendTask>
+    <b:eventBasedGateway id="Wait" name="Ждать">
+      <b:incoming>F6</b:incoming>
+      <b:outgoing>F7</b:outgoing>
+      <b:outgoing>F8</b:outgoing>
+      <b:outgoing>F9</b:outgoing>
+    </b:eventBasedGateway>
+    <b:intermediateCatchEvent id="Cancel" name="Отмена">
+      <b:incoming>F7</b:incoming>
+      <b:outgoing>F10</b:outgoing>
+      <b:messageEventDefinition />
+    </b:intermediateCatchEvent>
+    <b:intermediateCatchEvent id="Expire" name="Таймаут">
+      <b:incoming>F8</b:incoming>
+      <b:outgoing>F11</b:outgoing>
+      <b:timerEventDefinition>
+        <b:timeDate>expiresAt</b:timeDate>
+      </b:timerEventDefinition>
+    </b:intermediateCatchEvent>
+    <b:intermediateCatchEvent id="Visit" name="Визит">
+      <b:incoming>F9</b:incoming>
+      <b:outgoing>F12</b:outgoing>
+      <b:messageEventDefinition />
+    </b:intermediateCatchEvent>
+    <b:endEvent id="EndCancel" name="Закрыто">
+      <b:incoming>F10</b:incoming>
+      <b:incoming>F11</b:incoming>
+    </b:endEvent>
+    <b:userTask id="Recheck" name="Пересчитать">
+      <b:incoming>F12</b:incoming>
+      <b:outgoing>F13</b:outgoing>
+    </b:userTask>
+    <b:exclusiveGateway id="Can" name="Осталось?">
+      <b:incoming>F13</b:incoming>
+      <b:outgoing>F14</b:outgoing>
+      <b:outgoing>F15</b:outgoing>
+    </b:exclusiveGateway>
+    <b:userTask id="Give" name="Выдать">
+      <b:incoming>F14</b:incoming>
+      <b:outgoing>F16</b:outgoing>
+    </b:userTask>
+    <b:sendTask id="Lost" name="Сообщить расхождение">
+      <b:incoming>F15</b:incoming>
+      <b:outgoing>F17</b:outgoing>
+    </b:sendTask>
+    <b:endEvent id="EndGive" name="Выдано">
+      <b:incoming>F16</b:incoming>
+    </b:endEvent>
+    <b:endEvent id="EndLost" name="Нет товара">
+      <b:incoming>F17</b:incoming>
+    </b:endEvent>
+    <b:sequenceFlow id="F0" sourceRef="Start" targetRef="Record" />
+    <b:sequenceFlow id="F1" sourceRef="Record" targetRef="Check" />
+    <b:sequenceFlow id="F2" sourceRef="Check" targetRef="Decide" />
+    <b:sequenceFlow id="F3" sourceRef="Decide" targetRef="No" name="нет" />
+    <b:sequenceFlow id="F4" sourceRef="Decide" targetRef="Promise" name="да" />
+    <b:sequenceFlow id="F5" sourceRef="No" targetRef="EndNo" />
+    <b:sequenceFlow id="F6" sourceRef="Promise" targetRef="Wait" />
+    <b:sequenceFlow id="F7" sourceRef="Wait" targetRef="Cancel" />
+    <b:sequenceFlow id="F8" sourceRef="Wait" targetRef="Expire" />
+    <b:sequenceFlow id="F9" sourceRef="Wait" targetRef="Visit" />
+    <b:sequenceFlow id="F10" sourceRef="Cancel" targetRef="EndCancel" />
+    <b:sequenceFlow id="F11" sourceRef="Expire" targetRef="EndCancel" />
+    <b:sequenceFlow id="F12" sourceRef="Visit" targetRef="Recheck" />
+    <b:sequenceFlow id="F13" sourceRef="Recheck" targetRef="Can" />
+    <b:sequenceFlow id="F14" sourceRef="Can" targetRef="Give" name="да" />
+    <b:sequenceFlow id="F15" sourceRef="Can" targetRef="Lost" name="нет" />
+    <b:sequenceFlow id="F16" sourceRef="Give" targetRef="EndGive" />
+    <b:sequenceFlow id="F17" sourceRef="Lost" targetRef="EndLost" />
+  </b:process>
+  <di:BPMNDiagram id="Diagram">
+    <di:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <di:BPMNShape id="Buyer_di" bpmnElement="Buyer" isHorizontal="true">
+        <dc:Bounds x="15" y="15" width="1320" height="50" />
+      </di:BPMNShape>
+      <di:BPMNShape id="System_di" bpmnElement="System" isHorizontal="true">
+        <dc:Bounds x="15" y="120" width="1320" height="470" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Desk_di" bpmnElement="Desk" isHorizontal="true">
+        <dc:Bounds x="35" y="120" width="1300" height="220" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Shelf_di" bpmnElement="Shelf" isHorizontal="true">
+        <dc:Bounds x="35" y="340" width="1300" height="250" />
+      </di:BPMNShape>
+      <di:BPMNEdge id="F0_di" bpmnElement="F0">
+        <d:waypoint x="116" y="225" />
+        <d:waypoint x="150" y="225" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F1_di" bpmnElement="F1">
+        <d:waypoint x="284" y="225" />
+        <d:waypoint x="372" y="225" />
+        <d:waypoint x="372" y="405" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F2_di" bpmnElement="F2">
+        <d:waypoint x="439" y="431" />
+        <d:waypoint x="500" y="431" />
+        <d:waypoint x="500" y="245" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F3_di" bpmnElement="F3">
+        <d:waypoint x="500" y="205" />
+        <d:waypoint x="500" y="166" />
+        <d:waypoint x="550" y="166" />
+        <di:BPMNLabel>
+          <dc:Bounds x="514.5" y="149.0" width="21" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F4_di" bpmnElement="F4">
+        <d:waypoint x="520" y="225" />
+        <d:waypoint x="550" y="225" />
+        <di:BPMNLabel>
+          <dc:Bounds x="528.0" y="208.0" width="14" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F5_di" bpmnElement="F5">
+        <d:waypoint x="684" y="166" />
+        <d:waypoint x="740" y="166" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F6_di" bpmnElement="F6">
+        <d:waypoint x="684" y="225" />
+        <d:waypoint x="725" y="225" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F7_di" bpmnElement="F7">
+        <d:waypoint x="745" y="205" />
+        <d:waypoint x="745" y="195" />
+        <d:waypoint x="898" y="195" />
+        <d:waypoint x="898" y="180" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F8_di" bpmnElement="F8">
+        <d:waypoint x="765" y="225" />
+        <d:waypoint x="880" y="225" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F9_di" bpmnElement="F9">
+        <d:waypoint x="745" y="245" />
+        <d:waypoint x="745" y="288" />
+        <d:waypoint x="880" y="288" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F10_di" bpmnElement="F10">
+        <d:waypoint x="916" y="162" />
+        <d:waypoint x="1090" y="162" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F11_di" bpmnElement="F11">
+        <d:waypoint x="916" y="225" />
+        <d:waypoint x="1108" y="225" />
+        <d:waypoint x="1108" y="191" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F12_di" bpmnElement="F12">
+        <d:waypoint x="898" y="306" />
+        <d:waypoint x="898" y="405" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F13_di" bpmnElement="F13">
+        <d:waypoint x="974" y="431" />
+        <d:waypoint x="1000" y="431" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F14_di" bpmnElement="F14">
+        <d:waypoint x="1020" y="411" />
+        <d:waypoint x="1020" y="399" />
+        <d:waypoint x="1070" y="399" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1038.0" y="382.0" width="14" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F15_di" bpmnElement="F15">
+        <d:waypoint x="1020" y="451" />
+        <d:waypoint x="1020" y="516" />
+        <d:waypoint x="1070" y="516" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1034.5" y="499.0" width="21" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F16_di" bpmnElement="F16">
+        <d:waypoint x="1204" y="399" />
+        <d:waypoint x="1250" y="399" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F17_di" bpmnElement="F17">
+        <d:waypoint x="1204" y="516" />
+        <d:waypoint x="1250" y="516" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M0_di" bpmnElement="M0">
+        <d:waypoint x="98" y="65" />
+        <d:waypoint x="98" y="207" />
+        <di:BPMNLabel>
+          <dc:Bounds x="77.0" y="119.0" width="42" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M1_di" bpmnElement="M1">
+        <d:waypoint x="595" y="140" />
+        <d:waypoint x="595" y="65" />
+        <di:BPMNLabel>
+          <dc:Bounds x="577.5" y="85.5" width="35" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M2_di" bpmnElement="M2">
+        <d:waypoint x="650" y="199" />
+        <d:waypoint x="650" y="65" />
+        <di:BPMNLabel>
+          <dc:Bounds x="622.0" y="115.0" width="56" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M3_di" bpmnElement="M3">
+        <d:waypoint x="898" y="65" />
+        <d:waypoint x="898" y="144" />
+        <di:BPMNLabel>
+          <dc:Bounds x="877.0" y="87.5" width="42" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M4_di" bpmnElement="M4">
+        <d:waypoint x="990" y="65" />
+        <d:waypoint x="990" y="288" />
+        <d:waypoint x="916" y="288" />
+        <di:BPMNLabel>
+          <dc:Bounds x="935.5" y="271.0" width="35" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M5_di" bpmnElement="M5">
+        <d:waypoint x="1204" y="505" />
+        <d:waypoint x="1225" y="505" />
+        <d:waypoint x="1225" y="65" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1165.5" y="268.0" width="119" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="80" y="207" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="38.0" y="246" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Record_di" bpmnElement="Record">
+        <dc:Bounds x="150" y="199" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="305" y="405" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Decide_di" bpmnElement="Decide" isMarkerVisible="true">
+        <dc:Bounds x="480" y="205" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="440.0" y="248" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="No_di" bpmnElement="No">
+        <dc:Bounds x="550" y="140" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="EndNo_di" bpmnElement="EndNo">
+        <dc:Bounds x="740" y="148" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="698.0" y="187" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Promise_di" bpmnElement="Promise">
+        <dc:Bounds x="550" y="199" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Wait_di" bpmnElement="Wait">
+        <dc:Bounds x="725" y="205" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="685.0" y="248" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Cancel_di" bpmnElement="Cancel">
+        <dc:Bounds x="880" y="144" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="838.0" y="183" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Expire_di" bpmnElement="Expire">
+        <dc:Bounds x="880" y="207" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="838.0" y="246" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Visit_di" bpmnElement="Visit">
+        <dc:Bounds x="880" y="270" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="838.0" y="309" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="EndCancel_di" bpmnElement="EndCancel">
+        <dc:Bounds x="1090" y="155" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1048.0" y="194" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Recheck_di" bpmnElement="Recheck">
+        <dc:Bounds x="840" y="405" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Can_di" bpmnElement="Can" isMarkerVisible="true">
+        <dc:Bounds x="1000" y="411" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="960.0" y="454" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Give_di" bpmnElement="Give">
+        <dc:Bounds x="1070" y="373" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Lost_di" bpmnElement="Lost">
+        <dc:Bounds x="1070" y="490" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="EndGive_di" bpmnElement="EndGive">
+        <dc:Bounds x="1250" y="381" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1208.0" y="420" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="EndLost_di" bpmnElement="EndLost">
+        <dc:Bounds x="1250" y="498" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1208.0" y="537" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+    </di:BPMNPlane>
+  </di:BPMNDiagram>
+</b:definitions>

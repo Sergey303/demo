@@ -30,6 +30,14 @@ These project folders contain **original engineering examples, not claims of com
 
 See the [portfolio verification and improvement register](docs/PORTFOLIO-REVIEW.md) for current evidence boundaries and prioritized follow-ups across all examples.
 
+## Three applied engineering and analysis examples
+
+| Project | Reviewer route |
+| --- | --- |
+| [Pharmacy Reserve](PharmacyReserve/README.md) | System analysis, BPMN/UML/C4, OpenAPI, independently reviewed requirements, 13 real HTTP/PostgreSQL scenarios |
+| [Training Simulator](TrainingSimulator/README.md) | C# math, OpenTK/OpenGL, collision, replay, 10 tests and real software-rendered graphics; Windows GPU acceptance open |
+| [AI Data Quality Lab](AIDataQualityLab/README.md) | Synthetic DWH, metric semantics, model error analysis, SQL policy, 19 PostgreSQL-backed tests; full live assistant loop remains open |
+
 ## Edge architecture labs — three independent engineering projects
 
 Three related but separate demonstrations of **routing, API resilience, ML inference and safe AI-assisted decisions**. These are scoped portfolio labs, **not a deployed cloud anti-DDoS platform**.

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Training Simulator scenario v1",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "objective",
+    "world",
+    "start",
+    "halfSize",
+    "goal",
+    "barriers",
+    "speed",
+    "acceleration",
+    "minHeight",
+    "maxHeight",
+    "goalSpeed",
+    "dwellTicks",
+    "timeTicks",
+    "points"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[ -~]+$"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[ -~]+$"
+    },
+    "world": {
+      "$ref": "#/$defs/box"
+    },
+    "start": {
+      "$ref": "#/$defs/vector"
+    },
+    "halfSize": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 1000
+      }
+    },
+    "goal": {
+      "$ref": "#/$defs/box"
+    },
+    "barriers": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/barrier"
+      }
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 120
+    },
+    "acceleration": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 7200
+    },
+    "minHeight": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+    },
+    "maxHeight": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+    },
+    "goalSpeed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "dwellTicks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36000
+    },
+    "timeTicks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36000
+    },
+    "points": {
+      "type": "object",
+      "required": [
+        "initial",
+        "collision",
+        "forbidden",
+        "limit",
+        "timeout"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "initial": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "collision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "forbidden": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -1000,
+        "maximum": 1000
+      }
+    },
+    "box": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/vector"
+        },
+        "max": {
+          "$ref": "#/$defs/vector"
+        }
+      }
+    },
+    "barrier": {
+      "type": "object",
+      "required": [
+        "id",
+        "bounds",
+        "forbidden"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[ -?A-~][ -~]*$"
+        },
+        "bounds": {
+          "$ref": "#/$defs/box"
+        },
+        "forbidden": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

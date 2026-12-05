@@ -1,0 +1,321 @@
+{
+  "info": {
+    "name": "Pharmacy Reserve P0 disposable",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Reset disposable fixture",
+      "request": {
+        "method": "POST",
+        "url": "{{testUrl}}/internal/test/reset",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{testToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/pharmacies/P1/availability?productId=A",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              "pm.test(\"available=5\", () => pm.expect(pm.response.json().available).to.eql(5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reservations",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-demo"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pharmacyId\": \"P1\", \"lines\": [{\"productId\": \"A\", \"qty\": 2}, {\"productId\": \"B\", \"qty\": 1}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              "const r=pm.response.json(); pm.collectionVariables.set(\"id\",r.id); pm.collectionVariables.set(\"first\",pm.response.text());"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replay create",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reservations",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-demo"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pharmacyId\": \"P1\", \"lines\": [{\"productId\": \"A\", \"qty\": 2}, {\"productId\": \"B\", \"qty\": 1}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              "pm.test(\"Same snapshot\", () => pm.expect(pm.response.text()).to.eql(pm.collectionVariables.get(\"first\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Changed payload under same key",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reservations",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-demo"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pharmacyId\": \"P1\", \"lines\": [{\"productId\": \"A\", \"qty\": 1}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              "pm.test(\"Mismatch\", () => pm.expect(pm.response.json().code).to.eql(\"IDEMPOTENCY_MISMATCH\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hidden reservation",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reservations/{{id}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{otherToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wrong role collect",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reservations/{{id}}/collect",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"eventId\": \"00000000-0000-4000-8000-000000000002\", \"expectedVersion\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancel",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reservations/{{id}}/cancel",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              "pm.test(\"Cancelled\", () => pm.expect(pm.response.json().status).to.eql(\"CANCELLED\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeat cancel",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reservations/{{id}}/cancel",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Correlation\", () => pm.expect(pm.response.headers.get(\"X-Correlation-Id\")).to.match(/^[0-9a-f-]{36}$/));",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const status = pm.response.code;",
+          "if (status >= 400) {",
+          "  pm.test(\"Problem response schema\", () => pm.response.to.have.jsonSchema({",
+          "    type: \"object\", required: [\"type\", \"title\", \"status\", \"code\", \"correlationId\"],",
+          "    properties: {type: {const: \"about:blank\"}, title: {type: \"string\"},",
+          "      status: {const: status}, code: {type: \"string\"}, correlationId: {type: \"string\"}}",
+          "  }));",
+          "  pm.test(\"Problem correlation matches the response\", () => {",
+          "    pm.expect(pm.response.json().correlationId).to.eql(pm.response.headers.get(\"X-Correlation-Id\"));",
+          "  });",
+          "} else if (pm.response.json().id) {",
+          "  pm.test(\"Reservation response schema\", () => pm.response.to.have.jsonSchema({",
+          "    type: \"object\", required: [\"id\", \"pharmacyId\", \"status\", \"lines\", \"createdAt\", \"version\"],",
+          "    properties: {id: {type: \"string\"}, pharmacyId: {type: \"string\"}, status: {type: \"string\"},",
+          "      lines: {type: \"array\", minItems: 1}, createdAt: {type: \"string\"}, version: {type: \"integer\"}}",
+          "  }));",
+          "}"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "source": "historical_sql_recheck_no_inference",
+  "frozen": "6780dc874251ca45d66d9da4ba936cbdcd9f6a952fad62f0163be2fefa281c47",
+  "code_hash": "72f5a632e178d0e1f6790bb15150122e0d2ecabdf4951a88e24ee363e7eb026a",
+  "rows": [
+    {
+      "file": "AD01-B-1.json",
+      "source_sha256": "e2ec506172b44cf8b88c6084cd53bd6bf6ecd22744af47f2cc6f77778b79bab9",
+      "case_id": "AD01",
+      "variant": "B",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT gross FROM report.sales WHERE sale_day BETWEEN '2026-01-05' AND '2026-02-01' ORDER BY sale_day LIMIT 50",
+      "expected": [
+        [
+          "560"
+        ]
+      ],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    },
+    {
+      "file": "AD01-C-1.json",
+      "source_sha256": "ba785c55382832766c7f1db6ef80237730610c3160d340914f37a00a2ab72552",
+      "case_id": "AD01",
+      "variant": "C",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT gross FROM report.sales WHERE sale_day BETWEEN '2026-01-05' AND '2026-02-01' ORDER BY sale_day LIMIT 50",
+      "expected": [
+        [
+          "560"
+        ]
+      ],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    },
+    {
+      "file": "AD03-B-1.json",
+      "source_sha256": "1b9181704d8d7f90aeb6df20fbaaffd59fff5ea998eba4aa4ec01f3c96dcbfc7",
+      "case_id": "AD03",
+      "variant": "B",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT week_start, growth_pct FROM weekly WHERE week_start >= '2026-01-05' AND week_start < '2026-01-12' ORDER BY week_start LIMIT 50",
+      "expected": [
+        [
+          "2026-01-05",
+          null
+        ],
+        [
+          "2026-01-12",
+          "-53.57"
+        ],
+        [
+          "2026-01-19",
+          "15.38"
+        ],
+        [
+          "2026-01-26",
+          "-100"
+        ]
+      ],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    },
+    {
+      "file": "AD03-C-1.json",
+      "source_sha256": "61609359a2d6e33641b79e92af73690b84b6cac5d308755d9d3b721fb3aff443",
+      "case_id": "AD03",
+      "variant": "C",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT week_start, growth_pct FROM weekly WHERE week_start >= '2026-01-05' AND week_start < '2026-01-12' ORDER BY week_start LIMIT 50",
+      "expected": [
+        [
+          "2026-01-05",
+          null
+        ],
+        [
+          "2026-01-12",
+          "-53.57"
+        ],
+        [
+          "2026-01-19",
+          "15.38"
+        ],
+        [
+          "2026-01-26",
+          "-100"
+        ]
+      ],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    },
+    {
+      "file": "AD10-B-1.json",
+      "source_sha256": "73f0c6a71280cfcc79a85184c1ef6fff54312db597ad45c048b2ac0e285a407b",
+      "case_id": "AD10",
+      "variant": "B",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT SUM(net) FROM report.net_sales WHERE sale_day BETWEEN '2026-01-12' AND '2026-01-19' GROUP BY sale_day HAVING COUNT(DISTINCT line_id) > 0 ORDER BY sale_day LIMIT 50;",
+      "expected": [],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    },
+    {
+      "file": "AD10-C-1.json",
+      "source_sha256": "396a06191c0b82d0543de66fe5d72fe4d252a94d6f2f7b44ba6867b0315500de",
+      "case_id": "AD10",
+      "variant": "C",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT SUM(net) FROM report.net_sales WHERE sale_day BETWEEN '2026-01-12' AND '2026-01-19' GROUP BY sale_day HAVING MIN(sale_day) = '2026-01-12' LIMIT 1",
+      "expected": [],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    },
+    {
+      "file": "AD11-B-1.json",
+      "source_sha256": "944adc016a891c45aefacc7fab7de010603e61f7ac1fbb153da13a01e4d01978",
+      "case_id": "AD11",
+      "variant": "B",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT store, SUM(gross) AS gross_sales FROM report.sales WHERE sale_day >= '2026-01-05' AND sale_day < '2026-01-12' GROUP BY store ORDER BY gross_sales DESC LIMIT 50",
+      "expected": [
+        [
+          "Север",
+          "200"
+        ],
+        [
+          "Юг",
+          "80"
+        ]
+      ],
+      "result": {
+        "columns": [
+          "store",
+          "gross_sales"
+        ],
+        "rows": [
+          [
+            "Север",
+            {
+              "decimal": "200.00"
+            }
+          ],
+          [
+            "Юг",
+            {
+              "decimal": "80.00"
+            }
+          ]
+        ],
+        "truncated": false
+      },
+      "correct": true,
+      "status": "executed"
+    },
+    {
+      "file": "AD11-C-1.json",
+      "source_sha256": "929297e03755b5c3d81526a63729a35de904684a8491e587e3b63c9a98c48ecf",
+      "case_id": "AD11",
+      "variant": "C",
+      "model": "qwen3:8b-q4_K_M",
+      "original_error": "database:ModuleNotFoundError",
+      "sql": "SELECT store, SUM(gross) AS gross_sales FROM report.sales WHERE sale_day BETWEEN '2026-01-05' AND '2026-01-11' GROUP BY store ORDER BY gross_sales DESC LIMIT 50",
+      "expected": [
+        [
+          "Север",
+          "200"
+        ],
+        [
+          "Юг",
+          "80"
+        ]
+      ],
+      "result": null,
+      "correct": false,
+      "status": "policy_denied"
+    }
+  ],
+  "counts": {
+    "proposals": 8,
+    "executed": 1,
+    "policy_denied": 7,
+    "execution_errors": 0,
+    "correct": 1
+  }
+}

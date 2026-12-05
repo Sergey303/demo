@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "world": {
+    "min": [
+      -7,
+      0,
+      -5
+    ],
+    "max": [
+      7,
+      5,
+      5
+    ]
+  },
+  "start": [
+    -4,
+    1,
+    0
+  ],
+  "halfSize": [
+    0.4,
+    0.4,
+    0.4
+  ],
+  "goal": {
+    "min": [
+      3.3,
+      0.5,
+      -0.7
+    ],
+    "max": [
+      4.7,
+      1.5,
+      0.7
+    ]
+  },
+  "speed": 3,
+  "acceleration": 180,
+  "minHeight": 0.5,
+  "maxHeight": 1.6,
+  "goalSpeed": 0.05,
+  "dwellTicks": 30,
+  "timeTicks": 5400,
+  "points": {
+    "initial": 100,
+    "collision": 10,
+    "forbidden": 20,
+    "limit": 5,
+    "timeout": 35
+  },
+  "name": "Low ceiling and restricted bay",
+  "objective": "Go around the marked bay on either side. Keep the load below the height cap.",
+  "barriers": [
+    {
+      "id": "Restricted bay",
+      "bounds": {
+        "min": [
+          -1,
+          0,
+          -1.5
+        ],
+        "max": [
+          1,
+          2,
+          1.5
+        ]
+      },
+      "forbidden": true
+    }
+  ]
+}

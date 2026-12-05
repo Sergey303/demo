@@ -1,0 +1,30 @@
+{
+  "name": "Pharmacy Reserve local TEST",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5080",
+      "enabled": true
+    },
+    {
+      "key": "testUrl",
+      "value": "http://127.0.0.1:5081",
+      "enabled": true
+    },
+    {
+      "key": "buyerToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "otherToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "testToken",
+      "value": "",
+      "enabled": true
+    }
+  ]
+}

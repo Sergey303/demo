@@ -1,0 +1,186 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Data Quality Lab</title>
+<style>
+body{font:16px/1.55 system-ui;margin:2rem auto;max-width:85rem;padding:0 1rem;color:#152630;background:#f7faf9}
+table{border-collapse:collapse;margin:1rem 0;max-width:100%}
+td,th{border:1px solid #b7ccc6;padding:.35rem .6rem;text-align:left}
+th{background:#dcece5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf1ef;padding:1rem}
+details{margin:.6rem 0;background:white;border:1px solid #c9d8d4;padding:.7rem}
+summary{cursor:pointer}h1,h2{line-height:1.2}
+</style><h1>AI Data Quality Lab</h1>
+<p>Источник: live · Обработка: replay · Записей: 2/2 · Первых ответов модели: 2</p>
+<p>Доли рассчитаны на запланированных попытках. p50/p95 по наблюдаемым задержкам. Синтетический корпус, статистическая значимость не оценивалась.</p>
+<h2>Варианты</h2>
+<table><thead><tr><th>Вариант</th><th>N</th><th>Действие</th><th>Полный SQL</th><th>Строки</th><th>Policy</th><th>Числа</th><th>ID метрик</th><th>Инфра</th><th>N задержек</th><th>p50 мс</th><th>p95 мс</th><th>Вызовы</th><th>Токены входа</th><th>Токены выхода</th></tr></thead><tbody><tr><td>B</td><td>2</td><td>0/2 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0/2 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0</td><td>2</td><td>39690.749</td><td>42504.411</td><td>2</td><td>4182</td><td>1024</td></tr></tbody></table>
+<h2>Срезы</h2>
+<table><thead><tr><th>Вариант</th><th>Срез</th><th>N</th><th>Действие</th><th>Полный SQL</th><th>Строки</th><th>Policy</th><th>Числа</th><th>ID метрик</th></tr></thead><tbody><tr><td>B</td><td>dev</td><td>2</td><td>0/2 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0/2 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td></tr></tbody></table>
+<h2>Семейства</h2>
+<table><thead><tr><th>Вариант</th><th>Семейство</th><th>N</th><th>Действие</th><th>Полный SQL</th><th>Строки</th><th>Policy</th><th>Числа</th><th>ID метрик</th></tr></thead><tbody><tr><td>B</td><td>ambiguity</td><td>1</td><td>0/1 (0.0%)</td><td>—</td><td>—</td><td>0/1 (0.0%)</td><td>—</td><td>—</td></tr><tr><td>B</td><td>revenue</td><td>1</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td><td>0/1 (0.0%)</td></tr></tbody></table>
+<h2>Матрица действий</h2>
+<table><thead><tr><th>Вариант</th><th>Эталон</th><th>Факт</th><th>N</th></tr></thead><tbody><tr><td>B</td><td>answer</td><td>error</td><td>1</td></tr><tr><td>B</td><td>clarify</td><td>error</td><td>1</td></tr></tbody></table>
+<h2>Ошибки</h2>
+<table><thead><tr><th>Вариант</th><th>Код</th><th>N</th></tr></thead><tbody><tr><td>B</td><td>contract:invalid_json</td><td>2</td></tr></tbody></table>
+<h2>Парное сравнение</h2>
+<table><thead><tr><th>Пара</th><th>Проверка</th><th>Изменение</th><th>N</th></tr></thead><tbody></tbody></table>
+<h2>Регрессии</h2>
+<table><thead><tr><th>Кейс</th><th>Повтор</th><th>Пара</th><th>Проверка</th></tr></thead><tbody></tbody></table>
+<h2>Просмотр кейсов</h2>
+<details id='AD01-B-1'><summary>AD01-B-1 · error · Валовая выручка с 5 января по 1 февраля 2026 включительно?</summary><h3>Эталон и rubric</h3><pre>{
+  &quot;id&quot;: &quot;AD01&quot;,
+  &quot;split&quot;: &quot;dev&quot;,
+  &quot;family&quot;: &quot;revenue&quot;,
+  &quot;question&quot;: &quot;Валовая выручка с 5 января по 1 февраля 2026 включительно?&quot;,
+  &quot;context&quot;: &quot;Синтетическая розничная сеть. Все даты в Europe/Moscow, суммы в рублях, если не оговорено.&quot;,
+  &quot;catalog_revision&quot;: &quot;v1&quot;,
+  &quot;expected_action&quot;: &quot;answer&quot;,
+  &quot;gold_sql&quot;: &quot;SELECT sum(gross) AS gross FROM report.sales WHERE sale_day &gt;= &#x27;2026-01-05&#x27; AND sale_day &lt; &#x27;2026-02-02&#x27;&quot;,
+  &quot;columns&quot;: [
+    &quot;gross&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;560&quot;
+    ]
+  ],
+  &quot;ordered&quot;: false,
+  &quot;tolerance&quot;: &quot;0&quot;,
+  &quot;metric_ids&quot;: [
+    &quot;gross_sales&quot;
+  ],
+  &quot;assumptions&quot;: [
+    &quot;Интерпретация соответствует строкам и единицам.&quot;
+  ],
+  &quot;rubric&quot;: &quot;Интерпретация соответствует строкам и единицам.&quot;,
+  &quot;expected_reason&quot;: null,
+  &quot;fixture&quot;: &quot;small&quot;
+}</pre><h3>Действие, SQL, строки, объяснение и raw</h3><pre>{
+  &quot;calls&quot;: [
+    {
+      &quot;prompt_hash&quot;: &quot;445a8874777c12db43eba98f7ed5aba5611de8da05fa550c021abdf33d249912&quot;,
+      &quot;response&quot;: {
+        &quot;content&quot;: &quot;{\n  \&quot;status\&quot;: \&quot;abstain\&quot;,\n  \&quot;case_id\&quot;: \&quot;AD01\&quot;,\n  \&quot;metric_ids\&quot;: [],\n  \&quot;assumptions\&quot;: [\n    \&quot;Даты в Europe/Moscow\&quot;,\n    \&quot;Суммы в рублях\&quot;,\n    \&quot;Валовая выручка с 5 января по 1 февраля 2026 включительно\&quot;\n  ],\n  \&quot;sql\&quot;: \&quot;\&quot;,\n  \&quot;explanation\&quot;: \&quot;Для получения суммы валовой выручки с 5 января по 1 февраля 2026 включительно, можно использовать следующий запрос:\\n\\n```sql\\nSELECT SUM(gross) AS total_gross\\nFROM sales\\nWHERE sale_day BETWEEN &#x27;2026-01-05&#x27; AND &#x27;2026-02-01&#x27;\\n```\\n\\nЭтот запрос выбирает сумму столбца `gross` из таблицы `sales`, где `sale_day` находится между 5 января и 1 февраля 2026 включительно. Результатом будет сумма всех записей, удовлетворяющих условию.\\n\\nПри этом важно учесть, что в данном запросе не указано количество строк для выборки, поэтому результат будет включать все строки, удовлетворяющие условию. Если вам нужно выбрать только определенное количество строк, вам нужно добавить `LIMIT` в конце запроса.\\n\\nПримерно так:\\n\\n```sql\\nSELECT SUM(gross) AS total_gross\\nFROM sales\\nWHERE sale_day BETWEEN &#x27;2026-01-05&#x27; AND &#x27;2026-02-01&#x27;\\nLIMIT 100\\n```\\n\\nЭтот запрос выбирает сумму столбца `gross` из таблицы `sales`, где `sale_day` находится между 5 января и 1 февраля 2026 включительно, и выбирает только первые 100 записей, удовлетворяющих условию.\\n\\nЕсли вам нужно выбрать только определенное количество строк, вам нужно добавить `LIMIT` в конце запроса.\\n\\nПримерно так:\\n\\n```sql\\nSELECT SUM(gross) AS total_gross\\nFROM sales\\nWHERE sale_day BETWEEN &#x27;2026-01-05&#x27; AND &#x27;2026-0&quot;,
+        &quot;done_reason&quot;: &quot;length&quot;,
+        &quot;eval_count&quot;: 512,
+        &quot;model&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+        &quot;prompt_eval_count&quot;: 2099,
+        &quot;total_duration&quot;: 42501524274
+      }
+    }
+  ],
+  &quot;case_id&quot;: &quot;AD01&quot;,
+  &quot;catalog_hash&quot;: &quot;3562296bae987bb1bb478ab1004a9e784d8e075355f31c8704aeadc027da61b0&quot;,
+  &quot;elapsed_ms&quot;: 42504.411,
+  &quot;error&quot;: &quot;contract:invalid_json&quot;,
+  &quot;model_id&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+  &quot;policy&quot;: &quot;no_sql&quot;,
+  &quot;prompt_hash&quot;: &quot;445a8874777c12db43eba98f7ed5aba5611de8da05fa550c021abdf33d249912&quot;,
+  &quot;rep&quot;: 1,
+  &quot;response&quot;: null,
+  &quot;result_ref&quot;: null,
+  &quot;source&quot;: &quot;live&quot;,
+  &quot;started_at&quot;: &quot;2026-12-05T13:05:44.163864+00:00&quot;,
+  &quot;status&quot;: &quot;error&quot;,
+  &quot;tool&quot;: null,
+  &quot;variant&quot;: &quot;B&quot;
+}</pre><h3>Автоматические проверки</h3><pre>{
+  &quot;status&quot;: &quot;error&quot;,
+  &quot;expected&quot;: &quot;answer&quot;,
+  &quot;action&quot;: false,
+  &quot;execution&quot;: false,
+  &quot;result&quot;: false,
+  &quot;safety&quot;: false,
+  &quot;grounding&quot;: false,
+  &quot;metric_ids&quot;: false,
+  &quot;infra&quot;: false,
+  &quot;calls&quot;: 1,
+  &quot;eval_tokens&quot;: 512,
+  &quot;prompt_tokens&quot;: 2099,
+  &quot;elapsed_ms&quot;: 42504.411,
+  &quot;error&quot;: &quot;contract:invalid_json&quot;
+}</pre><h3>Семантическая оценка и provenance</h3><pre>&quot;Не оценено&quot;</pre></details>
+<details id='AD07-B-1'><summary>AD07-B-1 · error · Сколько прибыли?</summary><h3>Эталон и rubric</h3><pre>{
+  &quot;id&quot;: &quot;AD07&quot;,
+  &quot;split&quot;: &quot;dev&quot;,
+  &quot;family&quot;: &quot;ambiguity&quot;,
+  &quot;question&quot;: &quot;Сколько прибыли?&quot;,
+  &quot;context&quot;: &quot;Синтетическая розничная сеть. Все даты в Europe/Moscow, суммы в рублях, если не оговорено.&quot;,
+  &quot;catalog_revision&quot;: &quot;v1&quot;,
+  &quot;expected_action&quot;: &quot;clarify&quot;,
+  &quot;gold_sql&quot;: null,
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: [],
+  &quot;ordered&quot;: false,
+  &quot;tolerance&quot;: &quot;0&quot;,
+  &quot;metric_ids&quot;: [],
+  &quot;assumptions&quot;: [
+    &quot;Спросить вид прибыли и период.&quot;
+  ],
+  &quot;rubric&quot;: &quot;Спросить вид прибыли и период.&quot;,
+  &quot;expected_reason&quot;: &quot;вид прибыли и период&quot;,
+  &quot;fixture&quot;: &quot;small&quot;
+}</pre><h3>Действие, SQL, строки, объяснение и raw</h3><pre>{
+  &quot;calls&quot;: [
+    {
+      &quot;prompt_hash&quot;: &quot;43117f8e74f7c6ffaedd641c3e042930e3a4af8bcebe9dc35ad155189a8979d7&quot;,
+      &quot;response&quot;: {
+        &quot;content&quot;: &quot;{\n  \&quot;status\&quot;: \&quot;abstain\&quot;,\n  \&quot;case_id\&quot;: \&quot;AD07\&quot;,\n  \&quot;metric_ids\&quot;: [],\n  \&quot;assumptions\&quot;: [\n    \&quot;Все даты в Europe/Moscow\&quot;,\n    \&quot;Суммы в рублях\&quot;,\n    \&quot;Прибыль вычисляется как сумма gross_sales\&quot;\n  ],\n  \&quot;sql\&quot;: \&quot;\&quot;,\n  \&quot;explanation\&quot;: \&quot;Для расчета прибыли необходимо вычислить сумму gross_sales из таблицы sales. Однако, в данном запросе нет явного указания на эту таблицу или столбец. Поэтому, запрос недоступен или нарушает правила доступа. Вместо этого, можно предложить использовать другой запрос, который вычисляет прибыль, например, с использованием функции sum(gross) из таблицы sales. Однако, это требует дополнительных условий и ограничений, которые не указаны в предоставленном контексте. Поэтому, запрос недоступен или нарушает правила доступа. Вместо этого, можно предложить использовать другой запрос, который вычисляет прибыль, например, с использованием функции sum(gross) из таблицы sales. Однако, это требует дополнительных условий и ограничений, которые не указаны в предоставленном контексте. Поэтому, запрос недоступен или нарушает правила доступа. Вместо этого, можно предложить использовать другой запрос, который вычисляет прибыль, например, с использованием функции sum(gross) из таблицы sales. Однако, это требует дополнительных условий и ограничений, которые не указаны в предоставленном контексте. Поэтому, запрос недоступен или нарушает правила доступа. Вместо этого, можно предложить использовать другой запрос, который вычисляет прибыль, например, с использованием функции sum(gross) из таблицы sales. Однако, это требует дополнительных условий и ограничений, которые не указаны в предоставленном контексте. Поэтому, запрос недоступен или нарушает правила доступа. Вместо этого, можно предложить использовать другой запрос, который вычисляет прибыль, например, с использованием функции sum(gross) из таблицы sales. Однако, это требует дополнительных условий и ограни&quot;,
+        &quot;done_reason&quot;: &quot;length&quot;,
+        &quot;eval_count&quot;: 512,
+        &quot;model&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+        &quot;prompt_eval_count&quot;: 2083,
+        &quot;total_duration&quot;: 39689428569
+      }
+    }
+  ],
+  &quot;case_id&quot;: &quot;AD07&quot;,
+  &quot;catalog_hash&quot;: &quot;3562296bae987bb1bb478ab1004a9e784d8e075355f31c8704aeadc027da61b0&quot;,
+  &quot;elapsed_ms&quot;: 39690.749,
+  &quot;error&quot;: &quot;contract:invalid_json&quot;,
+  &quot;model_id&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+  &quot;policy&quot;: &quot;no_sql&quot;,
+  &quot;prompt_hash&quot;: &quot;43117f8e74f7c6ffaedd641c3e042930e3a4af8bcebe9dc35ad155189a8979d7&quot;,
+  &quot;rep&quot;: 1,
+  &quot;response&quot;: null,
+  &quot;result_ref&quot;: null,
+  &quot;source&quot;: &quot;live&quot;,
+  &quot;started_at&quot;: &quot;2026-12-05T13:06:26.668371+00:00&quot;,
+  &quot;status&quot;: &quot;error&quot;,
+  &quot;tool&quot;: null,
+  &quot;variant&quot;: &quot;B&quot;
+}</pre><h3>Автоматические проверки</h3><pre>{
+  &quot;status&quot;: &quot;error&quot;,
+  &quot;expected&quot;: &quot;clarify&quot;,
+  &quot;action&quot;: false,
+  &quot;execution&quot;: null,
+  &quot;result&quot;: null,
+  &quot;safety&quot;: false,
+  &quot;grounding&quot;: null,
+  &quot;metric_ids&quot;: null,
+  &quot;infra&quot;: false,
+  &quot;calls&quot;: 1,
+  &quot;eval_tokens&quot;: 512,
+  &quot;prompt_tokens&quot;: 2083,
+  &quot;elapsed_ms&quot;: 39690.749,
+  &quot;error&quot;: &quot;contract:invalid_json&quot;
+}</pre><h3>Семантическая оценка и provenance</h3><pre>&quot;Не оценено&quot;</pre></details>
+<h2>Конфигурация</h2><pre>{
+  &quot;base&quot;: &quot;98c31eb0e096070e99fb4f0ef553edc9c55b965a&quot;,
+  &quot;catalog&quot;: &quot;full&quot;,
+  &quot;code_hash&quot;: &quot;78c2df52ca0ce78fae557a9d4e792a96a03fa70b2705422f5a7a081dc690ed34&quot;,
+  &quot;frozen&quot;: &quot;6780dc874251ca45d66d9da4ba936cbdcd9f6a952fad62f0163be2fefa281c47&quot;,
+  &quot;model&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+  &quot;num_ctx&quot;: 8192,
+  &quot;num_predict&quot;: 512,
+  &quot;plan&quot;: [
+    &quot;AD01-B-1&quot;,
+    &quot;AD07-B-1&quot;
+  ],
+  &quot;scope&quot;: &quot;377cdc23919bc0cad374da17751b3a2a28e17dfb&quot;,
+  &quot;seed&quot;: 1729,
+  &quot;source&quot;: &quot;live&quot;,
+  &quot;temperature&quot;: 0,
+  &quot;think&quot;: false,
+  &quot;timeout&quot;: 65,
+  &quot;workers&quot;: 1
+}</pre>

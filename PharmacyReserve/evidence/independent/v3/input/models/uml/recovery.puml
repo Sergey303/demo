@@ -1,0 +1,39 @@
+@startuml
+title PR05, PR08, PR11, PR12 · терминальное действие и replay · P1 target
+actor Clerk
+actor Buyer
+participant "Expiry worker" as W
+participant Reservations as R
+database "DB R" as RD
+participant Inventory as I
+database "DB I" as ID
+par
+Clerk -> R: collect(eventId, expectedVersion)
+else
+Buyer -> R: cancel
+else
+W -> R: expiry candidate
+end
+critical Lock Reservation / now
+R -> RD: записать единственное допустимое решение + outbox
+end
+alt collect выбран до expiresAt
+R --> Clerk: 202 pendingAction=COLLECT
+R --> Buyer: 409 ACTION_IN_PROGRESS
+else expiresAt достигнут без решения
+R --> Clerk: 409 RESERVATION_EXPIRED
+R --> Buyer: 409 RESERVATION_EXPIRED
+else выбран cancel
+R --> Buyer: 202 pendingAction=CANCEL
+R --> Clerk: 409 ACTION_IN_PROGRESS
+end
+R ->> I: SettlementRequested
+I -> ID: commit inbox + release/collect + result outbox
+note over I: crash после commit до ACK
+R ->> I: тот же eventId
+I -> ID: dedup и повтор результата
+I -->> R: SettlementResolved
+R -> RD: commit inbox и terminal
+I -->> R: повтор SettlementResolved
+R --> I: ACK без перехода
+@enduml

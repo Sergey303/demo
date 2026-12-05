@@ -1,0 +1,501 @@
+<?xml version='1.0' encoding='utf-8'?>
+<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:d="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/BPMN/20100524/DI" id="Definitions" targetNamespace="urn:pharmacy-reserve:to-be">
+  <b:collaboration id="Collaboration">
+    <b:participant id="Buyer" name="Покупатель · внешний пул" />
+    <b:participant id="Clerk" name="Сотрудник аптеки · внешний пул" />
+    <b:participant id="System" name="Reservations · оркестрация жизненного цикла" processRef="Process" />
+    <b:participant id="Inventory" name="Inventory · P1 служба / P0 локальная транзакционная граница (логический обмен)" />
+    <b:messageFlow id="M0" sourceRef="Buyer" targetRef="Start" name="create" />
+    <b:messageFlow id="M1" sourceRef="No" targetRef="Buyer" name="Problem" />
+    <b:messageFlow id="M2" sourceRef="Buyer" targetRef="Cancel" name="cancel" />
+    <b:messageFlow id="M3" sourceRef="Clerk" targetRef="Collect" name="collect" />
+    <b:messageFlow id="M4" sourceRef="Alloc" targetRef="Inventory" name="AllocationRequested" />
+    <b:messageFlow id="M5" sourceRef="Inventory" targetRef="Await" name="AllocationResolved" />
+    <b:messageFlow id="M6" sourceRef="Settle" targetRef="Inventory" name="SettlementRequested" />
+    <b:messageFlow id="M7" sourceRef="Inventory" targetRef="Settle" name="SettlementResolved" />
+  </b:collaboration>
+  <b:process id="Process" isExecutable="false">
+    <b:laneSet id="Lanes">
+      <b:lane id="Admission" name="Приём и подтверждение">
+        <b:flowNodeRef>Start</b:flowNodeRef>
+        <b:flowNodeRef>Admit</b:flowNodeRef>
+        <b:flowNodeRef>Accepted</b:flowNodeRef>
+        <b:flowNodeRef>No</b:flowNodeRef>
+        <b:flowNodeRef>EndNo</b:flowNodeRef>
+        <b:flowNodeRef>Alloc</b:flowNodeRef>
+        <b:flowNodeRef>Await</b:flowNodeRef>
+        <b:flowNodeRef>Timeout</b:flowNodeRef>
+        <b:flowNodeRef>Retry</b:flowNodeRef>
+        <b:flowNodeRef>Result</b:flowNodeRef>
+        <b:flowNodeRef>Outcome</b:flowNodeRef>
+        <b:flowNodeRef>Reject</b:flowNodeRef>
+        <b:flowNodeRef>EndReject</b:flowNodeRef>
+        <b:flowNodeRef>Confirm</b:flowNodeRef>
+      </b:lane>
+      <b:lane id="Terminal" name="Терминальное решение">
+        <b:flowNodeRef>Wait</b:flowNodeRef>
+        <b:flowNodeRef>Expire</b:flowNodeRef>
+        <b:flowNodeRef>Cancel</b:flowNodeRef>
+        <b:flowNodeRef>Collect</b:flowNodeRef>
+        <b:flowNodeRef>Decide</b:flowNodeRef>
+        <b:flowNodeRef>Guard</b:flowNodeRef>
+        <b:flowNodeRef>Settle</b:flowNodeRef>
+        <b:flowNodeRef>End</b:flowNodeRef>
+        <b:flowNodeRef>Ignore</b:flowNodeRef>
+      </b:lane>
+    </b:laneSet>
+    <b:startEvent id="Start" name="Create">
+      <b:outgoing>F0</b:outgoing>
+      <b:messageEventDefinition />
+    </b:startEvent>
+    <b:serviceTask id="Admit" name="Проверить вход и приём">
+      <b:incoming>F0</b:incoming>
+      <b:outgoing>F1</b:outgoing>
+    </b:serviceTask>
+    <b:exclusiveGateway id="Accepted" name="Приём?">
+      <b:incoming>F1</b:incoming>
+      <b:outgoing>F2</b:outgoing>
+      <b:outgoing>F4</b:outgoing>
+    </b:exclusiveGateway>
+    <b:sendTask id="No" name="Ошибка / 503">
+      <b:incoming>F2</b:incoming>
+      <b:outgoing>F3</b:outgoing>
+    </b:sendTask>
+    <b:endEvent id="EndNo" name="Отклонён вход">
+      <b:incoming>F3</b:incoming>
+    </b:endEvent>
+    <b:sendTask id="Alloc" name="P1: команда; P0: allocator">
+      <b:incoming>F4</b:incoming>
+      <b:incoming>F8</b:incoming>
+      <b:outgoing>F5</b:outgoing>
+    </b:sendTask>
+    <b:receiveTask id="Await" name="Получить результат">
+      <b:incoming>F5</b:incoming>
+      <b:outgoing>F6</b:outgoing>
+    </b:receiveTask>
+    <b:boundaryEvent id="Timeout" name="Таймаут" attachedToRef="Await" cancelActivity="true">
+      <b:outgoing>F7</b:outgoing>
+      <b:timerEventDefinition>
+        <b:timeDuration>PT2S</b:timeDuration>
+      </b:timerEventDefinition>
+    </b:boundaryEvent>
+    <b:serviceTask id="Retry" name="PENDING, retry по тому же ID">
+      <b:incoming>F7</b:incoming>
+      <b:outgoing>F8</b:outgoing>
+    </b:serviceTask>
+    <b:serviceTask id="Result" name="Сверить результат">
+      <b:incoming>F6</b:incoming>
+      <b:outgoing>F9</b:outgoing>
+    </b:serviceTask>
+    <b:exclusiveGateway id="Outcome" name="Выделено?">
+      <b:incoming>F9</b:incoming>
+      <b:outgoing>F10</b:outgoing>
+      <b:outgoing>F12</b:outgoing>
+    </b:exclusiveGateway>
+    <b:serviceTask id="Reject" name="Зафиксировать REJECTED">
+      <b:incoming>F10</b:incoming>
+      <b:outgoing>F11</b:outgoing>
+    </b:serviceTask>
+    <b:endEvent id="EndReject" name="Отказ в резерве">
+      <b:incoming>F11</b:incoming>
+    </b:endEvent>
+    <b:serviceTask id="Confirm" name="CONFIRMED, цена и expiresAt">
+      <b:incoming>F12</b:incoming>
+      <b:outgoing>F13</b:outgoing>
+    </b:serviceTask>
+    <b:eventBasedGateway id="Wait" name="До решения">
+      <b:incoming>F13</b:incoming>
+      <b:incoming>F24</b:incoming>
+      <b:outgoing>F14</b:outgoing>
+      <b:outgoing>F15</b:outgoing>
+      <b:outgoing>F16</b:outgoing>
+    </b:eventBasedGateway>
+    <b:intermediateCatchEvent id="Expire" name="expiresAt">
+      <b:incoming>F14</b:incoming>
+      <b:outgoing>F17</b:outgoing>
+      <b:timerEventDefinition>
+        <b:timeDate>expiresAt</b:timeDate>
+      </b:timerEventDefinition>
+    </b:intermediateCatchEvent>
+    <b:intermediateCatchEvent id="Cancel" name="Cancel">
+      <b:incoming>F15</b:incoming>
+      <b:outgoing>F18</b:outgoing>
+      <b:messageEventDefinition />
+    </b:intermediateCatchEvent>
+    <b:intermediateCatchEvent id="Collect" name="Collect">
+      <b:incoming>F16</b:incoming>
+      <b:outgoing>F19</b:outgoing>
+      <b:messageEventDefinition />
+    </b:intermediateCatchEvent>
+    <b:serviceTask id="Decide" name="Lock, TTL, принять решение">
+      <b:incoming>F17</b:incoming>
+      <b:incoming>F18</b:incoming>
+      <b:incoming>F19</b:incoming>
+      <b:outgoing>F20</b:outgoing>
+    </b:serviceTask>
+    <b:serviceTask id="Settle" name="Довести эффект; записать итог">
+      <b:incoming>F21</b:incoming>
+      <b:outgoing>F22</b:outgoing>
+    </b:serviceTask>
+    <b:endEvent id="End" name="Terminal">
+      <b:incoming>F22</b:incoming>
+    </b:endEvent>
+    <b:serviceTask id="Ignore" name="Отклонить без эффекта">
+      <b:incoming>F23</b:incoming>
+      <b:outgoing>F24</b:outgoing>
+    </b:serviceTask>
+    <b:exclusiveGateway id="Guard" name="Guard">
+      <b:incoming>F20</b:incoming>
+      <b:outgoing>F21</b:outgoing>
+      <b:outgoing>F23</b:outgoing>
+    </b:exclusiveGateway>
+    <b:sequenceFlow id="F0" sourceRef="Start" targetRef="Admit" />
+    <b:sequenceFlow id="F1" sourceRef="Admit" targetRef="Accepted" />
+    <b:sequenceFlow id="F2" sourceRef="Accepted" targetRef="No" name="нет" />
+    <b:sequenceFlow id="F3" sourceRef="No" targetRef="EndNo" />
+    <b:sequenceFlow id="F4" sourceRef="Accepted" targetRef="Alloc" name="да" />
+    <b:sequenceFlow id="F5" sourceRef="Alloc" targetRef="Await" />
+    <b:sequenceFlow id="F6" sourceRef="Await" targetRef="Result" />
+    <b:sequenceFlow id="F7" sourceRef="Timeout" targetRef="Retry" />
+    <b:sequenceFlow id="F8" sourceRef="Retry" targetRef="Alloc" name="тот же ID" />
+    <b:sequenceFlow id="F9" sourceRef="Result" targetRef="Outcome" />
+    <b:sequenceFlow id="F10" sourceRef="Outcome" targetRef="Reject" name="нет" />
+    <b:sequenceFlow id="F11" sourceRef="Reject" targetRef="EndReject" />
+    <b:sequenceFlow id="F12" sourceRef="Outcome" targetRef="Confirm" name="да" />
+    <b:sequenceFlow id="F13" sourceRef="Confirm" targetRef="Wait" />
+    <b:sequenceFlow id="F14" sourceRef="Wait" targetRef="Expire" />
+    <b:sequenceFlow id="F15" sourceRef="Wait" targetRef="Cancel" />
+    <b:sequenceFlow id="F16" sourceRef="Wait" targetRef="Collect" />
+    <b:sequenceFlow id="F17" sourceRef="Expire" targetRef="Decide" />
+    <b:sequenceFlow id="F18" sourceRef="Cancel" targetRef="Decide" />
+    <b:sequenceFlow id="F19" sourceRef="Collect" targetRef="Decide" />
+    <b:sequenceFlow id="F20" sourceRef="Decide" targetRef="Guard" />
+    <b:sequenceFlow id="F21" sourceRef="Guard" targetRef="Settle" name="да" />
+    <b:sequenceFlow id="F22" sourceRef="Settle" targetRef="End" />
+    <b:sequenceFlow id="F23" sourceRef="Guard" targetRef="Ignore" name="нет" />
+    <b:sequenceFlow id="F24" sourceRef="Ignore" targetRef="Wait" name="ожидать снова" />
+  </b:process>
+  <di:BPMNDiagram id="Diagram">
+    <di:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <di:BPMNShape id="Buyer_di" bpmnElement="Buyer" isHorizontal="true">
+        <dc:Bounds x="15" y="15" width="1730" height="45" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Clerk_di" bpmnElement="Clerk" isHorizontal="true">
+        <dc:Bounds x="15" y="85" width="1730" height="45" />
+      </di:BPMNShape>
+      <di:BPMNShape id="System_di" bpmnElement="System" isHorizontal="true">
+        <dc:Bounds x="15" y="190" width="1730" height="450" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Inventory_di" bpmnElement="Inventory" isHorizontal="true">
+        <dc:Bounds x="15" y="670" width="1730" height="45" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Admission_di" bpmnElement="Admission" isHorizontal="true">
+        <dc:Bounds x="35" y="190" width="1710" height="260" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Terminal_di" bpmnElement="Terminal" isHorizontal="true">
+        <dc:Bounds x="35" y="450" width="1710" height="190" />
+      </di:BPMNShape>
+      <di:BPMNEdge id="F0_di" bpmnElement="F0">
+        <d:waypoint x="111" y="326" />
+        <d:waypoint x="144" y="326" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F1_di" bpmnElement="F1">
+        <d:waypoint x="278" y="326" />
+        <d:waypoint x="310" y="326" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F2_di" bpmnElement="F2">
+        <d:waypoint x="330" y="306" />
+        <d:waypoint x="330" y="240" />
+        <d:waypoint x="385" y="240" />
+        <di:BPMNLabel>
+          <dc:Bounds x="347.0" y="223.0" width="21" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F3_di" bpmnElement="F3">
+        <d:waypoint x="519" y="240" />
+        <d:waypoint x="553" y="240" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F4_di" bpmnElement="F4">
+        <d:waypoint x="350" y="326" />
+        <d:waypoint x="385" y="326" />
+        <di:BPMNLabel>
+          <dc:Bounds x="360.5" y="309.0" width="14" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F5_di" bpmnElement="F5">
+        <d:waypoint x="519" y="326" />
+        <d:waypoint x="555" y="326" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F6_di" bpmnElement="F6">
+        <d:waypoint x="689" y="326" />
+        <d:waypoint x="730" y="326" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F7_di" bpmnElement="F7">
+        <d:waypoint x="622" y="369" />
+        <d:waypoint x="622" y="406" />
+        <d:waypoint x="705" y="406" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F8_di" bpmnElement="F8">
+        <d:waypoint x="705" y="420" />
+        <d:waypoint x="452" y="420" />
+        <d:waypoint x="452" y="352" />
+        <di:BPMNLabel>
+          <dc:Bounds x="420.5" y="369.0" width="63" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F9_di" bpmnElement="F9">
+        <d:waypoint x="864" y="326" />
+        <d:waypoint x="910" y="326" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F10_di" bpmnElement="F10">
+        <d:waypoint x="930" y="306" />
+        <d:waypoint x="930" y="240" />
+        <d:waypoint x="980" y="240" />
+        <di:BPMNLabel>
+          <dc:Bounds x="944.5" y="223.0" width="21" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F11_di" bpmnElement="F11">
+        <d:waypoint x="1114" y="240" />
+        <d:waypoint x="1150" y="240" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F12_di" bpmnElement="F12">
+        <d:waypoint x="950" y="326" />
+        <d:waypoint x="980" y="326" />
+        <di:BPMNLabel>
+          <dc:Bounds x="958.0" y="309.0" width="14" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F13_di" bpmnElement="F13">
+        <d:waypoint x="1050" y="352" />
+        <d:waypoint x="1050" y="525" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F14_di" bpmnElement="F14">
+        <d:waypoint x="1050" y="565" />
+        <d:waypoint x="1050" y="603" />
+        <d:waypoint x="1110" y="603" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F15_di" bpmnElement="F15">
+        <d:waypoint x="1070" y="545" />
+        <d:waypoint x="1120" y="545" />
+        <d:waypoint x="1120" y="526" />
+        <d:waypoint x="1180" y="526" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F16_di" bpmnElement="F16">
+        <d:waypoint x="1060" y="535" />
+        <d:waypoint x="1060" y="488" />
+        <d:waypoint x="1100" y="488" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F17_di" bpmnElement="F17">
+        <d:waypoint x="1146" y="603" />
+        <d:waypoint x="1327" y="603" />
+        <d:waypoint x="1327" y="572" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F18_di" bpmnElement="F18">
+        <d:waypoint x="1216" y="526" />
+        <d:waypoint x="1260" y="526" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F19_di" bpmnElement="F19">
+        <d:waypoint x="1136" y="488" />
+        <d:waypoint x="1225" y="488" />
+        <d:waypoint x="1225" y="540" />
+        <d:waypoint x="1260" y="540" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F20_di" bpmnElement="F20">
+        <d:waypoint x="1394" y="546" />
+        <d:waypoint x="1400" y="546" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F21_di" bpmnElement="F21">
+        <d:waypoint x="1440" y="546" />
+        <d:waypoint x="1490" y="546" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1458.0" y="529.0" width="14" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F22_di" bpmnElement="F22">
+        <d:waypoint x="1624" y="546" />
+        <d:waypoint x="1645" y="546" />
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F23_di" bpmnElement="F23">
+        <d:waypoint x="1420" y="526" />
+        <d:waypoint x="1420" y="481" />
+        <d:waypoint x="1440" y="481" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1419.5" y="464.0" width="21" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="F24_di" bpmnElement="F24">
+        <d:waypoint x="1507" y="455" />
+        <d:waypoint x="1507" y="442" />
+        <d:waypoint x="1050" y="442" />
+        <d:waypoint x="1050" y="525" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1233.0" y="425.0" width="91" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M0_di" bpmnElement="M0">
+        <d:waypoint x="93" y="60" />
+        <d:waypoint x="93" y="308" />
+        <di:BPMNLabel>
+          <dc:Bounds x="72.0" y="167.0" width="42" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M1_di" bpmnElement="M1">
+        <d:waypoint x="423" y="214" />
+        <d:waypoint x="423" y="60" />
+        <di:BPMNLabel>
+          <dc:Bounds x="398.5" y="120.0" width="49" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M2_di" bpmnElement="M2">
+        <d:waypoint x="1198" y="60" />
+        <d:waypoint x="1198" y="508" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1177.0" y="267.0" width="42" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M3_di" bpmnElement="M3">
+        <d:waypoint x="1135" y="130" />
+        <d:waypoint x="1135" y="465" />
+        <d:waypoint x="1118" y="465" />
+        <d:waypoint x="1118" y="470" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1102.0" y="448.0" width="49" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M4_di" bpmnElement="M4">
+        <d:waypoint x="420" y="352" />
+        <d:waypoint x="420" y="670" />
+        <di:BPMNLabel>
+          <dc:Bounds x="353.5" y="494.0" width="133" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M5_di" bpmnElement="M5">
+        <d:waypoint x="572" y="670" />
+        <d:waypoint x="572" y="352" />
+        <di:BPMNLabel>
+          <dc:Bounds x="509.0" y="494.0" width="126" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M6_di" bpmnElement="M6">
+        <d:waypoint x="1520" y="572" />
+        <d:waypoint x="1520" y="670" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1453.5" y="604.0" width="133" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNEdge id="M7_di" bpmnElement="M7">
+        <d:waypoint x="1580" y="670" />
+        <d:waypoint x="1580" y="572" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1517.0" y="604.0" width="126" height="14" />
+        </di:BPMNLabel>
+      </di:BPMNEdge>
+      <di:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="75" y="308" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="33.0" y="347" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Admit_di" bpmnElement="Admit">
+        <dc:Bounds x="144" y="300" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Accepted_di" bpmnElement="Accepted" isMarkerVisible="true">
+        <dc:Bounds x="310" y="306" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="270.0" y="349" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="No_di" bpmnElement="No">
+        <dc:Bounds x="385" y="214" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="EndNo_di" bpmnElement="EndNo">
+        <dc:Bounds x="553" y="222" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="511.0" y="261" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Alloc_di" bpmnElement="Alloc">
+        <dc:Bounds x="385" y="300" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Await_di" bpmnElement="Await">
+        <dc:Bounds x="555" y="300" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Timeout_di" bpmnElement="Timeout">
+        <dc:Bounds x="605" y="335" width="34" height="34" />
+        <di:BPMNLabel>
+          <dc:Bounds x="562.0" y="372" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Retry_di" bpmnElement="Retry">
+        <dc:Bounds x="705" y="380" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Result_di" bpmnElement="Result">
+        <dc:Bounds x="730" y="300" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Outcome_di" bpmnElement="Outcome" isMarkerVisible="true">
+        <dc:Bounds x="910" y="306" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="870.0" y="349" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Reject_di" bpmnElement="Reject">
+        <dc:Bounds x="980" y="214" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="EndReject_di" bpmnElement="EndReject">
+        <dc:Bounds x="1150" y="222" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1108.0" y="261" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Confirm_di" bpmnElement="Confirm">
+        <dc:Bounds x="980" y="300" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Wait_di" bpmnElement="Wait">
+        <dc:Bounds x="1030" y="525" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="990.0" y="568" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Expire_di" bpmnElement="Expire">
+        <dc:Bounds x="1110" y="585" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1068.0" y="624" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Cancel_di" bpmnElement="Cancel">
+        <dc:Bounds x="1180" y="508" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1138.0" y="547" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Collect_di" bpmnElement="Collect">
+        <dc:Bounds x="1100" y="470" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1058.0" y="509" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Decide_di" bpmnElement="Decide">
+        <dc:Bounds x="1260" y="520" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Settle_di" bpmnElement="Settle">
+        <dc:Bounds x="1490" y="520" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1645" y="528" width="36" height="36" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1603.0" y="567" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+      <di:BPMNShape id="Ignore_di" bpmnElement="Ignore">
+        <dc:Bounds x="1440" y="455" width="134" height="52" />
+      </di:BPMNShape>
+      <di:BPMNShape id="Guard_di" bpmnElement="Guard" isMarkerVisible="true">
+        <dc:Bounds x="1400" y="526" width="40" height="40" />
+        <di:BPMNLabel>
+          <dc:Bounds x="1360.0" y="569" width="120" height="28" />
+        </di:BPMNLabel>
+      </di:BPMNShape>
+    </di:BPMNPlane>
+  </di:BPMNDiagram>
+</b:definitions>

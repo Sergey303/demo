@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 735" role="img">
+  <title>TO-BE · Pharmacy Reserve</title>
+  <style>text{font:13px sans-serif;fill:#182c42} .label{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 9 5 L 0 10 z" fill="#233c56" stroke="#233c56" />
+    </marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 9 5 L 0 10 z" fill="white" stroke="#233c56" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1760" height="735" fill="white" />
+  <rect x="15" y="15" width="1730" height="45" fill="#f2f7fa" stroke="#92a6b8" />
+  <text x="24" y="32" text-anchor="start">
+    <tspan x="24" dy="0">Покупатель · внешний пул</tspan>
+  </text>
+  <rect x="15" y="85" width="1730" height="45" fill="#f2f7fa" stroke="#92a6b8" />
+  <text x="24" y="102" text-anchor="start">
+    <tspan x="24" dy="0">Сотрудник аптеки · внешний пул</tspan>
+  </text>
+  <rect x="15" y="190" width="1730" height="450" fill="#f2f7fa" stroke="#92a6b8" />
+  <text x="24" y="207" text-anchor="start">
+    <tspan x="24" dy="0">Reservations · оркестрация жизненного цикла</tspan>
+  </text>
+  <rect x="15" y="670" width="1730" height="45" fill="#f2f7fa" stroke="#92a6b8" />
+  <text x="24" y="687" text-anchor="start">
+    <tspan x="24" dy="0">Inventory · P1 служба / P0 локальная транзакционная граница (логический обмен)</tspan>
+  </text>
+  <rect x="35" y="190" width="1710" height="260" fill="#ffffff" stroke="#92a6b8" />
+  <text x="44" y="207" text-anchor="start">
+    <tspan x="44" dy="0">Приём и подтверждение</tspan>
+  </text>
+  <rect x="35" y="450" width="1710" height="190" fill="#ffffff" stroke="#92a6b8" />
+  <text x="44" y="467" text-anchor="start">
+    <tspan x="44" dy="0">Терминальное решение</tspan>
+  </text>
+  <polyline points="111,326 144,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="278,326 310,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="330,306 330,240 385,240" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="357.5" y="234.0" text-anchor="middle" class="label">
+    <tspan x="357.5" dy="0">нет</tspan>
+  </text>
+  <polyline points="519,240 553,240" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="350,326 385,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="367.5" y="320.0" text-anchor="middle" class="label">
+    <tspan x="367.5" dy="0">да</tspan>
+  </text>
+  <polyline points="519,326 555,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="689,326 730,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="622,369 622,406 705,406" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="705,420 452,420 452,352" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="452.0" y="380.0" text-anchor="middle" class="label">
+    <tspan x="452.0" dy="0">тот же ID</tspan>
+  </text>
+  <polyline points="864,326 910,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="930,306 930,240 980,240" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="955.0" y="234.0" text-anchor="middle" class="label">
+    <tspan x="955.0" dy="0">нет</tspan>
+  </text>
+  <polyline points="1114,240 1150,240" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="950,326 980,326" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="965.0" y="320.0" text-anchor="middle" class="label">
+    <tspan x="965.0" dy="0">да</tspan>
+  </text>
+  <polyline points="1050,352 1050,525" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1050,565 1050,603 1110,603" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1070,545 1120,545 1120,526 1180,526" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1060,535 1060,488 1100,488" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1146,603 1327,603 1327,572" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1216,526 1260,526" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1136,488 1225,488 1225,540 1260,540" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1394,546 1400,546" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1440,546 1490,546" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1465.0" y="540.0" text-anchor="middle" class="label">
+    <tspan x="1465.0" dy="0">да</tspan>
+  </text>
+  <polyline points="1624,546 1645,546" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1420,526 1420,481 1440,481" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1430.0" y="475.0" text-anchor="middle" class="label">
+    <tspan x="1430.0" dy="0">нет</tspan>
+  </text>
+  <polyline points="1507,455 1507,442 1050,442 1050,525" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1278.5" y="436.0" text-anchor="middle" class="label">
+    <tspan x="1278.5" dy="0">ожидать снова</tspan>
+  </text>
+  <polyline points="93,60 93,308" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="93" cy="60" r="3" fill="white" stroke="#233c56" />
+  <text x="93.0" y="178.0" text-anchor="middle" class="label">
+    <tspan x="93.0" dy="0">create</tspan>
+  </text>
+  <polyline points="423,214 423,60" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="423" cy="214" r="3" fill="white" stroke="#233c56" />
+  <text x="423.0" y="131.0" text-anchor="middle" class="label">
+    <tspan x="423.0" dy="0">Problem</tspan>
+  </text>
+  <polyline points="1198,60 1198,508" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="1198" cy="60" r="3" fill="white" stroke="#233c56" />
+  <text x="1198.0" y="278.0" text-anchor="middle" class="label">
+    <tspan x="1198.0" dy="0">cancel</tspan>
+  </text>
+  <polyline points="1135,130 1135,465 1118,465 1118,470" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="1135" cy="130" r="3" fill="white" stroke="#233c56" />
+  <text x="1126.5" y="459.0" text-anchor="middle" class="label">
+    <tspan x="1126.5" dy="0">collect</tspan>
+  </text>
+  <polyline points="420,352 420,670" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="420" cy="352" r="3" fill="white" stroke="#233c56" />
+  <text x="420.0" y="505.0" text-anchor="middle" class="label">
+    <tspan x="420.0" dy="0">AllocationRequested</tspan>
+  </text>
+  <polyline points="572,670 572,352" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="572" cy="670" r="3" fill="white" stroke="#233c56" />
+  <text x="572.0" y="505.0" text-anchor="middle" class="label">
+    <tspan x="572.0" dy="0">AllocationResolved</tspan>
+  </text>
+  <polyline points="1520,572 1520,670" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="1520" cy="572" r="3" fill="white" stroke="#233c56" />
+  <text x="1520.0" y="615.0" text-anchor="middle" class="label">
+    <tspan x="1520.0" dy="0">SettlementRequested</tspan>
+  </text>
+  <polyline points="1580,670 1580,572" fill="none" stroke="#233c56" stroke-width="1.5" marker-end="url(#open)" stroke-dasharray="6 5" />
+  <circle cx="1580" cy="670" r="3" fill="white" stroke="#233c56" />
+  <text x="1580.0" y="615.0" text-anchor="middle" class="label">
+    <tspan x="1580.0" dy="0">SettlementResolved</tspan>
+  </text>
+  <circle cx="93.0" cy="326.0" r="18.0" fill="white" stroke="#263f54" stroke-width="1.5" />
+  <rect x="85.0" y="321.0" width="16" height="10" fill="white" stroke="#263f54" />
+  <path d="M 85.0 321.0 l 8 6 l 8 -6" fill="none" stroke="#263f54" />
+  <text x="93.0" y="359" text-anchor="middle" class="label">
+    <tspan x="93.0" dy="0">Create</tspan>
+  </text>
+  <rect x="144" y="300" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="211.0" y="324.0" text-anchor="middle">
+    <tspan x="211.0" dy="0">Проверить вход</tspan>
+    <tspan x="211.0" dy="14">и приём</tspan>
+  </text>
+  <polygon points="330.0,306 350,326.0 330.0,346 310,326.0" fill="#fff4cd" stroke="#263f54" stroke-width="1.6" />
+  <text x="330.0" y="331.0" text-anchor="middle">
+    <tspan x="330.0" dy="0">×</tspan>
+  </text>
+  <text x="330.0" y="361" text-anchor="middle" class="label">
+    <tspan x="330.0" dy="0">Приём?</tspan>
+  </text>
+  <rect x="385" y="214" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <rect x="391" y="220" width="12" height="8" fill="#263f54" stroke="#263f54" />
+  <path d="M 391 220 l 6 4 l 6 -4" stroke="white" fill="none" />
+  <text x="452.0" y="245.0" text-anchor="middle">
+    <tspan x="452.0" dy="0">Ошибка / 503</tspan>
+  </text>
+  <circle cx="571.0" cy="240.0" r="18.0" fill="white" stroke="#263f54" stroke-width="3" />
+  <text x="571.0" y="273" text-anchor="middle" class="label">
+    <tspan x="571.0" dy="0">Отклонён вход</tspan>
+  </text>
+  <rect x="385" y="300" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <rect x="391" y="306" width="12" height="8" fill="#263f54" stroke="#263f54" />
+  <path d="M 391 306 l 6 4 l 6 -4" stroke="white" fill="none" />
+  <text x="452.0" y="324.0" text-anchor="middle">
+    <tspan x="452.0" dy="0">P1: команда;</tspan>
+    <tspan x="452.0" dy="14">P0: allocator</tspan>
+  </text>
+  <rect x="555" y="300" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <rect x="561" y="306" width="12" height="8" fill="white" stroke="#263f54" />
+  <path d="M 561 306 l 6 4 l 6 -4" stroke="#263f54" fill="none" />
+  <text x="622.0" y="324.0" text-anchor="middle">
+    <tspan x="622.0" dy="0">Получить</tspan>
+    <tspan x="622.0" dy="14">результат</tspan>
+  </text>
+  <circle cx="622.0" cy="352.0" r="17.0" fill="white" stroke="#263f54" stroke-width="1.5" />
+  <circle cx="622.0" cy="352.0" r="13.0" fill="none" stroke="#263f54" />
+  <circle cx="622.0" cy="352.0" r="7" fill="none" stroke="#263f54" />
+  <path d="M 622.0 347.0 v 5 l 4 2" fill="none" stroke="#263f54" />
+  <text x="622.0" y="384" text-anchor="middle" class="label">
+    <tspan x="622.0" dy="0">Таймаут</tspan>
+  </text>
+  <rect x="705" y="380" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="772.0" y="404.0" text-anchor="middle">
+    <tspan x="772.0" dy="0">PENDING, retry</tspan>
+    <tspan x="772.0" dy="14">по тому же ID</tspan>
+  </text>
+  <rect x="730" y="300" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="797.0" y="324.0" text-anchor="middle">
+    <tspan x="797.0" dy="0">Сверить</tspan>
+    <tspan x="797.0" dy="14">результат</tspan>
+  </text>
+  <polygon points="930.0,306 950,326.0 930.0,346 910,326.0" fill="#fff4cd" stroke="#263f54" stroke-width="1.6" />
+  <text x="930.0" y="331.0" text-anchor="middle">
+    <tspan x="930.0" dy="0">×</tspan>
+  </text>
+  <text x="930.0" y="361" text-anchor="middle" class="label">
+    <tspan x="930.0" dy="0">Выделено?</tspan>
+  </text>
+  <rect x="980" y="214" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="1047.0" y="238.0" text-anchor="middle">
+    <tspan x="1047.0" dy="0">Зафиксировать</tspan>
+    <tspan x="1047.0" dy="14">REJECTED</tspan>
+  </text>
+  <circle cx="1168.0" cy="240.0" r="18.0" fill="white" stroke="#263f54" stroke-width="3" />
+  <text x="1168.0" y="273" text-anchor="middle" class="label">
+    <tspan x="1168.0" dy="0">Отказ в резерве</tspan>
+  </text>
+  <rect x="980" y="300" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="1047.0" y="324.0" text-anchor="middle">
+    <tspan x="1047.0" dy="0">CONFIRMED,</tspan>
+    <tspan x="1047.0" dy="14">цена и expiresAt</tspan>
+  </text>
+  <polygon points="1050.0,525 1070,545.0 1050.0,565 1030,545.0" fill="#fff4cd" stroke="#263f54" stroke-width="1.6" />
+  <text x="1050.0" y="550.0" text-anchor="middle">
+    <tspan x="1050.0" dy="0">⬠</tspan>
+  </text>
+  <text x="1050.0" y="580" text-anchor="middle" class="label">
+    <tspan x="1050.0" dy="0">До решения</tspan>
+  </text>
+  <circle cx="1128.0" cy="603.0" r="18.0" fill="white" stroke="#263f54" stroke-width="1.5" />
+  <circle cx="1128.0" cy="603.0" r="14.0" fill="none" stroke="#263f54" />
+  <circle cx="1128.0" cy="603.0" r="7" fill="none" stroke="#263f54" />
+  <path d="M 1128.0 598.0 v 5 l 4 2" fill="none" stroke="#263f54" />
+  <text x="1128.0" y="636" text-anchor="middle" class="label">
+    <tspan x="1128.0" dy="0">expiresAt</tspan>
+  </text>
+  <circle cx="1198.0" cy="526.0" r="18.0" fill="white" stroke="#263f54" stroke-width="1.5" />
+  <circle cx="1198.0" cy="526.0" r="14.0" fill="none" stroke="#263f54" />
+  <rect x="1190.0" y="521.0" width="16" height="10" fill="white" stroke="#263f54" />
+  <path d="M 1190.0 521.0 l 8 6 l 8 -6" fill="none" stroke="#263f54" />
+  <text x="1198.0" y="559" text-anchor="middle" class="label">
+    <tspan x="1198.0" dy="0">Cancel</tspan>
+  </text>
+  <circle cx="1118.0" cy="488.0" r="18.0" fill="white" stroke="#263f54" stroke-width="1.5" />
+  <circle cx="1118.0" cy="488.0" r="14.0" fill="none" stroke="#263f54" />
+  <rect x="1110.0" y="483.0" width="16" height="10" fill="white" stroke="#263f54" />
+  <path d="M 1110.0 483.0 l 8 6 l 8 -6" fill="none" stroke="#263f54" />
+  <text x="1118.0" y="521" text-anchor="middle" class="label">
+    <tspan x="1118.0" dy="0">Collect</tspan>
+  </text>
+  <rect x="1260" y="520" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="1327.0" y="544.0" text-anchor="middle">
+    <tspan x="1327.0" dy="0">Lock, TTL,</tspan>
+    <tspan x="1327.0" dy="14">принять решение</tspan>
+  </text>
+  <rect x="1490" y="520" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="1557.0" y="544.0" text-anchor="middle">
+    <tspan x="1557.0" dy="0">Довести эффект;</tspan>
+    <tspan x="1557.0" dy="14">записать итог</tspan>
+  </text>
+  <circle cx="1663.0" cy="546.0" r="18.0" fill="white" stroke="#263f54" stroke-width="3" />
+  <text x="1663.0" y="579" text-anchor="middle" class="label">
+    <tspan x="1663.0" dy="0">Terminal</tspan>
+  </text>
+  <rect x="1440" y="455" width="134" height="52" rx="7" fill="#e6f4f9" stroke="#263f54" stroke-width="1.5" />
+  <text x="1507.0" y="479.0" text-anchor="middle">
+    <tspan x="1507.0" dy="0">Отклонить</tspan>
+    <tspan x="1507.0" dy="14">без эффекта</tspan>
+  </text>
+  <polygon points="1420.0,526 1440,546.0 1420.0,566 1400,546.0" fill="#fff4cd" stroke="#263f54" stroke-width="1.6" />
+  <text x="1420.0" y="551.0" text-anchor="middle">
+    <tspan x="1420.0" dy="0">×</tspan>
+  </text>
+  <text x="1420.0" y="581" text-anchor="middle" class="label">
+    <tspan x="1420.0" dy="0">Guard</tspan>
+  </text>
+</svg>

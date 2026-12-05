@@ -1,0 +1,25 @@
+@startuml
+title Резерв · автомат сохраняемого состояния
+[*] --> REQUESTED
+REQUESTED --> PENDING : admit [P1 или P0 UNKNOWN]
+REQUESTED --> C : create [P0 allocated] / quote, TTL
+REQUESTED --> REJECTED : create [P0 insufficient]
+PENDING --> C : allocation [all lines] / quote, TTL
+PENDING --> REJECTED : allocation [insufficient]
+state "CONFIRMED" as C {
+  [*] --> Available
+  Available --> Cancelling : cancel [P1, now < expiresAt]
+  Available --> Collecting : collect [P1, version matches, now < expiresAt]
+  Available --> Expiring : expiry [P1, now >= expiresAt]
+}
+Available --> CANCELLED : cancel [P0, now < expiresAt] / release
+Available --> COLLECTED : collect [P0, version matches, now < expiresAt] / debit
+Available --> EXPIRED : expiry [P0, now >= expiresAt] / release
+Cancelling --> CANCELLED : matching APPLIED
+Collecting --> COLLECTED : matching APPLIED
+Expiring --> EXPIRED : matching APPLIED
+REJECTED --> [*]
+CANCELLED --> [*]
+COLLECTED --> [*]
+EXPIRED --> [*]
+@enduml

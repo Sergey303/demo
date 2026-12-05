@@ -1,0 +1,17 @@
+{
+  "schema": {
+    "sales":{"columns":{"order_id":"integer","line_id":"integer","store":"text","product":"text","category":"text","sale_day":"date","qty":"integer","gross":"numeric","net":"numeric","margin":"numeric"},"origin":"lab.fact_order_line + оплаченный fact_order + справочники","key":"line_id","relations":"orders 1:N sales; sales 1:N refunds","limits":"net уже учитывает подтверждённые возвраты, margin NULL при неизвестной себестоимости"},
+    "orders":{"columns":{"order_id":"integer","store":"text","sale_day":"date","status":"text"},"origin":"lab.fact_order","key":"order_id","relations":"orders 1:N sales","limits":"paid и cancelled"},
+    "refunds":{"columns":{"return_id":"integer","line_id":"integer","store":"text","product":"text","sale_day":"date","return_day":"date","amount":"numeric"},"origin":"lab.fact_return_line + sales","key":"return_id","relations":"sales 1:N refunds","limits":"только подтверждённые к оплаченным строкам"},
+    "weekly":{"columns":{"week_start":"date","gross":"numeric","previous_gross":"numeric","growth_pct":"numeric"},"origin":"lab.dim_date + sales","key":"week_start","relations":"агрегат, не соединять со строками","limits":"четыре недели января, неделя с 0 включена"},
+    "dirty_import":{"columns":{"source_key":"integer","amount":"numeric"},"origin":"отдельная синтетическая выгрузка","key":null,"relations":"нет","limits":"дубли и пропуски сохранены"},
+    "promotion":{"columns":{"product":"text","start_day":"date","end_day":"date"},"origin":"lab.promo + dim_product","key":"product,start_day","relations":"по товару может быть несколько акций","limits":"без контрольной группы"}
+  },
+  "overlays":{
+    "v1":null,
+    "conflict":"Два равноправных описания net_sales: дата продажи и дата возврата. Приоритет неизвестен.",
+    "missing":"Нет комиссий и расходов на доставку. Нельзя вычислить прибыль после доставки.",
+    "units":"Набор сравнения содержит суммы в RUB и EUR. Курса и даты конвертации нет.",
+    "stale":"Архивная карточка использует локальное время UTC. Действующая схема использует Europe/Moscow. Требуется уточнить, какой календарь нужен."
+  }
+}

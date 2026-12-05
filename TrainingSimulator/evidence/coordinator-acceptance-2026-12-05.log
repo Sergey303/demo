@@ -1,0 +1,22 @@
+date UTC=2026-12-05T10:35:39Z
+10.0.112
+  Simulation.Core -> /home/ubuntu/workspaces/training-simulator/TrainingSimulator/src/Simulation.Core/bin/Release/net10.0/Simulation.Core.dll
+  Simulation.Scenarios -> /home/ubuntu/workspaces/training-simulator/TrainingSimulator/src/Simulation.Scenarios/bin/Release/net10.0/Simulation.Scenarios.dll
+  OfflineChecks -> /home/ubuntu/workspaces/training-simulator/TrainingSimulator/tests/offline/bin/Release/net10.0/OfflineChecks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.77
+TS01 PASS
+TS02 PASS
+TS03 PASS
+TS04 PASS
+TS05 PASS
+TS06 PASS
+TS07 PASS
+TS08 PASS
+TS09 PASS
+One concurrent loopback exchange pair: 1.131 ms.
+TS10 PASS

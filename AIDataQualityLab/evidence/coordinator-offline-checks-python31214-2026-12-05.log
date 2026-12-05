@@ -1,0 +1,33 @@
+date UTC=2026-12-05T10:40:10Z
+Python 3.12.14
+test_dirty_fixture (test_gold.Gold.test_dirty_fixture) ... ok
+test_independent_arithmetic (test_gold.Gold.test_independent_arithmetic) ... ok
+test_all_gold_queries_and_safe_forms (test_integration.Parser.test_all_gold_queries_and_safe_forms) ... skipped 'pglast не установлен'
+test_inert_queries_outside_positive_subset (test_integration.Parser.test_inert_queries_outside_positive_subset) ... skipped 'pglast не установлен'
+test_gold_on_disposable_snapshots (test_integration.Postgres.test_gold_on_disposable_snapshots) ... skipped 'Только disposable PostgreSQL'
+test_limit_is_explicit (test_integration.Postgres.test_limit_is_explicit) ... skipped 'Только disposable PostgreSQL'
+test_read_role_and_unchanged_snapshot (test_integration.Postgres.test_read_role_and_unchanged_snapshot) ... skipped 'Только disposable PostgreSQL'
+test_action_payloads_fail_closed (test_offline.Offline.test_action_payloads_fail_closed) ... ok
+test_action_schema_and_prompt (test_offline.Offline.test_action_schema_and_prompt) ... ok
+test_frozen_manifest_and_split (test_offline.Offline.test_frozen_manifest_and_split) ... ok
+test_limits_and_errors (test_offline.Offline.test_limits_and_errors) ... ok
+test_replay_keeps_missing_denominator_and_escapes_html (test_offline.Offline.test_replay_keeps_missing_denominator_and_escapes_html) ... ok
+test_result_multiset_and_types (test_offline.Offline.test_result_multiset_and_types) ... ok
+test_safe_ast_policy_nodes (test_offline.Offline.test_safe_ast_policy_nodes) ... ok
+test_valid_answer_and_typed_result (test_offline.Offline.test_valid_answer_and_typed_result) ... ok
+test_wrong_sql_result_wrong_number_and_wrong_action (test_offline.Offline.test_wrong_sql_result_wrong_number_and_wrong_action) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.138s
+
+OK (skipped=5)
+data/expanded.sql: OK
+data/schema.sql: OK
+data/seed.sql: OK
+metrics/catalog.yaml: OK
+metrics/metadata.json: OK
+evaluation/cases.json: OK
+evaluation/SCORING.md: OK
+evaluation/GOLD.md: OK
+38cec934a5c357847082de8bc1f75154e4ff87ab3931804fca0263686e356f4d
+rerun replay byte-for-byte PASS

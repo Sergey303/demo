@@ -1,0 +1,37 @@
+@startuml
+title PR01, PR02 · конкуренция за Stock
+actor "buyer-a" as A
+actor "buyer-b" as B
+participant Reservations as R
+participant Inventory as I
+database "PostgreSQL P0 / Inventory DB P1" as DB
+par два независимых соединения
+A -> R: POST /reservations (A×1)
+else
+B -> R: POST /reservations (A×1)
+end
+alt P1
+  R -> R: R commit: PENDING + AllocationRequested
+  R --> A: 202 Location
+  R --> B: 202 Location
+  R ->> I: два AllocationRequested
+else P0
+  R -> I: две проверки в двух общих транзакциях
+end
+critical Stock lock для P1–A
+  I -> DB: onHand=1, held=0 → hold
+  DB --> I: ALLOCATED
+end
+critical следующий Stock lock
+  I -> DB: onHand=1, held=1
+  DB --> I: INSUFFICIENT_STOCK
+end
+alt P1
+  I -->> R: два AllocationResolved
+  R -> R: подтвердить победителя, отклонить второго
+else P0
+  I --> R: локальные исходы/котировка
+  R --> A: 201 (один из победителей)
+  R --> B: 409 (пример второго)
+end
+@enduml

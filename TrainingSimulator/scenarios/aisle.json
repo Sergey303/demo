@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "world": {
+    "min": [
+      -7,
+      0,
+      -5
+    ],
+    "max": [
+      7,
+      5,
+      5
+    ]
+  },
+  "start": [
+    -4,
+    1,
+    0
+  ],
+  "halfSize": [
+    0.4,
+    0.4,
+    0.4
+  ],
+  "goal": {
+    "min": [
+      3.3,
+      0.5,
+      -0.7
+    ],
+    "max": [
+      4.7,
+      1.5,
+      0.7
+    ]
+  },
+  "speed": 3,
+  "acceleration": 180,
+  "minHeight": 0.5,
+  "maxHeight": 2,
+  "goalSpeed": 0.05,
+  "dwellTicks": 30,
+  "timeTicks": 5400,
+  "points": {
+    "initial": 100,
+    "collision": 10,
+    "forbidden": 20,
+    "limit": 5,
+    "timeout": 35
+  },
+  "name": "Narrow aisle",
+  "objective": "Stay centered between the two racks. Stop fully inside the target.",
+  "barriers": [
+    {
+      "id": "North rack",
+      "bounds": {
+        "min": [
+          -2,
+          0,
+          -4
+        ],
+        "max": [
+          2,
+          3,
+          -0.6
+        ]
+      },
+      "forbidden": false
+    },
+    {
+      "id": "South rack",
+      "bounds": {
+        "min": [
+          -2,
+          0,
+          0.6
+        ],
+        "max": [
+          2,
+          3,
+          4
+        ]
+      },
+      "forbidden": false
+    }
+  ]
+}

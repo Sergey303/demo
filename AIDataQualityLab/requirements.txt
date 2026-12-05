@@ -1,0 +1,13 @@
+pglast==7.25
+psycopg[binary]==3.2.9
+pandas==2.2.3
+numpy==2.2.6
+python-dateutil==2.9.0.post0
+pytz==2025.2
+tzdata==2025.2
+six==1.17.0
+pytest==8.3.5
+iniconfig==2.1.0
+packaging==24.2
+pluggy==1.5.0
+typing-extensions==4.13.2
