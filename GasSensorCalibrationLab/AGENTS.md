@@ -1,0 +1,1 @@
+Read IMPLEMENTATION_PLAN.md. Work only in this directory; unrelated work in parent repository must be preserved. Run actual tests and experiment; report negative results and limitations. Public portfolio, no employer proprietary data or false claims. Do not commit or push.
