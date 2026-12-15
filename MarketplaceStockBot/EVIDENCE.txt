@@ -1,0 +1,17 @@
+PASS three channels, three SKUs
+PASS Ozon FBS and reserve
+PASS missing is not zero
+PASS true zero
+PASS selected warehouse and stock type
+PASS threshold inclusive
+PASS notification missing value
+PASS 429 isolated
+PASS other channels unchanged
+PASS incomplete cursor rejected
+PASS upstream error rejected
+PASS negative stock rejected
+PASS ambiguous FBS rejected
+PASS market incomplete page rejected
+PASS duplicate available rejected
+15 checks passed
+Browser acceptance PASS: 9 rows, filters, upstream failure, recovery, Telegram preview
