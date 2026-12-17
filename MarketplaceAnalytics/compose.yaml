@@ -1,0 +1,9 @@
+services:
+  market:
+    build: .
+    ports:
+      - "127.0.0.1:5187:8080"
+    volumes:
+      - market-data:/data
+volumes:
+  market-data:

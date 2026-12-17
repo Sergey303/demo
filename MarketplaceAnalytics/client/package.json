@@ -1,0 +1,1 @@
+{"name":"market-demo","private":true,"type":"module","scripts":{"build":"vite build --outDir ../server/wwwroot --emptyOutDir","check":"tsc --noEmit"},"dependencies":{"react":"19.1.1","react-dom":"19.1.1"},"devDependencies":{"@types/react":"^19.1.10","@types/react-dom":"^19.1.7","typescript":"^5.9.3","vite":"6.4.6"}}

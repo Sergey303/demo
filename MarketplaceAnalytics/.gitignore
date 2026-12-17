@@ -1,0 +1,14 @@
+client/node_modules/
+server/bin/
+server/obj/
+server/market.db*
+*.log
+
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+serviceAccountKey.json

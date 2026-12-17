@@ -1,0 +1,8 @@
+**
+!server/
+!server/*.cs
+!server/*.csproj
+!server/*.sql
+!server/packages.lock.json
+!server/wwwroot/
+!server/wwwroot/**
