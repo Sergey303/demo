@@ -1,0 +1,15 @@
+
+> test:browser
+> node tests/browser.mjs
+
+PASS four PrimeReact themes switch and persist
+PASS new demo phone works without names and survives logout
+PASS phone registration in browser
+PASS overlap prevented; half-hour start generates valid 60-minute intervals
+PASS save enabled only when changed and success toast shown
+PASS owner creates business and schedule
+PASS public calendar, authentication and booking on mobile viewport
+PASS owner sees customer's booking
+PASS cancellation releases place in public calendar
+PASS no uncaught page errors
+ALL PASS 10

@@ -1,0 +1,100 @@
+{
+  "Errors": [
+    {
+      "ErrorFamilyKey": "RolePermissionApi",
+      "Codes": [
+        "role.permission.idempotency_conflict",
+        "role.permission.idempotency_key_invalid",
+        "role.permission.idempotency_key_required",
+        "role.permission.not_found",
+        "role.permission.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "role.permission.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "ScheduleRuleApi",
+      "Codes": [
+        "schedule.rule.idempotency_conflict",
+        "schedule.rule.idempotency_key_invalid",
+        "schedule.rule.idempotency_key_required",
+        "schedule.rule.not_found",
+        "schedule.rule.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "schedule.rule.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "WebhookDeliveryApi",
+      "Codes": [
+        "webhook.delivery.idempotency_conflict",
+        "webhook.delivery.idempotency_key_invalid",
+        "webhook.delivery.idempotency_key_required",
+        "webhook.delivery.not_found",
+        "webhook.delivery.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "webhook.delivery.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    }
+  ]
+}

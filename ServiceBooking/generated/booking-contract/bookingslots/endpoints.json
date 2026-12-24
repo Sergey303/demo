@@ -1,0 +1,111 @@
+{
+  "DomainKey": "bookingslots",
+  "Endpoints": [
+    {
+      "EndpointKey": "get:/api/bookingslots",
+      "Kind": "query",
+      "ControllerName": "BookingSlotController",
+      "MethodName": "List",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/bookingslots",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "request",
+            "BindingSource": "query",
+            "Name": "request",
+            "WireName": "request",
+            "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingSlotRequest",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingSlotResult"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingSlotResult",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "BookingSlot.Read"
+      ],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "bookingslots"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BookingSlotController",
+        "MethodClrSignature": "List(ListBookingSlotRequest request, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/bookingslots/{id}",
+      "Kind": "query",
+      "ControllerName": "BookingSlotController",
+      "MethodName": "Get",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/bookingslots/{id}",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "id",
+            "BindingSource": "route",
+            "Name": "id",
+            "WireName": "id",
+            "TypeRef": "shared:guid",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.BookingSlotDto"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.BookingSlotDto",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "BookingSlot.Read"
+      ],
+      "ErrorRefs": [
+        "booking.slot.not_found"
+      ],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "bookingslots"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BookingSlotController",
+        "MethodClrSignature": "Get(Guid id, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

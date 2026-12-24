@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ServiceBooking.Persistence.csproj" />
+  <Project Path="DatabaseMigrator/ServiceBooking.Persistence.Migrator.csproj" />
+</Solution>

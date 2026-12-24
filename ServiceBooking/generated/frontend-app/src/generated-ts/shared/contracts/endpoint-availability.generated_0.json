@@ -1,0 +1,110 @@
+{
+  "delete:/api/permissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Delete"
+    ]
+  },
+  "delete:/api/rolepermissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Delete"
+    ]
+  },
+  "delete:/api/roles/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Delete"
+    ]
+  },
+  "get:/api/bookingaccounts": {
+    "featureKeys": [],
+    "policyKeys": [
+      "BookingAccount.Read"
+    ]
+  },
+  "get:/api/bookingaccounts/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "BookingAccount.Read"
+    ]
+  },
+  "get:/api/bookings": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Booking.Read"
+    ]
+  },
+  "get:/api/bookings/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Booking.Read"
+    ]
+  },
+  "get:/api/bookingslots": {
+    "featureKeys": [],
+    "policyKeys": [
+      "BookingSlot.Read"
+    ]
+  },
+  "get:/api/bookingslots/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "BookingSlot.Read"
+    ]
+  },
+  "get:/api/businesses": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Business.Read"
+    ]
+  },
+  "get:/api/businesses/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Business.Read"
+    ]
+  },
+  "get:/api/permissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/permissions/lookup": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/permissions/options/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/permissions/suggest/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/permissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/rolepermissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/lookup": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  }
+}

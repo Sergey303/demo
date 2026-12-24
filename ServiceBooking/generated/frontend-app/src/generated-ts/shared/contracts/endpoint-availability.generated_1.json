@@ -1,0 +1,110 @@
+{
+  "get:/api/rolepermissions/options/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/suggest/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/roles": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/lookup": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/options/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/suggest/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/schedulerules": {
+    "featureKeys": [],
+    "policyKeys": [
+      "ScheduleRule.Read"
+    ]
+  },
+  "get:/api/schedulerules/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "ScheduleRule.Read"
+    ]
+  },
+  "get:/api/webhookdeliveries": {
+    "featureKeys": [],
+    "policyKeys": [
+      "WebhookDelivery.Read"
+    ]
+  },
+  "get:/api/webhookdeliveries/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "WebhookDelivery.Read"
+    ]
+  },
+  "post:/api/permissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Create"
+    ]
+  },
+  "post:/api/rolepermissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Create"
+    ]
+  },
+  "post:/api/roles": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Create"
+    ]
+  },
+  "put:/api/permissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Update"
+    ]
+  },
+  "put:/api/rolepermissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Update"
+    ]
+  },
+  "put:/api/roles/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Update"
+    ]
+  }
+}

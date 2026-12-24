@@ -1,0 +1,239 @@
+{
+  "DomainKey": "webhookdeliveries",
+  "Types": [
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryFilter",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Field",
+          "WireName": "field",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Operator",
+          "WireName": "operator",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "WireName": "value",
+          "TypeRef": "shared:string",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "Values",
+          "WireName": "values",
+          "TypeRef": "array<shared:string>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryRequest",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Filters",
+          "WireName": "filters",
+          "TypeRef": "array<Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryFilter>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Page",
+          "WireName": "page",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "PageSize",
+          "WireName": "pageSize",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Sort",
+          "WireName": "sort",
+          "TypeRef": "array<Demo.ServiceBooking.Api.Contracts.ListWebhookDeliverySort>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryResult",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Items",
+          "WireName": "items",
+          "TypeRef": "array<Demo.ServiceBooking.Api.Contracts.WebhookDeliveryDto>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Page",
+          "WireName": "page",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "PageSize",
+          "WireName": "pageSize",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "TotalCount",
+          "WireName": "totalCount",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliverySort",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Direction",
+          "WireName": "direction",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Field",
+          "WireName": "field",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.WebhookDeliveryDto",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Attempts",
+          "WireName": "attempts",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "BookingId",
+          "WireName": "bookingId",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "CreatedAtUtc",
+          "WireName": "createdAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "EventType",
+          "WireName": "eventType",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "NextAttemptAtUtc",
+          "WireName": "nextAttemptAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "PayloadJson",
+          "WireName": "payloadJson",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "WireName": "status",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "array<Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryFilter>",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryFilter"
+    },
+    {
+      "TypeKey": "array<Demo.ServiceBooking.Api.Contracts.ListWebhookDeliverySort>",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliverySort"
+    },
+    {
+      "TypeKey": "array<Demo.ServiceBooking.Api.Contracts.WebhookDeliveryDto>",
+      "OwningDomainKey": "webhookdeliveries",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "Demo.ServiceBooking.Api.Contracts.WebhookDeliveryDto"
+    }
+  ]
+}

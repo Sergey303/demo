@@ -1,0 +1,11 @@
+# Acceptance checklist — pending implementation
+- [ ] Register with name + phone; optional business name; verify 0000 under demo config only; wrong code rejected.
+- [ ] Business owner creates weekly individual/group schedule; end, overlap and capacities validated; unique shareable link.
+- [ ] Anonymous calendar shows dates/times and available count without personal details.
+- [ ] Two simultaneous requests for last seat: only one succeeds; group capacity enforced, individual capacity one.
+- [ ] Same verified customer sees bookings for two different businesses; cannot access another account/owner roster.
+- [ ] Cancel frees seat; cancellation repeated safely; rebooking possible.
+- [ ] A committed booking emits webhook, failed transaction emits none; local simulator records event and retry behavior.
+- [ ] Generated admin resources visible only to internal operator; public user never has generic raw mutation access.
+- [ ] Source, deterministic generation instruction, documented actual AI/tools and elapsed human/agent time, one-command local run.
+- [ ] Browser walkthrough + API/DB integration evidence stored under evidence/; no claim of pass until verified.

@@ -1,0 +1,100 @@
+{
+  "Errors": [
+    {
+      "ErrorFamilyKey": "BusinessApi",
+      "Codes": [
+        "business.idempotency_conflict",
+        "business.idempotency_key_invalid",
+        "business.idempotency_key_required",
+        "business.not_found",
+        "business.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "business.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "PermissionApi",
+      "Codes": [
+        "permission.idempotency_conflict",
+        "permission.idempotency_key_invalid",
+        "permission.idempotency_key_required",
+        "permission.not_found",
+        "permission.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "permission.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "RoleApi",
+      "Codes": [
+        "role.idempotency_conflict",
+        "role.idempotency_key_invalid",
+        "role.idempotency_key_required",
+        "role.not_found",
+        "role.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "role.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    }
+  ]
+}

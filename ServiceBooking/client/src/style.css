@@ -1,0 +1,60 @@
+:root{font-family:Inter,system-ui,sans-serif;background:#f3f7f5;color:#183a34}body{margin:0}*{box-sizing:border-box}header{background:#fff;border-bottom:1px solid #dce8e2}.header-inner{max-width:1070px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:28px;color:#174d43;text-decoration:none;font-weight:800;letter-spacing:-1px}.brand span{color:#28a28a}.right{display:flex;align-items:center;gap:12px}.demo{font-size:12px;color:#3e786a;border:1px solid #d5e4dc;border-radius:100px;padding:6px 10px}main{max-width:1070px;margin:35px auto;padding:0 20px;min-height:70vh;display:flex;flex-direction:column;gap:18px}h1,h2{margin:0 0 9px;letter-spacing:-.035em}h1{font-size:32px}h2{font-size:23px}.p-card{border:1px solid #dfe8e3;border-radius:15px;box-shadow:0 2px 9px #1c382a09}.p-card .p-card-content{padding:0}.p-card .p-card-body{padding:24px}.muted{font-size:14px;color:#667d72;line-height:1.5;margin:7px 0}.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-danger){background:#176b64;border-color:#176b64}.p-button.p-button-outlined{color:#176b64;border-color:#aac6bc}.p-inputtext,.p-dropdown,.p-inputnumber{width:100%}.p-inputnumber-input{min-width:0}.p-inputotp-input{width:42px}.landing{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;min-height:450px}.landing h1{font-size:clamp(42px,6vw,66px);line-height:1.03;margin:23px 0}.landing .muted{font-size:17px}.eyebrow{font-size:14px;color:#176b64;font-weight:700}.login{width:100%}form{display:flex;flex-direction:column;gap:14px;margin-top:18px}label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#35594c}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heading,.booking{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.booking{padding:13px 0;border-bottom:1px solid #e3ebe6}.booking:last-child{border-bottom:0}.dates,.share{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}.share input{flex:1;min-width:180px}.share a{color:#176b64}.rules{display:grid;gap:10px;margin:18px 0}.rule{display:grid;grid-template-columns:80px 1fr 1fr 1.6fr 85px 40px;gap:9px;align-items:end;padding:12px;background:#f4f8f5;border-radius:10px}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.slot{font:inherit;color:#18473e;text-align:left;display:flex;flex-direction:column;gap:5px;border:1px solid #cedfd6;border-radius:11px;background:white;padding:14px;cursor:pointer}.slot strong{font-size:21px}.slot small{color:#54806d}.slot.selected{border:2px solid #176b64;background:#e7f5ee}.slot:disabled{opacity:.45;cursor:not-allowed}.confirm{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e5f2eb;padding:15px;border-radius:10px;margin-top:18px}footer{text-align:center;color:#698075;font-size:13px;padding:22px}@media(max-width:720px){main{margin:18px auto;padding:0 12px}.landing{grid-template-columns:1fr;min-height:auto;gap:20px}.rule{grid-template-columns:1fr 1fr}.p-card .p-card-body{padding:16px}.share input{flex-basis:100%}.confirm{align-items:stretch;flex-direction:column}.slots{grid-template-columns:repeat(2,1fr)}}
+
+/* Fit the weekday label and keep navigation on one line at narrow widths. */
+.brand,.demo{white-space:nowrap}
+.rule{grid-template-columns:104px 1fr 1fr 1.6fr 85px 40px}
+.p-button.p-button-text{color:#176b64}
+.p-button.p-button-outlined.p-button-danger{color:#b42318;border-color:#e5b0ab}
+@media(max-width:720px){
+ .header-inner{padding:12px 14px}
+ .brand{font-size:23px}
+ .right{gap:5px}
+ .right .p-button{padding:.6rem .5rem}
+ .demo{font-size:11px;padding:5px 7px}
+ .rule{grid-template-columns:1fr 1fr}
+ .rule label{min-width:0}
+ .rule .p-dropdown-label{font-size:14px}
+}
+@media(max-width:350px){.demo{display:none}}
+
+/* Theme palette: PrimeReact's native surfaces plus an accessible accent. */
+:root {
+ --booking-accent:#176b64;
+ --booking-on-accent:#fff;
+ --booking-accent-soft:#e5f2eb;
+ font-family:var(--font-family,Inter,system-ui,sans-serif);
+ background:var(--surface-ground,#f3f7f5);
+ color:var(--text-color,#183a34);
+}
+:root[data-theme="lara-light-blue"]{--booking-accent:#2563eb;--booking-accent-soft:#e8f1ff}
+:root[data-theme="lara-light-purple"]{--booking-accent:#7e22ce;--booking-accent-soft:#f3e8ff}
+:root[data-theme="lara-dark-blue"]{--booking-accent:#93c5fd;--booking-on-accent:#172033;--booking-accent-soft:#263a57}
+header{background:var(--surface-card);border-color:var(--surface-border)}
+.brand,.brand span,.eyebrow,.share a{color:var(--booking-accent)}
+.brand .pi{font-size:.92em}
+.demo{color:var(--text-color-secondary);border-color:var(--surface-border)}
+.p-card{border-color:var(--surface-border)}
+.muted,footer{color:var(--text-color-secondary)}
+label{color:var(--text-color)}
+.rule{background:var(--surface-ground)}
+.booking{border-color:var(--surface-border)}
+.slot{background:var(--surface-card);color:var(--text-color);border-color:var(--surface-border)}
+.slot strong .pi{font-size:.75em}
+.slot small{color:var(--text-color-secondary)}
+.slot.selected{border-color:var(--booking-accent);background:var(--booking-accent-soft)}
+.confirm{background:var(--booking-accent-soft)}
+.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-danger){background:var(--booking-accent);border-color:var(--booking-accent);color:var(--booking-on-accent)}
+.p-button.p-button-outlined:not(.p-button-danger),.p-button.p-button-text:not(.p-button-danger){color:var(--booking-accent)}
+.p-button.p-button-outlined:not(.p-button-danger){border-color:var(--booking-accent)}
+.p-button.p-button-outlined.p-button-danger{color:var(--red-500,#b42318);border-color:var(--red-500,#b42318)}
+.theme-button.p-button{width:2.5rem;height:2.5rem;padding:.5rem;flex:0 0 auto}
+.schedule-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.schedule-actions .muted{margin:0}
+.open-link{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.p-toast.p-toast-top-right{top:76px!important;right:18px!important;width:min(25rem,calc(100vw - 32px));max-width:25rem}
+@media(max-width:720px){
+ .right{gap:3px}
+ .theme-button.p-button{width:2.1rem;height:2.1rem;padding:.4rem}
+ .p-toast.p-toast-top-right{top:66px!important;right:12px!important;width:min(25rem,calc(100vw - 24px))}
+}
+@media(max-width:380px){.demo{display:none}}

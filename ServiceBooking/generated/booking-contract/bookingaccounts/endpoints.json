@@ -1,0 +1,111 @@
+{
+  "DomainKey": "bookingaccounts",
+  "Endpoints": [
+    {
+      "EndpointKey": "get:/api/bookingaccounts",
+      "Kind": "query",
+      "ControllerName": "BookingAccountController",
+      "MethodName": "List",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/bookingaccounts",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "request",
+            "BindingSource": "query",
+            "Name": "request",
+            "WireName": "request",
+            "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingAccountRequest",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingAccountResult"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingAccountResult",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "BookingAccount.Read"
+      ],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "bookingaccounts"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BookingAccountController",
+        "MethodClrSignature": "List(ListBookingAccountRequest request, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/bookingaccounts/{id}",
+      "Kind": "query",
+      "ControllerName": "BookingAccountController",
+      "MethodName": "Get",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/bookingaccounts/{id}",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "id",
+            "BindingSource": "route",
+            "Name": "id",
+            "WireName": "id",
+            "TypeRef": "shared:guid",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.BookingAccountDto"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.BookingAccountDto",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "BookingAccount.Read"
+      ],
+      "ErrorRefs": [
+        "booking.account.not_found"
+      ],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "bookingaccounts"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BookingAccountController",
+        "MethodClrSignature": "Get(Guid id, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

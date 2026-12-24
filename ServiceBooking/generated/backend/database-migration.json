@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "ownerId": "appforge-service-booking",
+  "databaseId": "service_booking",
+  "adapterKind": "dotnet-ef",
+  "apply": {
+    "argv": [
+      "dotnet",
+      "ServiceBooking.Persistence.Migrator.dll"
+    ],
+    "timeoutSeconds": 300
+  },
+  "connection": {
+    "contract": "ConnectionStrings__Default"
+  },
+  "policy": {
+    "startupMigrationsForbidden": true,
+    "exclusiveMigrationOwner": true,
+    "phase": "expand"
+  }
+}

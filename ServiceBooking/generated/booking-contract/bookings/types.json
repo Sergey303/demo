@@ -1,0 +1,225 @@
+{
+  "DomainKey": "bookings",
+  "Types": [
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.BookingDto",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "CancelledAtUtc",
+          "WireName": "cancelledAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "ClientAccountId",
+          "WireName": "clientAccountId",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "CreatedAtUtc",
+          "WireName": "createdAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "SlotId",
+          "WireName": "slotId",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "WireName": "status",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListBookingFilter",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Field",
+          "WireName": "field",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Operator",
+          "WireName": "operator",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "WireName": "value",
+          "TypeRef": "shared:string",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "Values",
+          "WireName": "values",
+          "TypeRef": "array<shared:string>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListBookingRequest",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Filters",
+          "WireName": "filters",
+          "TypeRef": "array<Demo.ServiceBooking.Api.Contracts.ListBookingFilter>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Page",
+          "WireName": "page",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "PageSize",
+          "WireName": "pageSize",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Sort",
+          "WireName": "sort",
+          "TypeRef": "array<Demo.ServiceBooking.Api.Contracts.ListBookingSort>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListBookingResult",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Items",
+          "WireName": "items",
+          "TypeRef": "array<Demo.ServiceBooking.Api.Contracts.BookingDto>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Page",
+          "WireName": "page",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "PageSize",
+          "WireName": "pageSize",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "TotalCount",
+          "WireName": "totalCount",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.ListBookingSort",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Direction",
+          "WireName": "direction",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Field",
+          "WireName": "field",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "array<Demo.ServiceBooking.Api.Contracts.BookingDto>",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "Demo.ServiceBooking.Api.Contracts.BookingDto"
+    },
+    {
+      "TypeKey": "array<Demo.ServiceBooking.Api.Contracts.ListBookingFilter>",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingFilter"
+    },
+    {
+      "TypeKey": "array<Demo.ServiceBooking.Api.Contracts.ListBookingSort>",
+      "OwningDomainKey": "bookings",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingSort"
+    }
+  ]
+}

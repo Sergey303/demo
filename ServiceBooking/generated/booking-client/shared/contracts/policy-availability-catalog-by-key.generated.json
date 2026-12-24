@@ -1,0 +1,74 @@
+{
+  "Booking.Read": {
+    "policyKey": "Booking.Read",
+    "policyKind": "availability"
+  },
+  "BookingAccount.Read": {
+    "policyKey": "BookingAccount.Read",
+    "policyKind": "availability"
+  },
+  "BookingSlot.Read": {
+    "policyKey": "BookingSlot.Read",
+    "policyKind": "availability"
+  },
+  "Business.Read": {
+    "policyKey": "Business.Read",
+    "policyKind": "availability"
+  },
+  "Permission.Create": {
+    "policyKey": "Permission.Create",
+    "policyKind": "availability"
+  },
+  "Permission.Delete": {
+    "policyKey": "Permission.Delete",
+    "policyKind": "availability"
+  },
+  "Permission.Read": {
+    "policyKey": "Permission.Read",
+    "policyKind": "availability"
+  },
+  "Permission.Update": {
+    "policyKey": "Permission.Update",
+    "policyKind": "availability"
+  },
+  "Role.Create": {
+    "policyKey": "Role.Create",
+    "policyKind": "availability"
+  },
+  "Role.Delete": {
+    "policyKey": "Role.Delete",
+    "policyKind": "availability"
+  },
+  "Role.Read": {
+    "policyKey": "Role.Read",
+    "policyKind": "availability"
+  },
+  "Role.Update": {
+    "policyKey": "Role.Update",
+    "policyKind": "availability"
+  },
+  "RolePermission.Create": {
+    "policyKey": "RolePermission.Create",
+    "policyKind": "availability"
+  },
+  "RolePermission.Delete": {
+    "policyKey": "RolePermission.Delete",
+    "policyKind": "availability"
+  },
+  "RolePermission.Read": {
+    "policyKey": "RolePermission.Read",
+    "policyKind": "availability"
+  },
+  "RolePermission.Update": {
+    "policyKey": "RolePermission.Update",
+    "policyKind": "availability"
+  },
+  "ScheduleRule.Read": {
+    "policyKey": "ScheduleRule.Read",
+    "policyKind": "availability"
+  },
+  "WebhookDelivery.Read": {
+    "policyKey": "WebhookDelivery.Read",
+    "policyKind": "availability"
+  }
+}

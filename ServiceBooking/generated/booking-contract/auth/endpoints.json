@@ -1,0 +1,96 @@
+{
+  "DomainKey": "auth",
+  "Endpoints": [
+    {
+      "EndpointKey": "post:/api/auth/request-code",
+      "Kind": "mutation",
+      "ControllerName": "PhoneAuthController",
+      "MethodName": "RequestCode",
+      "HttpMethod": "POST",
+      "RouteTemplate": "/api/auth/request-code",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "json",
+        "RequestContentType": "application/json",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "RequestBody": {
+          "TypeRef": "ServiceBooking.Manual.PhoneCodeRequest",
+          "Required": true
+        },
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.PhoneCodeResponse"
+        }
+      },
+      "RequestTypeRef": "ServiceBooking.Manual.PhoneCodeRequest",
+      "ResponseTypeRef": "ServiceBooking.Manual.PhoneCodeResponse",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": true,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "auth"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.PhoneAuthController",
+        "MethodClrSignature": "RequestCode(PhoneCodeRequest request)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "post:/api/auth/verify-code",
+      "Kind": "mutation",
+      "ControllerName": "PhoneAuthController",
+      "MethodName": "VerifyCode",
+      "HttpMethod": "POST",
+      "RouteTemplate": "/api/auth/verify-code",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "json",
+        "RequestContentType": "application/json",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "RequestBody": {
+          "TypeRef": "ServiceBooking.Manual.PhoneVerifyRequest",
+          "Required": true
+        },
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.AuthResponse"
+        },
+        "Cancellable": true
+      },
+      "RequestTypeRef": "ServiceBooking.Manual.PhoneVerifyRequest",
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.AuthResponse",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": true,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "auth"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.PhoneAuthController",
+        "MethodClrSignature": "VerifyCode(PhoneVerifyRequest request, CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

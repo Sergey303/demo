@@ -1,0 +1,98 @@
+{
+  "Domains": [
+    {
+      "DomainKey": "auth",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "booking-workflow",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "bookingaccounts",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "bookings",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "bookingslots",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "businesses",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "permissions",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "rolepermissions",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "roles",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "schedulerules",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    },
+    {
+      "DomainKey": "webhookdeliveries",
+      "Files": [
+        "endpoints.json",
+        "types.json"
+      ]
+    }
+  ],
+  "SharedFiles": [
+    "capability-catalog.json",
+    "disabled-reasons.json",
+    "enums.json",
+    "errors.json",
+    "feature-catalog.json",
+    "policy-catalog.json",
+    "primitive-types.json",
+    "provider-catalog.json",
+    "realtime-shared.json",
+    "types.json"
+  ],
+  "MetaFiles": [
+    "build.json",
+    "domains.json",
+    "generator.json"
+  ]
+}

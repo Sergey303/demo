@@ -1,0 +1,174 @@
+{
+  "DomainKey": "auth",
+  "Types": [
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.AuthResponse",
+      "OwningDomainKey": "auth",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "AccessToken",
+          "WireName": "accessToken",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "ExpiresAtUtc",
+          "WireName": "expiresAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "RefreshToken",
+          "WireName": "refreshToken",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "User",
+          "WireName": "user",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.AuthUserDto",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "Demo.ServiceBooking.Api.Contracts.AuthUserDto",
+      "OwningDomainKey": "auth",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Email",
+          "WireName": "email",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "EmailConfirmed",
+          "WireName": "emailConfirmed",
+          "TypeRef": "shared:boolean",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "MustChangePassword",
+          "WireName": "mustChangePassword",
+          "TypeRef": "shared:boolean",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Permissions",
+          "WireName": "permissions",
+          "TypeRef": "array<shared:string>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Roles",
+          "WireName": "roles",
+          "TypeRef": "array<shared:string>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "UserName",
+          "WireName": "userName",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.PhoneCodeRequest",
+      "OwningDomainKey": "auth",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Phone",
+          "WireName": "phone",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.PhoneCodeResponse",
+      "OwningDomainKey": "auth",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Demo",
+          "WireName": "demo",
+          "TypeRef": "shared:boolean",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.PhoneVerifyRequest",
+      "OwningDomainKey": "auth",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Code",
+          "WireName": "code",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "FirstName",
+          "WireName": "firstName",
+          "TypeRef": "shared:string",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "LastName",
+          "WireName": "lastName",
+          "TypeRef": "shared:string",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "Phone",
+          "WireName": "phone",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    }
+  ]
+}

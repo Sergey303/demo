@@ -1,0 +1,497 @@
+{
+  "DomainKey": "booking-workflow",
+  "Types": [
+    {
+      "TypeKey": "ServiceBooking.Manual.AccountView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Business",
+          "WireName": "business",
+          "TypeRef": "ServiceBooking.Manual.BusinessView",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "FirstName",
+          "WireName": "firstName",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "LastName",
+          "WireName": "lastName",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Phone",
+          "WireName": "phone",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.BookingView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "BusinessName",
+          "WireName": "businessName",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "WireName": "mode",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "SlotId",
+          "WireName": "slotId",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Slug",
+          "WireName": "slug",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "StartsAtUtc",
+          "WireName": "startsAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "WireName": "status",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "TimeZoneId",
+          "WireName": "timeZoneId",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.BusinessView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "WireName": "name",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Slug",
+          "WireName": "slug",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "TimeZoneId",
+          "WireName": "timeZoneId",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.CalendarView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Name",
+          "WireName": "name",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Slots",
+          "WireName": "slots",
+          "TypeRef": "array<ServiceBooking.Manual.SlotView>",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Slug",
+          "WireName": "slug",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "TimeZoneId",
+          "WireName": "timeZoneId",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.ClientBookingList",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Bookings",
+          "WireName": "bookings",
+          "TypeRef": "array<ServiceBooking.Manual.BookingView>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.CreateBookingInput",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "SlotId",
+          "WireName": "slotId",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.CreateBusinessInput",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Name",
+          "WireName": "name",
+          "TypeRef": "shared:string",
+          "Nullable": true,
+          "Required": false
+        },
+        {
+          "Name": "TimeZoneId",
+          "WireName": "timeZoneId",
+          "TypeRef": "shared:string",
+          "Nullable": true,
+          "Required": false
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.OwnerBookingList",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Bookings",
+          "WireName": "bookings",
+          "TypeRef": "array<ServiceBooking.Manual.OwnerBookingView>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.OwnerBookingView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "FirstName",
+          "WireName": "firstName",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "LastName",
+          "WireName": "lastName",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Phone",
+          "WireName": "phone",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "SlotId",
+          "WireName": "slotId",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "StartsAtUtc",
+          "WireName": "startsAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "WireName": "status",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.ScheduleInput",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Rules",
+          "WireName": "rules",
+          "TypeRef": "array<ServiceBooking.Manual.ScheduleRuleInput>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.ScheduleRuleInput",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Capacity",
+          "WireName": "capacity",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "EndMinute",
+          "WireName": "endMinute",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "WireName": "mode",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "StartMinute",
+          "WireName": "startMinute",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Weekday",
+          "WireName": "weekday",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.ScheduleView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Business",
+          "WireName": "business",
+          "TypeRef": "ServiceBooking.Manual.BusinessView",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Rules",
+          "WireName": "rules",
+          "TypeRef": "array<ServiceBooking.Manual.ScheduleRuleInput>",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "ServiceBooking.Manual.SlotView",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "object",
+      "Nullable": false,
+      "Properties": [
+        {
+          "Name": "Available",
+          "WireName": "available",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Capacity",
+          "WireName": "capacity",
+          "TypeRef": "shared:int32",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "WireName": "id",
+          "TypeRef": "shared:guid",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "WireName": "mode",
+          "TypeRef": "shared:string",
+          "Nullable": false,
+          "Required": true
+        },
+        {
+          "Name": "StartsAtUtc",
+          "WireName": "startsAtUtc",
+          "TypeRef": "shared:datetimeoffset",
+          "Nullable": false,
+          "Required": true
+        }
+      ],
+      "TypeArguments": []
+    },
+    {
+      "TypeKey": "array<ServiceBooking.Manual.BookingView>",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "ServiceBooking.Manual.BookingView"
+    },
+    {
+      "TypeKey": "array<ServiceBooking.Manual.OwnerBookingView>",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "ServiceBooking.Manual.OwnerBookingView"
+    },
+    {
+      "TypeKey": "array<ServiceBooking.Manual.ScheduleRuleInput>",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "ServiceBooking.Manual.ScheduleRuleInput"
+    },
+    {
+      "TypeKey": "array<ServiceBooking.Manual.SlotView>",
+      "OwningDomainKey": "booking-workflow",
+      "IsShared": false,
+      "Kind": "array",
+      "Nullable": false,
+      "Properties": [],
+      "TypeArguments": [],
+      "ElementTypeRef": "ServiceBooking.Manual.SlotView"
+    }
+  ]
+}

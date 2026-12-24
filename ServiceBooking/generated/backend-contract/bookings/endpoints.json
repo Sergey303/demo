@@ -1,0 +1,111 @@
+{
+  "DomainKey": "bookings",
+  "Endpoints": [
+    {
+      "EndpointKey": "get:/api/bookings",
+      "Kind": "query",
+      "ControllerName": "BookingController",
+      "MethodName": "List",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/bookings",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "request",
+            "BindingSource": "query",
+            "Name": "request",
+            "WireName": "request",
+            "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingRequest",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingResult"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBookingResult",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "Booking.Read"
+      ],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "bookings"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BookingController",
+        "MethodClrSignature": "List(ListBookingRequest request, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/bookings/{id}",
+      "Kind": "query",
+      "ControllerName": "BookingController",
+      "MethodName": "Get",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/bookings/{id}",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "id",
+            "BindingSource": "route",
+            "Name": "id",
+            "WireName": "id",
+            "TypeRef": "shared:guid",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.BookingDto"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.BookingDto",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "Booking.Read"
+      ],
+      "ErrorRefs": [
+        "booking.not_found"
+      ],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "bookings"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BookingController",
+        "MethodClrSignature": "Get(Guid id, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+name: servicebooking-demo
+services:
+  db:
+    image: servicebooking-demo-db:1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: booking
+      POSTGRES_DB: booking
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - booking-data:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booking -d booking -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    mem_limit: 300m
+  api:
+    image: servicebooking-demo-api:1
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      ASPNETCORE_HOSTINGSTARTUPASSEMBLIES: ServiceBooking.Persistence
+      ConnectionStrings__Default: Host=db;Port=5432;Database=booking;Username=booking;Password=${DB_PASSWORD}
+      Cors__AllowedOrigins__0: https://localhost
+      ForwardedHeaders__KnownProxies__0: 127.0.0.1
+      AppForge__Email__Mode: Smtp
+      AppForge__Email__Smtp__Host: 127.0.0.1
+      AppForge__Email__Smtp__Port: "1"
+      AppForge__Email__Smtp__From: booking@example.invalid
+      AppForge__Email__Smtp__EnableSsl: "true"
+      AppForge__Auth__CodeDigestKey: ${AUTH_DIGEST_KEY}
+      Booking__EnableDemoPhoneAuth: "true"
+      Booking__RestrictDemoPhones: "true"
+      Booking__EnableLocalWebhookReceiver: "true"
+      Booking__WebhookUrl: http://127.0.0.1:8080/internal/demo-webhook
+      RateLimiting__Api__PermitLimit: "500"
+      Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command: Warning
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, database]
+    mem_limit: 450m
+  edge:
+    image: servicebooking-demo-edge:2
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "${BOOKING_BIND_IP:-127.0.0.1}:18089:8080"
+    networks: [frontend]
+    mem_limit: 100m
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: ["tunnel","--no-autoupdate","--url","http://edge:8080"]
+    depends_on: [edge]
+    networks: [frontend]
+    profiles: ["tunnel"]
+    mem_limit: 130m
+volumes:
+  booking-data:
+networks:
+  frontend:
+  database:
+    internal: true

@@ -1,0 +1,62 @@
+{
+  "post:/api/auth/request-code": {
+    "endpointKey": "post:/api/auth/request-code",
+    "domainKey": "auth",
+    "kind": "mutation",
+    "controllerName": "PhoneAuthController",
+    "methodName": "RequestCode",
+    "httpMethod": "POST",
+    "routeTemplate": "/api/auth/request-code",
+    "routeAliases": [],
+    "tags": [
+      "auth"
+    ],
+    "authorization": {
+      "anonymousAllowed": true,
+      "requiresAuthentication": false,
+      "policyNames": []
+    },
+    "source": {
+      "ControllerClrType": "ServiceBooking.Manual.PhoneAuthController",
+      "MethodClrSignature": "RequestCode(PhoneCodeRequest request)"
+    },
+    "transport": {
+      "bodyKind": "json",
+      "requestContentType": "application/json",
+      "responseKind": "json",
+      "responseContentType": "application/json",
+      "transportKind": null,
+      "operationMode": null,
+      "cancellable": null,
+      "supportsProgress": null,
+      "progressEventKeys": [],
+      "completionEventKeys": [],
+      "resultDelivery": null,
+      "acceptedMimeTypes": [],
+      "maxFileSizeBytes": null,
+      "fileNameSource": null,
+      "inputs": [],
+      "requestBody": {
+        "typeRef": "ServiceBooking.Manual.PhoneCodeRequest",
+        "required": true
+      },
+      "multipartParts": [],
+      "response": {
+        "responseKind": "json",
+        "responseContentType": "application/json",
+        "typeRef": "ServiceBooking.Manual.PhoneCodeResponse",
+        "contentDisposition": null,
+        "fileNameSource": null
+      }
+    },
+    "featureKeys": [],
+    "policyKeys": [],
+    "errorRefs": [],
+    "invalidatesEndpointKeys": [],
+    "realtimeLinks": [],
+    "frontendAction": null,
+    "requestTypeRef": "ServiceBooking.Manual.PhoneCodeRequest",
+    "responseTypeRef": "ServiceBooking.Manual.PhoneCodeResponse",
+    "invalidatedByRealtimeEventKeys": []
+  }
+}

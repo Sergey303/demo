@@ -1,0 +1,86 @@
+{
+  "Policies": [
+    {
+      "PolicyKey": "Booking.Read",
+      "DomainKey": "bookings",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookings"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookings/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "BookingAccount.Read",
+      "DomainKey": "bookingaccounts",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingaccounts"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingaccounts/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "BookingSlot.Read",
+      "DomainKey": "bookingslots",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingslots"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingslots/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Business.Read",
+      "DomainKey": "businesses",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/businesses"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/businesses/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Permission.Create",
+      "DomainKey": "permissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "post:/api/permissions"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Permission.Delete",
+      "DomainKey": "permissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "delete:/api/permissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "DomainKey": "businesses",
+  "Endpoints": [
+    {
+      "EndpointKey": "get:/api/businesses",
+      "Kind": "query",
+      "ControllerName": "BusinessController",
+      "MethodName": "List",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/businesses",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "request",
+            "BindingSource": "query",
+            "Name": "request",
+            "WireName": "request",
+            "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBusinessRequest",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListBusinessResult"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBusinessResult",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "Business.Read"
+      ],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "businesses"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BusinessController",
+        "MethodClrSignature": "List(ListBusinessRequest request, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/businesses/{id}",
+      "Kind": "query",
+      "ControllerName": "BusinessController",
+      "MethodName": "Get",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/businesses/{id}",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "id",
+            "BindingSource": "route",
+            "Name": "id",
+            "WireName": "id",
+            "TypeRef": "shared:guid",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.BusinessDto"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.BusinessDto",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "Business.Read"
+      ],
+      "ErrorRefs": [
+        "business.not_found"
+      ],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "businesses"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BusinessController",
+        "MethodClrSignature": "Get(Guid id, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

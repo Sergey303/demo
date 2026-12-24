@@ -1,0 +1,274 @@
+{
+  "Policies": [
+    {
+      "PolicyKey": "Booking.Read",
+      "DomainKey": "bookings",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookings"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookings/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "BookingAccount.Read",
+      "DomainKey": "bookingaccounts",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingaccounts"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingaccounts/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "BookingSlot.Read",
+      "DomainKey": "bookingslots",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingslots"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/bookingslots/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Business.Read",
+      "DomainKey": "businesses",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/businesses"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/businesses/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Permission.Create",
+      "DomainKey": "permissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "post:/api/permissions"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Permission.Delete",
+      "DomainKey": "permissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "delete:/api/permissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Permission.Read",
+      "DomainKey": "permissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/permissions"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/permissions/lookup"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/permissions/options/{field}"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/permissions/suggest/{field}"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/permissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Permission.Update",
+      "DomainKey": "permissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "put:/api/permissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Role.Create",
+      "DomainKey": "roles",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "post:/api/roles"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Role.Delete",
+      "DomainKey": "roles",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "delete:/api/roles/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Role.Read",
+      "DomainKey": "roles",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/roles"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/roles/lookup"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/roles/options/{field}"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/roles/suggest/{field}"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/roles/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "Role.Update",
+      "DomainKey": "roles",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "put:/api/roles/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "RolePermission.Create",
+      "DomainKey": "rolepermissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "post:/api/rolepermissions"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "RolePermission.Delete",
+      "DomainKey": "rolepermissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "delete:/api/rolepermissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "RolePermission.Read",
+      "DomainKey": "rolepermissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/rolepermissions"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/rolepermissions/lookup"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/rolepermissions/options/{field}"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/rolepermissions/suggest/{field}"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/rolepermissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "RolePermission.Update",
+      "DomainKey": "rolepermissions",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "put:/api/rolepermissions/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "ScheduleRule.Read",
+      "DomainKey": "schedulerules",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/schedulerules"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/schedulerules/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    },
+    {
+      "PolicyKey": "WebhookDelivery.Read",
+      "DomainKey": "webhookdeliveries",
+      "DeclaredBy": [
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/webhookdeliveries"
+        },
+        {
+          "SourceKind": "endpoint",
+          "SourceKey": "get:/api/webhookdeliveries/{id}"
+        }
+      ],
+      "PolicyKind": "availability"
+    }
+  ]
+}

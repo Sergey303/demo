@@ -1,0 +1,15 @@
+import { createRoot } from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { PrimeReactProvider } from "primereact/api";
+import { configureHttpClient } from "./generated-ts/runtime/httpClient";
+import { createProductionHttpClient } from "./auth/productionHttpClient";
+import { getApiBaseUrl } from "./runtimeConfig";
+import { AuthProvider } from "./auth/AuthProvider";
+import { App } from "./App";
+import { FeedbackProvider } from "./ui";
+import "primereact/resources/primereact.min.css";
+import "primeicons/primeicons.css";
+import "./style.css";
+configureHttpClient(createProductionHttpClient(getApiBaseUrl()));
+const queryClient = new QueryClient({defaultOptions:{queries:{retry:false,refetchOnWindowFocus:false}}});
+createRoot(document.getElementById("root")!).render(<PrimeReactProvider value={{ripple:true}}><QueryClientProvider client={queryClient}><AuthProvider><FeedbackProvider><App/></FeedbackProvider></AuthProvider></QueryClientProvider></PrimeReactProvider>);

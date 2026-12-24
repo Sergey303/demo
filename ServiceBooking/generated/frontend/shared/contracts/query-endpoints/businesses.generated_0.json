@@ -1,0 +1,72 @@
+{
+  "get:/api/businesses": {
+    "endpointKey": "get:/api/businesses",
+    "domainKey": "businesses",
+    "kind": "query",
+    "controllerName": "BusinessController",
+    "methodName": "List",
+    "httpMethod": "GET",
+    "routeTemplate": "/api/businesses",
+    "routeAliases": [],
+    "tags": [
+      "businesses"
+    ],
+    "authorization": {
+      "anonymousAllowed": false,
+      "requiresAuthentication": true,
+      "policyNames": []
+    },
+    "source": {
+      "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.BusinessController",
+      "MethodClrSignature": "List(ListBusinessRequest request, CancellationToken cancellationToken)"
+    },
+    "transport": {
+      "bodyKind": "none",
+      "requestContentType": null,
+      "responseKind": "json",
+      "responseContentType": "application/json",
+      "transportKind": null,
+      "operationMode": null,
+      "cancellable": true,
+      "supportsProgress": null,
+      "progressEventKeys": [],
+      "completionEventKeys": [],
+      "resultDelivery": null,
+      "acceptedMimeTypes": [],
+      "maxFileSizeBytes": null,
+      "fileNameSource": null,
+      "inputs": [
+        {
+          "inputKey": "request",
+          "bindingSource": "query",
+          "name": "request",
+          "wireName": "request",
+          "typeRef": "Demo.ServiceBooking.Api.Contracts.ListBusinessRequest",
+          "nullable": false,
+          "required": true,
+          "valueSource": null
+        }
+      ],
+      "requestBody": null,
+      "multipartParts": [],
+      "response": {
+        "responseKind": "json",
+        "responseContentType": "application/json",
+        "typeRef": "Demo.ServiceBooking.Api.Contracts.ListBusinessResult",
+        "contentDisposition": null,
+        "fileNameSource": null
+      }
+    },
+    "featureKeys": [],
+    "policyKeys": [
+      "Business.Read"
+    ],
+    "errorRefs": [],
+    "invalidatesEndpointKeys": [],
+    "realtimeLinks": [],
+    "frontendAction": null,
+    "requestTypeRef": null,
+    "responseTypeRef": "Demo.ServiceBooking.Api.Contracts.ListBusinessResult",
+    "invalidatedByRealtimeEventKeys": []
+  }
+}

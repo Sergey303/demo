@@ -1,0 +1,111 @@
+{
+  "DomainKey": "webhookdeliveries",
+  "Endpoints": [
+    {
+      "EndpointKey": "get:/api/webhookdeliveries",
+      "Kind": "query",
+      "ControllerName": "WebhookDeliveryController",
+      "MethodName": "List",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/webhookdeliveries",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "request",
+            "BindingSource": "query",
+            "Name": "request",
+            "WireName": "request",
+            "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryRequest",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryResult"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.ListWebhookDeliveryResult",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "WebhookDelivery.Read"
+      ],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "webhookdeliveries"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.WebhookDeliveryController",
+        "MethodClrSignature": "List(ListWebhookDeliveryRequest request, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/webhookdeliveries/{id}",
+      "Kind": "query",
+      "ControllerName": "WebhookDeliveryController",
+      "MethodName": "Get",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/webhookdeliveries/{id}",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "id",
+            "BindingSource": "route",
+            "Name": "id",
+            "WireName": "id",
+            "TypeRef": "shared:guid",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "Demo.ServiceBooking.Api.Contracts.WebhookDeliveryDto"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "Demo.ServiceBooking.Api.Contracts.WebhookDeliveryDto",
+      "FeatureKeys": [],
+      "PolicyKeys": [
+        "WebhookDelivery.Read"
+      ],
+      "ErrorRefs": [
+        "webhook.delivery.not_found"
+      ],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "webhookdeliveries"
+      ],
+      "Source": {
+        "ControllerClrType": "Demo.ServiceBooking.Api.Controllers.WebhookDeliveryController",
+        "MethodClrSignature": "Get(Guid id, CancellationToken cancellationToken)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

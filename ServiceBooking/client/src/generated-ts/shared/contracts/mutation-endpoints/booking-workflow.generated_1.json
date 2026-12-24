@@ -1,0 +1,77 @@
+{
+  "post:/api/calendar/{slug}/bookings": {
+    "endpointKey": "post:/api/calendar/{slug}/bookings",
+    "domainKey": "booking-workflow",
+    "kind": "mutation",
+    "controllerName": "BookingWorkflowController",
+    "methodName": "Book",
+    "httpMethod": "POST",
+    "routeTemplate": "/api/calendar/{slug}/bookings",
+    "routeAliases": [],
+    "tags": [
+      "booking-workflow"
+    ],
+    "authorization": {
+      "anonymousAllowed": false,
+      "requiresAuthentication": true,
+      "policyNames": []
+    },
+    "source": {
+      "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+      "MethodClrSignature": "Book(String slug, CreateBookingInput request, CancellationToken ct)"
+    },
+    "transport": {
+      "bodyKind": "json",
+      "requestContentType": "application/json",
+      "responseKind": "json",
+      "responseContentType": "application/json",
+      "transportKind": null,
+      "operationMode": null,
+      "cancellable": true,
+      "supportsProgress": null,
+      "progressEventKeys": [],
+      "completionEventKeys": [],
+      "resultDelivery": null,
+      "acceptedMimeTypes": [],
+      "maxFileSizeBytes": null,
+      "fileNameSource": null,
+      "inputs": [
+        {
+          "inputKey": "slug",
+          "bindingSource": "route",
+          "name": "slug",
+          "wireName": "slug",
+          "typeRef": "shared:string",
+          "nullable": false,
+          "required": true,
+          "valueSource": null
+        }
+      ],
+      "requestBody": {
+        "typeRef": "ServiceBooking.Manual.CreateBookingInput",
+        "required": true
+      },
+      "multipartParts": [],
+      "response": {
+        "responseKind": "json",
+        "responseContentType": "application/json",
+        "typeRef": "ServiceBooking.Manual.BookingView",
+        "contentDisposition": null,
+        "fileNameSource": null
+      }
+    },
+    "featureKeys": [],
+    "policyKeys": [],
+    "errorRefs": [],
+    "invalidatesEndpointKeys": [
+      "get:/api/business/bookings",
+      "get:/api/calendar/{slug}",
+      "get:/api/me/bookings"
+    ],
+    "realtimeLinks": [],
+    "frontendAction": null,
+    "requestTypeRef": "ServiceBooking.Manual.CreateBookingInput",
+    "responseTypeRef": "ServiceBooking.Manual.BookingView",
+    "invalidatedByRealtimeEventKeys": []
+  }
+}

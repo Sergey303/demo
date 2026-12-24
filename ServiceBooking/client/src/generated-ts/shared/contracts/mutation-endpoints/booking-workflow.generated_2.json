@@ -1,0 +1,74 @@
+{
+  "post:/api/me/bookings/{id}/cancel": {
+    "endpointKey": "post:/api/me/bookings/{id}/cancel",
+    "domainKey": "booking-workflow",
+    "kind": "mutation",
+    "controllerName": "BookingWorkflowController",
+    "methodName": "Cancel",
+    "httpMethod": "POST",
+    "routeTemplate": "/api/me/bookings/{id}/cancel",
+    "routeAliases": [],
+    "tags": [
+      "booking-workflow"
+    ],
+    "authorization": {
+      "anonymousAllowed": false,
+      "requiresAuthentication": true,
+      "policyNames": []
+    },
+    "source": {
+      "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+      "MethodClrSignature": "Cancel(Guid id, CancellationToken ct)"
+    },
+    "transport": {
+      "bodyKind": "none",
+      "requestContentType": null,
+      "responseKind": "json",
+      "responseContentType": "application/json",
+      "transportKind": null,
+      "operationMode": null,
+      "cancellable": true,
+      "supportsProgress": null,
+      "progressEventKeys": [],
+      "completionEventKeys": [],
+      "resultDelivery": null,
+      "acceptedMimeTypes": [],
+      "maxFileSizeBytes": null,
+      "fileNameSource": null,
+      "inputs": [
+        {
+          "inputKey": "id",
+          "bindingSource": "route",
+          "name": "id",
+          "wireName": "id",
+          "typeRef": "shared:guid",
+          "nullable": false,
+          "required": true,
+          "valueSource": null
+        }
+      ],
+      "requestBody": null,
+      "multipartParts": [],
+      "response": {
+        "responseKind": "json",
+        "responseContentType": "application/json",
+        "typeRef": "ServiceBooking.Manual.BookingView",
+        "contentDisposition": null,
+        "fileNameSource": null
+      }
+    },
+    "featureKeys": [],
+    "policyKeys": [],
+    "errorRefs": [],
+    "invalidatesEndpointKeys": [
+      "get:/api/business/bookings",
+      "get:/api/calendar/{slug}",
+      "get:/api/me/bookings"
+    ],
+    "realtimeLinks": [],
+    "frontendAction": null,
+    "requestTypeRef": null,
+    "responseTypeRef": "ServiceBooking.Manual.BookingView",
+    "invalidatedByRealtimeEventKeys": []
+  }
+}

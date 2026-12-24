@@ -1,0 +1,100 @@
+{
+  "Errors": [
+    {
+      "ErrorFamilyKey": "BookingAccountApi",
+      "Codes": [
+        "booking.account.idempotency_conflict",
+        "booking.account.idempotency_key_invalid",
+        "booking.account.idempotency_key_required",
+        "booking.account.not_found",
+        "booking.account.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "booking.account.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "BookingApi",
+      "Codes": [
+        "booking.idempotency_conflict",
+        "booking.idempotency_key_invalid",
+        "booking.idempotency_key_required",
+        "booking.not_found",
+        "booking.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "booking.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "BookingSlotApi",
+      "Codes": [
+        "booking.slot.idempotency_conflict",
+        "booking.slot.idempotency_key_invalid",
+        "booking.slot.idempotency_key_required",
+        "booking.slot.not_found",
+        "booking.slot.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "booking.slot.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    }
+  ]
+}

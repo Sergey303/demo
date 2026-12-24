@@ -1,0 +1,65 @@
+{
+  "put:/api/business/schedule": {
+    "endpointKey": "put:/api/business/schedule",
+    "domainKey": "booking-workflow",
+    "kind": "mutation",
+    "controllerName": "BookingWorkflowController",
+    "methodName": "PutSchedule",
+    "httpMethod": "PUT",
+    "routeTemplate": "/api/business/schedule",
+    "routeAliases": [],
+    "tags": [
+      "booking-workflow"
+    ],
+    "authorization": {
+      "anonymousAllowed": false,
+      "requiresAuthentication": true,
+      "policyNames": []
+    },
+    "source": {
+      "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+      "MethodClrSignature": "PutSchedule(ScheduleInput request, CancellationToken ct)"
+    },
+    "transport": {
+      "bodyKind": "json",
+      "requestContentType": "application/json",
+      "responseKind": "json",
+      "responseContentType": "application/json",
+      "transportKind": null,
+      "operationMode": null,
+      "cancellable": true,
+      "supportsProgress": null,
+      "progressEventKeys": [],
+      "completionEventKeys": [],
+      "resultDelivery": null,
+      "acceptedMimeTypes": [],
+      "maxFileSizeBytes": null,
+      "fileNameSource": null,
+      "inputs": [],
+      "requestBody": {
+        "typeRef": "ServiceBooking.Manual.ScheduleInput",
+        "required": true
+      },
+      "multipartParts": [],
+      "response": {
+        "responseKind": "json",
+        "responseContentType": "application/json",
+        "typeRef": "ServiceBooking.Manual.ScheduleView",
+        "contentDisposition": null,
+        "fileNameSource": null
+      }
+    },
+    "featureKeys": [],
+    "policyKeys": [],
+    "errorRefs": [],
+    "invalidatesEndpointKeys": [
+      "get:/api/business/schedule",
+      "get:/api/calendar/{slug}"
+    ],
+    "realtimeLinks": [],
+    "frontendAction": null,
+    "requestTypeRef": "ServiceBooking.Manual.ScheduleInput",
+    "responseTypeRef": "ServiceBooking.Manual.ScheduleView",
+    "invalidatedByRealtimeEventKeys": []
+  }
+}

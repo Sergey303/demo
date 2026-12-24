@@ -1,0 +1,339 @@
+{
+  "Errors": [
+    {
+      "ErrorFamilyKey": "BookingAccountApi",
+      "Codes": [
+        "booking.account.idempotency_conflict",
+        "booking.account.idempotency_key_invalid",
+        "booking.account.idempotency_key_required",
+        "booking.account.not_found",
+        "booking.account.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "booking.account.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.account.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "BookingApi",
+      "Codes": [
+        "booking.idempotency_conflict",
+        "booking.idempotency_key_invalid",
+        "booking.idempotency_key_required",
+        "booking.not_found",
+        "booking.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "booking.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "BookingSlotApi",
+      "Codes": [
+        "booking.slot.idempotency_conflict",
+        "booking.slot.idempotency_key_invalid",
+        "booking.slot.idempotency_key_required",
+        "booking.slot.not_found",
+        "booking.slot.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "booking.slot.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "booking.slot.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "BusinessApi",
+      "Codes": [
+        "business.idempotency_conflict",
+        "business.idempotency_key_invalid",
+        "business.idempotency_key_required",
+        "business.not_found",
+        "business.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "business.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "business.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "PermissionApi",
+      "Codes": [
+        "permission.idempotency_conflict",
+        "permission.idempotency_key_invalid",
+        "permission.idempotency_key_required",
+        "permission.not_found",
+        "permission.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "permission.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "permission.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "RoleApi",
+      "Codes": [
+        "role.idempotency_conflict",
+        "role.idempotency_key_invalid",
+        "role.idempotency_key_required",
+        "role.not_found",
+        "role.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "role.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "RolePermissionApi",
+      "Codes": [
+        "role.permission.idempotency_conflict",
+        "role.permission.idempotency_key_invalid",
+        "role.permission.idempotency_key_required",
+        "role.permission.not_found",
+        "role.permission.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "role.permission.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "role.permission.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "ScheduleRuleApi",
+      "Codes": [
+        "schedule.rule.idempotency_conflict",
+        "schedule.rule.idempotency_key_invalid",
+        "schedule.rule.idempotency_key_required",
+        "schedule.rule.not_found",
+        "schedule.rule.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "schedule.rule.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "schedule.rule.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    },
+    {
+      "ErrorFamilyKey": "WebhookDeliveryApi",
+      "Codes": [
+        "webhook.delivery.idempotency_conflict",
+        "webhook.delivery.idempotency_key_invalid",
+        "webhook.delivery.idempotency_key_required",
+        "webhook.delivery.not_found",
+        "webhook.delivery.validation_failed"
+      ],
+      "Entries": [
+        {
+          "Code": "webhook.delivery.idempotency_conflict",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.idempotency_key_invalid",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.idempotency_key_required",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.not_found",
+          "Domain": "shared"
+        },
+        {
+          "Code": "webhook.delivery.validation_failed",
+          "Domain": "shared"
+        }
+      ]
+    }
+  ],
+  "Codes": [
+    "booking.account.idempotency_conflict",
+    "booking.account.idempotency_key_invalid",
+    "booking.account.idempotency_key_required",
+    "booking.account.not_found",
+    "booking.account.validation_failed",
+    "booking.idempotency_conflict",
+    "booking.idempotency_key_invalid",
+    "booking.idempotency_key_required",
+    "booking.not_found",
+    "booking.slot.idempotency_conflict",
+    "booking.slot.idempotency_key_invalid",
+    "booking.slot.idempotency_key_required",
+    "booking.slot.not_found",
+    "booking.slot.validation_failed",
+    "booking.validation_failed",
+    "business.idempotency_conflict",
+    "business.idempotency_key_invalid",
+    "business.idempotency_key_required",
+    "business.not_found",
+    "business.validation_failed",
+    "permission.idempotency_conflict",
+    "permission.idempotency_key_invalid",
+    "permission.idempotency_key_required",
+    "permission.not_found",
+    "permission.validation_failed",
+    "role.idempotency_conflict",
+    "role.idempotency_key_invalid",
+    "role.idempotency_key_required",
+    "role.not_found",
+    "role.permission.idempotency_conflict",
+    "role.permission.idempotency_key_invalid",
+    "role.permission.idempotency_key_required",
+    "role.permission.not_found",
+    "role.permission.validation_failed",
+    "role.validation_failed",
+    "schedule.rule.idempotency_conflict",
+    "schedule.rule.idempotency_key_invalid",
+    "schedule.rule.idempotency_key_required",
+    "schedule.rule.not_found",
+    "schedule.rule.validation_failed",
+    "webhook.delivery.idempotency_conflict",
+    "webhook.delivery.idempotency_key_invalid",
+    "webhook.delivery.idempotency_key_required",
+    "webhook.delivery.not_found",
+    "webhook.delivery.validation_failed"
+  ]
+}

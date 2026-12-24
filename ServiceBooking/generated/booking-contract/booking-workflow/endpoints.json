@@ -1,0 +1,428 @@
+{
+  "DomainKey": "booking-workflow",
+  "Endpoints": [
+    {
+      "EndpointKey": "post:/api/business",
+      "Kind": "mutation",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "CreateBusiness",
+      "HttpMethod": "POST",
+      "RouteTemplate": "/api/business",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "json",
+        "RequestContentType": "application/json",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "RequestBody": {
+          "TypeRef": "ServiceBooking.Manual.CreateBusinessInput",
+          "Required": true
+        },
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.BusinessView"
+        },
+        "Cancellable": true
+      },
+      "RequestTypeRef": "ServiceBooking.Manual.CreateBusinessInput",
+      "ResponseTypeRef": "ServiceBooking.Manual.BusinessView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [
+        "get:/api/business/bookings",
+        "get:/api/business/schedule",
+        "get:/api/me"
+      ],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "CreateBusiness(CreateBusinessInput request, CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/business/bookings",
+      "Kind": "query",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "OwnerBookings",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/business/bookings",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.OwnerBookingList"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "ServiceBooking.Manual.OwnerBookingList",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "OwnerBookings(CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/business/schedule",
+      "Kind": "query",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "GetSchedule",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/business/schedule",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.ScheduleView"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "ServiceBooking.Manual.ScheduleView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "GetSchedule(CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "put:/api/business/schedule",
+      "Kind": "mutation",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "PutSchedule",
+      "HttpMethod": "PUT",
+      "RouteTemplate": "/api/business/schedule",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "json",
+        "RequestContentType": "application/json",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "RequestBody": {
+          "TypeRef": "ServiceBooking.Manual.ScheduleInput",
+          "Required": true
+        },
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.ScheduleView"
+        },
+        "Cancellable": true
+      },
+      "RequestTypeRef": "ServiceBooking.Manual.ScheduleInput",
+      "ResponseTypeRef": "ServiceBooking.Manual.ScheduleView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [
+        "get:/api/business/schedule",
+        "get:/api/calendar/{slug}"
+      ],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "PutSchedule(ScheduleInput request, CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/calendar/{slug}",
+      "Kind": "query",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "Calendar",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/calendar/{slug}",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "slug",
+            "BindingSource": "route",
+            "Name": "slug",
+            "WireName": "slug",
+            "TypeRef": "shared:string",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.CalendarView"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "ServiceBooking.Manual.CalendarView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": true,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "Calendar(String slug, CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "post:/api/calendar/{slug}/bookings",
+      "Kind": "mutation",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "Book",
+      "HttpMethod": "POST",
+      "RouteTemplate": "/api/calendar/{slug}/bookings",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "json",
+        "RequestContentType": "application/json",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "slug",
+            "BindingSource": "route",
+            "Name": "slug",
+            "WireName": "slug",
+            "TypeRef": "shared:string",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "RequestBody": {
+          "TypeRef": "ServiceBooking.Manual.CreateBookingInput",
+          "Required": true
+        },
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.BookingView"
+        },
+        "Cancellable": true
+      },
+      "RequestTypeRef": "ServiceBooking.Manual.CreateBookingInput",
+      "ResponseTypeRef": "ServiceBooking.Manual.BookingView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [
+        "get:/api/business/bookings",
+        "get:/api/calendar/{slug}",
+        "get:/api/me/bookings"
+      ],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "Book(String slug, CreateBookingInput request, CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/me",
+      "Kind": "query",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "Me",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/me",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.AccountView"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "ServiceBooking.Manual.AccountView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "Me(CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "get:/api/me/bookings",
+      "Kind": "query",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "MyBookings",
+      "HttpMethod": "GET",
+      "RouteTemplate": "/api/me/bookings",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.ClientBookingList"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "ServiceBooking.Manual.ClientBookingList",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "MyBookings(CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    },
+    {
+      "EndpointKey": "post:/api/me/bookings/{id}/cancel",
+      "Kind": "mutation",
+      "ControllerName": "BookingWorkflowController",
+      "MethodName": "Cancel",
+      "HttpMethod": "POST",
+      "RouteTemplate": "/api/me/bookings/{id}/cancel",
+      "RouteAliases": [],
+      "Transport": {
+        "BodyKind": "none",
+        "ResponseKind": "json",
+        "ResponseContentType": "application/json",
+        "Inputs": [
+          {
+            "InputKey": "id",
+            "BindingSource": "route",
+            "Name": "id",
+            "WireName": "id",
+            "TypeRef": "shared:guid",
+            "Nullable": false,
+            "Required": true
+          }
+        ],
+        "MultipartParts": [],
+        "Response": {
+          "ResponseKind": "json",
+          "ResponseContentType": "application/json",
+          "TypeRef": "ServiceBooking.Manual.BookingView"
+        },
+        "Cancellable": true
+      },
+      "ResponseTypeRef": "ServiceBooking.Manual.BookingView",
+      "FeatureKeys": [],
+      "PolicyKeys": [],
+      "ErrorRefs": [],
+      "Authorization": {
+        "AnonymousAllowed": false,
+        "PolicyNames": []
+      },
+      "InvalidatesEndpointKeys": [
+        "get:/api/business/bookings",
+        "get:/api/calendar/{slug}",
+        "get:/api/me/bookings"
+      ],
+      "InvalidatedByRealtimeEventKeys": [],
+      "Tags": [
+        "booking-workflow"
+      ],
+      "Source": {
+        "ControllerClrType": "ServiceBooking.Manual.BookingWorkflowController",
+        "MethodClrSignature": "Cancel(Guid id, CancellationToken ct)"
+      },
+      "ExternalInvalidatesEndpointKeys": []
+    }
+  ]
+}

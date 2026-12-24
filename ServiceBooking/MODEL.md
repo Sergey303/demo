@@ -1,0 +1,10 @@
+# Model and rules
+
+- BookingAccount: one normalized phone (E.164), first/last name. Can act as customer and own one Business. No generated internal Admin privileges. OTP is demo-only 0000, local profile only; rate limit, short-lived session, ASP.NET Core authentication. Do not store raw OTP.
+- Business: owner from verified server-side account identity; optional display name falls back to owner's name. Unique unguessable slug generated server-side. IANA timezone; default timezone selected explicitly in UI, initial demo Asia/Novosibirsk.
+- ScheduleRule: weekday ISO 1..7, local minutes from midnight, 0 <= start < end <= 1440; intervals exactly 60 min; reject overlapping rules. Mode Individual (capacity 1), Group (capacity 2..100).
+- BookingSlot: materialized horizon 30 days, UTC start unique per business. Capacity snapshot and IsOpen. At schedule edit, preserve slots with active bookings; do not reduce capacity below active count or silently cancel. Convert local schedule to UTC; invalid/ambiguous DST times rejected or explicitly resolved. Past slots closed.
+- Booking: one durable row for slot/account pair. Confirmed or Cancelled. Rebooking updates existing cancelled row; duplicate active booking returns same result. Acquire PostgreSQL row lock on slot within transaction; check capacity, reserve, add webhook event and commit. Cancel under same lock. Never trust client capacity.
+- WebhookDelivery: durable unique event Id, booking FK, JSON event payload, retry status. Use configured localhost simulator initially; no arbitrary user-supplied URL. Worker retries with timeout; receiver deduplicates by event Id. Only send necessary synthetic data. More robust delivery later; no claim exactly-once.
+- Generated admin read-only internal diagnostic registry. Business-owner and customer operations via manually scoped API; never use generated arbitrary CRUD for booking mutations.
+- All entity IDs opaque GUIDs, use UTC dates at API boundary and business timezone for rendering. Indexes in model are proposed and must be checked in migration. No real phone data.

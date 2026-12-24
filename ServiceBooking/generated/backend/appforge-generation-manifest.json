@@ -1,0 +1,141 @@
+{
+  "kind": "appforge-md-ef-core-generation",
+  "version": 4,
+  "modelId": "Service Booking",
+  "identity": {
+    "solutionName": "ServiceBooking",
+    "solutionFileName": "ServiceBooking.slnx",
+    "projectName": "ServiceBooking.Persistence",
+    "projectFileName": "ServiceBooking.Persistence.csproj",
+    "assemblyName": "ServiceBooking.Persistence",
+    "assemblyFileName": "ServiceBooking.Persistence.dll",
+    "rootNamespace": "ServiceBooking",
+    "dbContextName": "ServiceBookingDbContext",
+    "databaseName": "service_booking"
+  },
+  "runtimeProfile": "production",
+  "databaseProvider": "PostgreSQL",
+  "databaseProviderKey": "postgres",
+  "databaseMigration": {
+    "adapterKind": "dotnet-ef",
+    "relativeRoot": "DatabaseMigrator",
+    "projectFileName": "ServiceBooking.Persistence.Migrator.csproj",
+    "assemblyFileName": "ServiceBooking.Persistence.Migrator.dll",
+    "startupMigrationsForbidden": true,
+    "exclusiveMigrationOwner": true
+  },
+  "generationCapabilities": {},
+  "generationInputs": [
+    {
+      "path": "/workspace/demo/ServiceBooking/service-booking.md",
+      "sha256": "c56e97e7625f9057d36b42ba5f26eaf1886afe438e0cc03ea09fad6575edb030"
+    }
+  ],
+  "features": {
+    "enabled": []
+  },
+  "entities": [
+    {
+      "name": "BookingAccount",
+      "table": "BookingAccounts",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {
+        "RestOperations": "List, Get"
+      },
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "Business",
+      "table": "Businesses",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {
+        "RestOperations": "List, Get"
+      },
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "ScheduleRule",
+      "table": "ScheduleRules",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {
+        "RestOperations": "List, Get"
+      },
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "BookingSlot",
+      "table": "BookingSlots",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {
+        "RestOperations": "List, Get"
+      },
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "Booking",
+      "table": "Bookings",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {
+        "RestOperations": "List, Get"
+      },
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "WebhookDelivery",
+      "table": "WebhookDeliveries",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {
+        "RestOperations": "List, Get"
+      },
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "Role",
+      "table": "Roles",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {},
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "Permission",
+      "table": "Permissions",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {},
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    },
+    {
+      "name": "RolePermission",
+      "table": "RolePermissions",
+      "generationMode": "Crud",
+      "apiSurface": "Crud",
+      "metadata": {},
+      "mutationOwner": null,
+      "concurrencyToken": null,
+      "mutationLock": null
+    }
+  ]
+}

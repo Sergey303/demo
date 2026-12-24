@@ -1,0 +1,18 @@
+generated/**/bin/
+generated/**/obj/
+generated/**/node_modules/
+generated/**/dist/
+.env
+*.db
+*.log
+
+client/node_modules
+client/dist
+client/*.tsbuildinfo
+
+client/public/themes/
+
+# Local test artifacts
+evidence/
+*.tar.gz
+*.zip

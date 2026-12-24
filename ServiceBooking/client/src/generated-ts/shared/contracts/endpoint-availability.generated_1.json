@@ -1,0 +1,110 @@
+{
+  "get:/api/permissions/suggest/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/permissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Read"
+    ]
+  },
+  "get:/api/rolepermissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/lookup": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/options/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/suggest/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/rolepermissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Read"
+    ]
+  },
+  "get:/api/roles": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/lookup": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/options/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/suggest/{field}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/roles/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Read"
+    ]
+  },
+  "get:/api/schedulerules": {
+    "featureKeys": [],
+    "policyKeys": [
+      "ScheduleRule.Read"
+    ]
+  },
+  "get:/api/schedulerules/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "ScheduleRule.Read"
+    ]
+  },
+  "get:/api/webhookdeliveries": {
+    "featureKeys": [],
+    "policyKeys": [
+      "WebhookDelivery.Read"
+    ]
+  },
+  "get:/api/webhookdeliveries/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "WebhookDelivery.Read"
+    ]
+  },
+  "post:/api/auth/request-code": {
+    "featureKeys": [],
+    "policyKeys": []
+  },
+  "post:/api/auth/verify-code": {
+    "featureKeys": [],
+    "policyKeys": []
+  },
+  "post:/api/business": {
+    "featureKeys": [],
+    "policyKeys": []
+  }
+}

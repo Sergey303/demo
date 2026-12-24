@@ -1,0 +1,98 @@
+[
+  {
+    "size": "fullhd",
+    "id": "S01",
+    "status": "PASS",
+    "seconds": 33
+  },
+  {
+    "size": "fullhd",
+    "id": "S02",
+    "status": "PASS",
+    "seconds": 19
+  },
+  {
+    "size": "fullhd",
+    "id": "S03",
+    "status": "PASS",
+    "seconds": 5
+  },
+  {
+    "size": "fullhd",
+    "id": "S04",
+    "status": "PASS",
+    "seconds": 20
+  },
+  {
+    "size": "fullhd",
+    "id": "S05",
+    "status": "PASS",
+    "seconds": 7
+  },
+  {
+    "size": "fullhd",
+    "id": "S06",
+    "status": "PASS",
+    "seconds": 22
+  },
+  {
+    "size": "fullhd",
+    "id": "S07",
+    "status": "PASS",
+    "seconds": 10
+  },
+  {
+    "size": "fullhd",
+    "id": "S08",
+    "status": "PASS",
+    "seconds": 14
+  },
+  {
+    "size": "mobile",
+    "id": "S01",
+    "status": "PASS",
+    "seconds": 33
+  },
+  {
+    "size": "mobile",
+    "id": "S02",
+    "status": "PASS",
+    "seconds": 19
+  },
+  {
+    "size": "mobile",
+    "id": "S03",
+    "status": "PASS",
+    "seconds": 5
+  },
+  {
+    "size": "mobile",
+    "id": "S04",
+    "status": "PASS",
+    "seconds": 19
+  },
+  {
+    "size": "mobile",
+    "id": "S05",
+    "status": "PASS",
+    "seconds": 7
+  },
+  {
+    "size": "mobile",
+    "id": "S06",
+    "status": "PASS",
+    "seconds": 22
+  },
+  {
+    "size": "mobile",
+    "id": "S07",
+    "status": "PASS",
+    "seconds": 8
+  },
+  {
+    "size": "mobile",
+    "id": "S08",
+    "status": "PASS",
+    "seconds": 12
+  }
+]

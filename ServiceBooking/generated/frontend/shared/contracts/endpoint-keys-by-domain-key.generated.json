@@ -1,0 +1,56 @@
+{
+  "bookingaccounts": [
+    "get:/api/bookingaccounts",
+    "get:/api/bookingaccounts/{id}"
+  ],
+  "bookings": [
+    "get:/api/bookings",
+    "get:/api/bookings/{id}"
+  ],
+  "bookingslots": [
+    "get:/api/bookingslots",
+    "get:/api/bookingslots/{id}"
+  ],
+  "businesses": [
+    "get:/api/businesses",
+    "get:/api/businesses/{id}"
+  ],
+  "permissions": [
+    "get:/api/permissions",
+    "post:/api/permissions",
+    "get:/api/permissions/lookup",
+    "get:/api/permissions/options/{field}",
+    "get:/api/permissions/suggest/{field}",
+    "delete:/api/permissions/{id}",
+    "get:/api/permissions/{id}",
+    "put:/api/permissions/{id}"
+  ],
+  "rolepermissions": [
+    "get:/api/rolepermissions",
+    "post:/api/rolepermissions",
+    "get:/api/rolepermissions/lookup",
+    "get:/api/rolepermissions/options/{field}",
+    "get:/api/rolepermissions/suggest/{field}",
+    "delete:/api/rolepermissions/{id}",
+    "get:/api/rolepermissions/{id}",
+    "put:/api/rolepermissions/{id}"
+  ],
+  "roles": [
+    "get:/api/roles",
+    "post:/api/roles",
+    "get:/api/roles/lookup",
+    "get:/api/roles/options/{field}",
+    "get:/api/roles/suggest/{field}",
+    "delete:/api/roles/{id}",
+    "get:/api/roles/{id}",
+    "put:/api/roles/{id}"
+  ],
+  "schedulerules": [
+    "get:/api/schedulerules",
+    "get:/api/schedulerules/{id}"
+  ],
+  "webhookdeliveries": [
+    "get:/api/webhookdeliveries",
+    "get:/api/webhookdeliveries/{id}"
+  ]
+}

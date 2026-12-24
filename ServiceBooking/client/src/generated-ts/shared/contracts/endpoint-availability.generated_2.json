@@ -1,0 +1,50 @@
+{
+  "post:/api/calendar/{slug}/bookings": {
+    "featureKeys": [],
+    "policyKeys": []
+  },
+  "post:/api/me/bookings/{id}/cancel": {
+    "featureKeys": [],
+    "policyKeys": []
+  },
+  "post:/api/permissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Create"
+    ]
+  },
+  "post:/api/rolepermissions": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Create"
+    ]
+  },
+  "post:/api/roles": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Create"
+    ]
+  },
+  "put:/api/business/schedule": {
+    "featureKeys": [],
+    "policyKeys": []
+  },
+  "put:/api/permissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Permission.Update"
+    ]
+  },
+  "put:/api/rolepermissions/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "RolePermission.Update"
+    ]
+  },
+  "put:/api/roles/{id}": {
+    "featureKeys": [],
+    "policyKeys": [
+      "Role.Update"
+    ]
+  }
+}

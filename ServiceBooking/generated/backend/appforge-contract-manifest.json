@@ -1,0 +1,29 @@
+{
+  "kind": "appforge-contract-generation",
+  "version": 8,
+  "generationProvenance": {
+    "schemaVersion": 1,
+    "generator": "AppForge",
+    "contractManifestVersion": 8,
+    "generationInputSha256": "c5c5ca4cd77e5fe6c8e4e7121d81cd5a2130adb45f7a6d59126994a2eedff0ea",
+    "inputs": [
+      {
+        "path": "/workspace/demo/ServiceBooking/service-booking.md",
+        "sha256": "c56e97e7625f9057d36b42ba5f26eaf1886afe438e0cc03ea09fad6575edb030"
+      }
+    ]
+  },
+  "modelId": "Service Booking",
+  "defaultMutationLock": null,
+  "webOutputLayout": null,
+  "repositoryOwnership": null,
+  "generationCapabilities": {},
+  "closedSets": [],
+  "dtoContracts": [],
+  "operations": [],
+  "hostPorts": [],
+  "workflowPages": [],
+  "adminResources": [],
+  "protocolProfiles": [],
+  "controlPlaneResources": []
+}

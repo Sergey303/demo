@@ -1,0 +1,56 @@
+{
+  "kind": "appforge-generated-admin-production-package",
+  "version": 2,
+  "generatedAtUtc": "2026-12-24T10:03:58.7967115Z",
+  "spec": {
+    "inputPath": "/workspace/demo/ServiceBooking/service-booking.md",
+    "fullPath": "/workspace/demo/ServiceBooking/service-booking.md",
+    "sha256": "c56e97e7625f9057d36b42ba5f26eaf1886afe438e0cc03ea09fad6575edb030"
+  },
+  "generator": {
+    "name": "AppForge.MdToDomain",
+    "version": "0.1.0",
+    "entrypoint": "scripts/quality/run-md-ef-core-production-package.ps1"
+  },
+  "generatedIdentity": {
+    "modelId": "Service Booking",
+    "solutionName": "ServiceBooking",
+    "solutionFileName": "ServiceBooking.slnx",
+    "projectName": "ServiceBooking.Persistence",
+    "projectFileName": "ServiceBooking.Persistence.csproj",
+    "assemblyName": "ServiceBooking.Persistence",
+    "assemblyFileName": "ServiceBooking.Persistence.dll",
+    "rootNamespace": "ServiceBooking",
+    "dbContextName": "ServiceBookingDbContext",
+    "databaseName": "service_booking"
+  },
+  "runtimeProfile": "production",
+  "generatedOutputRoots": {
+    "packageRoot": "/workspace/demo/ServiceBooking/generated",
+    "backend": "/workspace/demo/ServiceBooking/generated/backend",
+    "backendContract": "/workspace/demo/ServiceBooking/generated/backend-contract",
+    "frontend": "/workspace/demo/ServiceBooking/generated/frontend",
+    "frontendApp": "/workspace/demo/ServiceBooking/generated/frontend-app",
+    "deploy": "/workspace/demo/ServiceBooking/generated/deploy/production",
+    "manifest": "/workspace/demo/ServiceBooking/generated/manifest",
+    "docs": "/workspace/demo/ServiceBooking/generated/docs"
+  },
+  "verificationCommands": [
+    "dotnet build \"/workspace/demo/ServiceBooking/generated/backend/ServiceBooking.Persistence.csproj\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/backend/ServiceBooking.slnx\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/backend/Migrations/AppForgeGeneratedMigrations.idempotent.sql\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/backend-contract/meta/domains.json\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/frontend/runtime/httpClient.ts\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/frontend-app/dist/index.html\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/deploy/production/docker-compose.production.yml\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/deploy/production/.env.production.example\"",
+    "Test-Path \"/workspace/demo/ServiceBooking/generated/manifest/package-manifest.json\""
+  ],
+  "notes": [
+    "Project, solution, assembly, database and DbContext identity are derived from the source model and stored in the backend generation manifest.",
+    "This package preserves an existing EF migration chain when a previous package is supplied or the same OutputRoot is regenerated with -Clean.",
+    "This package includes full-chain idempotent migration SQL under backend/Migrations.",
+    "This package includes canonical backend-contract JSON, domain-scoped TypeScript, generated React/PrimeReact admin components and pages, and a built Vite bundle.",
+    "This package includes a self-contained single-VPS Docker Compose deploy preset under deploy/production."
+  ]
+}
